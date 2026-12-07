@@ -42,7 +42,7 @@ export const WEITERLESEN: Record<string, Weiterlesen> = {
     begriffe: ['rag', 'embeddings', 'vektordatenbank', 'mcp-model-context-protocol'],
   },
   'ai-visibility-monitoring-platform': {
-    projekte: ['seo-agent-multi-agent-system', 'agentic-commerce-audit'],
+    projekte: ['seo-agent-multi-agent-system'],
     begriffe: ['geo-generative-engine-optimization', 'n8n'],
   },
   'pocket-ai-agent': {
@@ -58,7 +58,7 @@ export const WEITERLESEN: Record<string, Weiterlesen> = {
     begriffe: ['structured-output', 'ki-automatisierung', 'n8n'],
   },
   'grounding-page-generator': {
-    projekte: ['agentic-commerce-audit', 'ai-visibility-monitoring-platform'],
+    projekte: ['ai-visibility-monitoring-platform'],
     begriffe: ['llms-txt', 'geo-generative-engine-optimization', 'structured-output'],
   },
   'conversational-ai-meeting-assistant': {
