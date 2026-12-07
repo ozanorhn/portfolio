@@ -67,7 +67,6 @@ export const SCHWERPUNKTE: Schwerpunkt[] = [
       'ein Audit mit echten Kauffragen und ein Generator für Grounding Pages.',
     projekte: [
       'ai-visibility-monitoring-platform',
-      'agentic-commerce-audit',
       'grounding-page-generator',
     ],
   },
@@ -80,7 +79,6 @@ export const SCHWERPUNKTE: Schwerpunkt[] = [
     projekte: [
       'automation-betrieb-self-hosting',
       'mcp-plattform-self-hosted',
-      'agentic-commerce-audit',
     ],
   },
 ];
@@ -106,7 +104,7 @@ export const GRUNDSAETZE: { titel: string; text: string; projekte: string[] }[] 
     text:
       'Doppelstart-Schutz, Hänger-Wache, Fehlermeldung direkt am Auftrag und ein gemeinsamer ' +
       'Error-Workflow statt stiller Abbrüche.',
-    projekte: ['agentic-commerce-audit', 'automation-betrieb-self-hosting'],
+    projekte: ['automation-betrieb-self-hosting'],
   },
   {
     titel: 'Ehrlicher Stand',
