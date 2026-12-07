@@ -1022,7 +1022,7 @@ const BASIS: Work[] = [
  */
 const REIHENFOLGE = [
   'seo-agent-multi-agent-system',
-  'agentic-commerce-audit',
+  // 'agentic-commerce-audit', // vorübergehend unveröffentlicht
   'wissensbasis-rag-mcp',
   'ai-visibility-monitoring-platform',
   'mcp-plattform-self-hosted',
