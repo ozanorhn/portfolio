@@ -35,7 +35,7 @@
     "vektordatenbank",
     "chunking",
     "reranking",
-    "ki-halluzinationen",
+    "ki-halluzination",
     "fine-tuning"
   ],
   "verwandteArtikel": [

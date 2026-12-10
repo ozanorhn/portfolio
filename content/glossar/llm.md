@@ -35,7 +35,7 @@
     "token",
     "kontextfenster",
     "prompt-engineering",
-    "ki-halluzinationen",
+    "ki-halluzination",
     "lokales-llm"
   ],
   "verwandteArtikel": [],
