@@ -18,6 +18,14 @@ import { SITE, seiteUrl } from '../../core/site';
 import { REIFE_TITEL, abschnitte, findWork, nachbar, type FlussStation } from '../../data/works';
 import { BlogService } from '../../data/blog';
 import { GlossarService } from '../../data/glossar';
+
+/** Google kürzt ab etwa 60 Zeichen; der Name kommt nur dazu, wenn er noch passt. */
+const TITEL_MAX = 60;
+
+function projektTitel(titel: string): string {
+  const mitName = `${titel} — ${SITE.name}`;
+  return mitName.length <= TITEL_MAX ? mitName : titel;
+}
 import { WEITERLESEN } from '../../data/weiterlesen';
 
 @Component({
@@ -120,7 +128,7 @@ export class ProjektComponent {
       if (w.repo && w.sprachen?.length) schema['programmingLanguage'] = w.sprachen;
 
       this.seo.set({
-        titel: `${w.seoTitel ?? w.titel} — ${SITE.name}`,
+        titel: projektTitel(w.seoTitel ?? w.titel),
         beschreibung: w.seoBeschreibung ?? w.lede,
         pfad: `/projekte/${w.slug}`,
         bild,
