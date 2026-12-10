@@ -1,180 +1,215 @@
 @use 'styles/tokens' as *;
 
-.auftakt { padding-block: clamp(36px, 5.5vw, 96px) clamp(28px, 3.4vw, 56px); }
-.auftakt__raster { align-items: center; row-gap: $s6; }
-.auftakt__text { grid-column: 1 / 8; }
-.auftakt__visual { grid-column: 8 / 13; }
+// Startseite: klare Blöcke, je Block eine Aufgabe.
+// Struktur vor Schmuck: wer scannt, findet Rolle, Projekte und Kontakt in Sekunden.
+
+/* ─── Erstes Bild ──────────────────────────────────────────────────── */
+.auftakt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  gap: clamp(32px, 6vw, 112px);
+  align-items: end;
+  padding-block: clamp(48px, 8vw, 128px) clamp(40px, 5vw, 80px);
+  border-bottom: $strich-regel solid $linie;
+}
+.auftakt__rolle {
+  display: block;
+  margin-bottom: clamp(16px, 1.8vw, 28px);
+  font-size: clamp(17px, 1.4vw, 21px);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.3;
+  color: $petrol;
+}
 .auftakt__these {
-  font-size: clamp(38px, 4.9vw, 74px);
-  line-height: 1.04;
-  letter-spacing: -0.022em;
-  max-width: 20ch;
+  font-family: $sans;
+  font-weight: 750;
+  font-size: clamp(34px, 6.4vw, 96px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
-/* Der Bindestrich in „KI-Anwendungen“ ist kein Trennpunkt */
-.zusammen { white-space: nowrap; }
-/* Einordnung unter der These: wer spricht, in derselben Stimme wie die Kenndaten */
-.auftakt__wer {
-  margin-top: clamp(16px, 1.8vw, 24px);
-  font-family: $sans; font-size: 14px; font-weight: 600;
-  letter-spacing: 0.08em; text-transform: uppercase; color: $tusche;
-}
+.auftakt__aussage { display: block; max-width: 15ch; }
+/* Der Bindestrich in „KI-Automatisierung“ ist kein Trennpunkt */
+@media (min-width: $bp-s) { .zusammen { white-space: nowrap; } }
 .auftakt__lede {
-  margin-top: clamp(20px, 2.4vw, 36px);
+  margin-top: clamp(24px, 2.6vw, 40px);
+  font-size: clamp(18px, 1.35vw, 21px);
+  line-height: 1.55;
   color: $tusche-2;
-  font-size: clamp(18px, 1.4vw, 21px);
-  max-width: 44ch;
+  max-width: 52ch;
 }
 .auftakt__aktionen {
   display: flex; flex-wrap: wrap; align-items: center; gap: $s3;
   margin-top: clamp(28px, 3vw, 44px);
 }
-.auftakt__aktionen .aktion { display: inline-flex; align-items: center; gap: $s2; }
-.auftakt__aktionen .aktion lucide-icon { margin-left: 0; }
-.auftakt__wege { display: inline-flex; gap: $s3; margin-left: $s3; }
 
-.block { padding-block: clamp(48px, 5.5vw, 80px) 0; }
+/* Steckbrief: Foto plus Kenndaten, ohne Rahmen, nur Linien */
+.steckbrief__bild {
+  width: 100%; height: auto; aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 4px;
+  background: $papier-tief;
+}
+.steckbrief__name {
+  margin-top: $s4;
+  font-weight: 700; font-size: 19px; letter-spacing: -0.01em;
+}
+.steckbrief__daten { margin-top: $s3; }
+.steckbrief__daten > div {
+  display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: $s3;
+  padding-block: 9px;
+  border-top: $strich-haar solid $linie;
+  font-size: 14.5px; line-height: 1.45;
+}
+.steckbrief__daten dt { color: $tusche-2; }
+.steckbrief__daten dd { color: $tusche; }
+
+/* ─── Blöcke ──────────────────────────────────────────────────────── */
+.block { padding-block: clamp(64px, 7vw, 112px) 0; }
 .block__kopf {
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
-  gap: $s4; padding-bottom: $s4;
+  gap: $s3 $s5; padding-bottom: $s5;
 }
-.block__notiz { text-align: right; }
+.block__notiz { color: $tusche-2; font-size: 15.5px; }
+.block__links { display: inline-flex; gap: $s5; }
 
-.profil { row-gap: $s6; padding-top: $s3; align-items: start; }
-.profil__bild { grid-column: 1 / 4; }
-.profil__bild img {
-  width: 100%; height: auto; aspect-ratio: 1 / 1;
-  object-fit: contain; object-position: center bottom;
-  border-radius: 8px;
-  background: radial-gradient(circle at 50% 70%, color-mix(in srgb, var(--akz-petrol) 18%, var(--papier-tief)) 0%, var(--papier-tief) 70%);
-}
-.profil__text { grid-column: 5 / 10; }
-.profil__kenn { grid-column: 10 / 13; }
-.profil__kenn > div { padding-block: $s4; border-top: $strich-haar solid $linie; }
-.profil__kenn dd { margin-top: 6px; font-size: 15.5px; line-height: 1.5; }
-
-.block--kontakt { padding-top: clamp(40px, 4.5vw, 64px); }
-.kontakt { padding-top: $s5; row-gap: $s5; }
-.kontakt__text { grid-column: 1 / 5; }
-.kontakt__zeile { margin-top: $s3; color: $tusche-2; font-size: 16px; line-height: 1.55; max-width: 40ch; }
-.kontakt__wege { grid-column: 6 / 12; }
-.kontakt__mail a {
-  font-family: $serif; font-size: clamp(21px, 2.6vw, 34px); letter-spacing: -0.012em;
+/* ─── Projekte als Index: eine Zeile pro Arbeit ───────────────────── */
+.index { border-top: $strich-stark solid $tusche; }
+.index__zeile {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr) 24px;
+  gap: $s3 clamp(20px, 3vw, 48px);
+  align-items: baseline;
+  padding: clamp(20px, 2.2vw, 30px) $s3;
+  margin-inline: -$s3;
   border-bottom: $strich-regel solid $linie;
-  transition: color 120ms linear, border-color 120ms linear;
+  transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
 }
-.kontakt__mail a:hover { color: $petrol; border-bottom-color: $petrol; }
-.kontakt__links { display: flex; flex-wrap: wrap; gap: $s2 $s5; margin-top: $s3; }
-/* Berührungsziele: 44 px hoch, auch wenn die Marke klein ist */
-.kontakt__links a, .kontakt__links li { padding-block: 12px; }
-.kontakt__links a { border-bottom: $strich-regel solid transparent; transition: color 120ms linear, border-color 120ms linear; }
-.kontakt__links a:hover { color: $petrol; border-bottom-color: $petrol; }
+.index__titel {
+  font-weight: 700;
+  font-size: clamp(20px, 1.9vw, 27px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  transition: color 120ms linear;
+}
+.index__satz { font-size: 15.5px; line-height: 1.55; color: $tusche-2; max-width: 56ch; }
+.index__meta { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.index__herkunft { color: $tusche-2; }
+.index__stack { font-size: 11.5px; }
+.index__pfeil {
+  align-self: center; color: $tusche-2;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), color 120ms linear;
+}
+.index__zeile:hover { background: $papier-tief; }
+.index__zeile:hover .index__titel,
+.index__zeile:hover .index__pfeil { color: $petrol; }
+.index__zeile:hover .index__pfeil { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) {
+  .index__zeile:hover .index__pfeil { transform: none; }
+}
 
-/* Ausgewählte KI-Systeme als Karten: zwei Spalten, auf schmalen Flächen eine */
-.karten {
+/* ─── Schwerpunkte: zwei Spalten, oben eine Linie, kein Kasten ────── */
+.felder {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 clamp(24px, 3vw, 48px);
-  border-top: $strich-haar solid $linie;
-  list-style: none; margin: 0; padding: 0;
+  gap: clamp(32px, 3.4vw, 56px) clamp(32px, 4vw, 72px);
 }
-.karte { border-bottom: $strich-haar solid $linie; }
-.karte__inhalt { display: flex; flex-direction: column; height: 100%; padding-block: $s5; }
-.karte__titel {
-  margin: 0 0 $s2;
-  font-family: $serif; font-weight: 400;
-  font-size: clamp(22px, 2vw, 28px); line-height: 1.15; letter-spacing: -0.012em;
-}
-.karte__titel a { transition: color 120ms linear; }
-.karte__titel a:hover { color: $petrol; }
-.karte__satz { font-size: 15.5px; line-height: 1.5; color: $tusche-2; max-width: 52ch; }
-.karte__fuss {
-  margin: auto 0 0; padding-top: $s4;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: $s3;
-}
-
-/* ─── Profil ─────────────────────────────────────────────────────── */
-.profil__intro { font-size: 17px; line-height: 1.55; color: $tusche; max-width: 46ch; }
-.profil__absatz { margin-top: $s4; font-size: 16px; line-height: 1.6; color: $tusche-2; max-width: 52ch; }
-.profil__bild { margin: 0; }
-
-/* ─── Einordnung einer Karte: Reifegrad und Herkunft ──────────────── */
-.karte__einordnung { display: flex; flex-wrap: wrap; gap: 0 $s4; margin-bottom: $s3; }
-/* ─── Schwerpunkte als Verzeichnis: Feld, Satz, Belege ─────────────── */
-.schwerpunkte__kopf { row-gap: $s3; padding-bottom: $s5; align-items: end; }
-.schwerpunkte__kopf h2 { grid-column: 1 / 6; }
-.schwerpunkte__intro { grid-column: 7 / 13; color: $tusche-2; font-size: 16px; line-height: 1.55; max-width: 52ch; }
-.felder { list-style: none; margin: 0; padding: 0; border-top: $strich-stark solid $tusche; }
 .feld {
-  row-gap: $s3; padding-block: clamp(20px, 2.2vw, 32px);
-  border-bottom: $strich-haar solid $linie; scroll-margin-top: 96px;
+  padding-top: $s4;
+  border-top: $strich-stark solid $tusche;
+  scroll-margin-top: 96px;
 }
 .feld__titel {
-  grid-column: 1 / 4;
-  font-family: $serif; font-weight: 400;
-  font-size: clamp(21px, 1.8vw, 26px); line-height: 1.2; letter-spacing: -0.01em;
-  text-wrap: balance;
+  font-weight: 700; font-size: clamp(19px, 1.6vw, 23px);
+  line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance;
 }
-.feld__text { grid-column: 4 / 9; font-size: 16px; line-height: 1.6; color: $tusche-2; max-width: 56ch; }
-.feld__belege { grid-column: 9 / 13; list-style: none; margin: 0; padding: 0; }
-.beleg {
-  display: flex; justify-content: space-between; align-items: baseline; gap: $s3;
-  min-height: 44px; padding-block: 10px;
-  border-bottom: $strich-haar solid $linie;
-  transition: color 120ms linear, border-color 120ms linear;
-}
-.feld__belege li:first-child .beleg { padding-top: 2px; }
-.beleg__titel { font-size: 15.5px; line-height: 1.35; }
-.beleg__reife { font-size: 11.5px; white-space: nowrap; }
-.beleg:hover { border-bottom-color: $petrol; }
-.beleg:hover .beleg__titel { color: $petrol; }
+.feld__text { margin-top: $s3; font-size: 15.5px; line-height: 1.6; color: $tusche-2; max-width: 60ch; }
+.feld__belege { margin-top: $s3; font-size: 15px; line-height: 1.6; }
+.feld__label { margin-right: $s2; font-weight: 600; color: $tusche; }
 
-/* ─── Arbeitsweise: Haltung links, vier Grundsätze rechts ─────────── */
-.arbeitsweise { row-gap: $s6; }
-.arbeitsweise__kopf { grid-column: 1 / 5; }
-.arbeitsweise__intro { margin-top: $s4; font-size: 16px; line-height: 1.6; color: $tusche-2; max-width: 40ch; }
-.arbeitsweise__intro .textlink { white-space: nowrap; }
+/* ─── Über mich und Arbeitsweise ──────────────────────────────────── */
+.profil {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: $s5 clamp(32px, 4vw, 72px);
+  padding-top: $s4;
+  border-top: $strich-stark solid $tusche;
+}
+.profil__text { max-width: 64ch; }
+.profil__text p { font-size: 16.5px; line-height: 1.65; color: $tusche-2; }
+.profil__text p + p { margin-top: $s4; }
+.profil__text .profil__intro { font-size: clamp(19px, 1.5vw, 22px); line-height: 1.5; color: $tusche; }
+
 .grundsaetze {
-  grid-column: 6 / 13; margin: 0;
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: $s6 clamp(24px, 3vw, 48px);
+  margin-top: clamp(40px, 4vw, 64px);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: $s5 clamp(20px, 2.4vw, 40px);
 }
-.grundsatz { padding-top: $s4; border-top: $strich-regel solid $tusche; }
-.grundsatz__titel { font-family: $serif; font-size: 20px; line-height: 1.25; letter-spacing: -0.008em; }
-.grundsatz__text { margin: $s2 0 0; font-size: 15.5px; line-height: 1.55; color: $tusche-2; }
-.grundsatz__belege { display: block; margin-top: $s2; font-size: 14.5px; }
+.grundsatz { padding-top: $s3; border-top: $strich-regel solid $linie; }
+.grundsatz__titel { font-weight: 700; font-size: 16.5px; line-height: 1.3; letter-spacing: -0.01em; }
+.grundsatz__text { margin: $s2 0 0; font-size: 14.5px; line-height: 1.55; color: $tusche-2; }
 
-.karte__visual { display: block; margin-bottom: $s4; border-radius: 6px; overflow: hidden; transition: transform 200ms ease; }
-.karte:hover .karte__visual { transform: translateY(-3px); }
-
-/* Technische Artikel als schlichte Liste */
-.artikelliste { list-style: none; margin: 0; padding: 0; border-top: $strich-haar solid $linie; }
+/* ─── Wissen ──────────────────────────────────────────────────────── */
+.artikelliste { border-top: $strich-stark solid $tusche; }
 .artikelliste__link {
-  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: $s2 clamp(24px, 3vw, 48px);
-  padding-block: $s4; border-bottom: $strich-haar solid $linie;
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: $s2 clamp(24px, 3vw, 48px);
+  padding-block: $s5; border-bottom: $strich-regel solid $linie;
+}
+.artikelliste__titel {
+  font-weight: 650; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.3; letter-spacing: -0.01em;
   transition: color 120ms linear;
 }
 .artikelliste__link:hover .artikelliste__titel { color: $petrol; }
-.artikelliste__titel { font-family: $serif; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.3; }
-.artikelliste__kurz { color: $tusche-2; font-size: 15px; line-height: 1.5; max-width: 68ch; }
+.artikelliste__kurz { color: $tusche-2; font-size: 15px; line-height: 1.55; max-width: 68ch; }
 
-@media (max-width: $bp-m) {
-  .karten { grid-template-columns: minmax(0, 1fr); }
-  .auftakt__visual { max-width: 380px; margin-inline: auto; width: 100%; }
-  .grundsaetze { grid-template-columns: minmax(0, 1fr); }
-  .schwerpunkte__kopf h2, .schwerpunkte__intro,
-  .feld__titel, .feld__text, .feld__belege,
-  .arbeitsweise__kopf, .grundsaetze { grid-column: 1 / -1; }
-  .auftakt__these { max-width: none; }
-  .artikelliste__link { grid-template-columns: minmax(0, 1fr); }
-  .auftakt__text, .auftakt__visual,
-  .profil__bild, .profil__text, .profil__kenn,
-  .kontakt__text, .kontakt__wege { grid-column: 1 / -1; }
-  .profil__bild { max-width: 200px; }
-  .block__notiz { text-align: left; }
+/* ─── Kontakt: der Abschluss ist eine Einladung, groß gesetzt ─────── */
+.block--kontakt { padding-bottom: clamp(48px, 6vw, 96px); }
+.kontakt {
+  padding: clamp(40px, 5vw, 80px) clamp(24px, 4vw, 64px);
+  background: $platte; color: $kreide;
+  border-radius: 4px;
 }
+.kontakt__titel {
+  font-weight: 750; font-size: clamp(34px, 4.6vw, 68px);
+  line-height: 1; letter-spacing: -0.03em;
+}
+.kontakt__zeile { margin-top: $s4; color: $kreide-2; font-size: 16.5px; line-height: 1.55; max-width: 56ch; }
+.kontakt__mail { margin-top: clamp(24px, 3vw, 40px); }
+.kontakt__mail a {
+  font-weight: 600; font-size: clamp(20px, 2.4vw, 32px); letter-spacing: -0.015em;
+  color: $kreide;
+  border-bottom: $strich-stark solid var(--petrol-platte);
+  transition: color 120ms linear;
+}
+.kontakt__mail a:hover { color: var(--petrol-platte); }
+.kontakt__links { display: flex; flex-wrap: wrap; gap: 0 $s5; margin-top: $s4; color: $kreide-2; font-size: 15px; }
+/* Berührungsziele: 44 px hoch */
+.kontakt__links a, .kontakt__links li { display: inline-flex; align-items: center; gap: $s2; min-height: 44px; }
+.kontakt__links a { transition: color 120ms linear; }
+.kontakt__links a:hover { color: $kreide; }
 
-/* Icons sitzen auf der Grundlinie ihres Textes */
-.kontakt__mail a,
-.kontakt__links a,
-.kontakt__links li { display: inline-flex; align-items: center; gap: $s2; }
-.kontakt__mail lucide-icon { color: $tusche-2; }
-.aktion lucide-icon { display: inline-block; vertical-align: -2px; margin-left: $s2; }
+/* ─── Schmal ──────────────────────────────────────────────────────── */
+@media (max-width: $bp-l) {
+  .grundsaetze { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: $bp-m) {
+  .auftakt { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .steckbrief { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 0 $s4; }
+  .steckbrief__bild { grid-row: span 2; }
+  .steckbrief__name { margin-top: 0; }
+  .steckbrief__daten > div { grid-template-columns: 88px minmax(0, 1fr); font-size: 14px; }
+  .index__zeile { grid-template-columns: minmax(0, 1fr) 24px; }
+  .index__titel, .index__satz, .index__meta { grid-column: 1; }
+  .index__pfeil { grid-column: 2; grid-row: 1; }
+  .index__meta { flex-direction: row; flex-wrap: wrap; gap: 4px $s4; }
+  .felder, .profil, .artikelliste__link { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: $bp-s) {
+  .steckbrief { grid-template-columns: minmax(0, 1fr); }
+  .steckbrief__bild { grid-row: auto; max-width: 160px; }
+  .steckbrief__name { margin-top: $s4; }
+  .grundsaetze { grid-template-columns: minmax(0, 1fr); }
+}

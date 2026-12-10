@@ -55,7 +55,7 @@ import { GlossarService } from '../data/glossar';
       }
       .fuss__rolle {
         margin-top: $s2;
-        font-family: $serif;
+        font-family: $sans;
         font-size: 18px;
         color: $tusche-2;
       }

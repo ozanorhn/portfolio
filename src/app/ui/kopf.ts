@@ -198,7 +198,7 @@ interface MenuPunkt {
       .kopf__panel a {
         display: block;
         padding: $s3 $s5;
-        font-family: $serif;
+        font-family: $sans;
         font-size: 20px;
         line-height: 1.2;
         letter-spacing: -0.01em;
@@ -242,16 +242,18 @@ export class KopfComponent {
   readonly punkte: MenuPunkt[] = [
     { label: 'Projekte', pfad: '/projekte' },
     { label: 'Schwerpunkte', pfad: '/', fragment: 'schwerpunkte' },
-    { label: 'Profil', pfad: '/', fragment: 'profil' },
+    { label: 'Über mich', pfad: '/', fragment: 'profil' },
     { label: 'Blog', pfad: '/blog' },
+    { label: 'Glossar', pfad: '/glossar' },
   ];
   /** Im Menü auf schmalen Geräten, inklusive Kontakt */
   readonly alleP: MenuPunkt[] = [
     { label: 'Start', pfad: '/' },
     { label: 'Projekte', pfad: '/projekte' },
     { label: 'Schwerpunkte', pfad: '/', fragment: 'schwerpunkte' },
-    { label: 'Profil', pfad: '/', fragment: 'profil' },
+    { label: 'Über mich', pfad: '/', fragment: 'profil' },
     { label: 'Blog', pfad: '/blog' },
+    { label: 'Glossar', pfad: '/glossar' },
     { label: 'Kontakt', pfad: '/', fragment: 'kontakt' },
   ];
   readonly rechtliches: MenuPunkt[] = [
