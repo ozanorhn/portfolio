@@ -9,7 +9,7 @@
     "AI Guardrails"
   ],
   "kurzdefinition": "Guardrails sind Schutzmechanismen, die Eingaben und Ausgaben einer KI-Anwendung prüfen und begrenzen, damit sie keine vertraulichen Daten preisgibt, keine unerlaubten Aktionen ausführt und Formate einhält.",
-  "seoTitel": "Was sind Guardrails bei KI? Einfach erklärt",
+  "seoTitel": "Guardrails (AI Guardrails): Bedeutung und Beispiele",
   "seoBeschreibung": "Was sind Guardrails bei KI? Arten, Funktionsweise, Unterschied zum System Prompt, Tools wie der n8n Guardrails-Node und ein Praxisbeispiel.",
   "erstveroeffentlicht": "2026-10-14T09:00:00Z",
   "aktualisiert": "2026-10-21T09:00:00Z",
