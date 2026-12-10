@@ -3,8 +3,6 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { KopfComponent } from '../../ui/kopf';
 import { FussComponent } from '../../ui/fuss';
-import { HeroVisualComponent } from '../../ui/hero-visual';
-import { SystemVisualComponent } from '../../ui/system-visual';
 import { LucideAngularModule, Mail, Github, Linkedin, MapPin, ArrowRight } from 'lucide-angular';
 import { SeoService } from '../../core/seo.service';
 import { PORTRAET_ALT, SITE, person, seiteUrl } from '../../core/site';
@@ -37,9 +35,7 @@ const HOME_ARTIKEL = [
   selector: 'app-home',
   standalone: true,
   imports: [
-    RouterLink, KopfComponent, FussComponent, HeroVisualComponent,
-    SystemVisualComponent,
-    LucideAngularModule,
+    RouterLink, KopfComponent, FussComponent, LucideAngularModule,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home.html',
@@ -55,6 +51,9 @@ export class HomeComponent implements OnInit {
   readonly IconPfeil = ArrowRight;
   readonly ausgewaehlt = this.belege(HOME_SYSTEME);
   readonly anzahl = WORKS.length;
+  /** Berufliche und eigene Fallstudien ohne Ausbildungsprojekte. */
+  readonly anzahlKern = WORKS.filter((w) => w.reife !== 'abgeschlossen').length;
+  readonly anzahlImEinsatz = WORKS.filter((w) => w.reife === 'produktiv').length;
   readonly schwerpunkte = SCHWERPUNKTE;
   readonly grundsaetze = GRUNDSAETZE;
   readonly reifeTitel = REIFE_TITEL;
@@ -78,10 +77,10 @@ export class HomeComponent implements OnInit {
 
   ngOnInit(): void {
     this.seo.set({
-      titel: `${SITE.name} – ${SITE.rolle} & ${SITE.rolleAutomation}, Hannover`,
+      titel: `${SITE.name} – ${SITE.rolle} · KI-Automatisierung, n8n, Hannover`,
       beschreibung:
-        'Ozan Orhan entwickelt KI-Anwendungen und agentische Systeme: Agenten mit MCP, ' +
-        'RAG-Wissenssysteme und Prozessautomatisierung mit Python und n8n. Fallstudien.',
+        'Ozan Orhan, AI Engineer aus Hannover: KI-Agenten mit MCP, RAG-Wissenssysteme und ' +
+        'KI-Automatisierung mit n8n und Python. Fallstudien mit Architektur.',
       typ: 'profile',
       pfad: '/',
       jsonLd: [

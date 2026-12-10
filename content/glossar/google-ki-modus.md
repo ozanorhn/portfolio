@@ -11,7 +11,7 @@
     "Google KI Modus"
   ],
   "kurzdefinition": "Der Google KI-Modus (AI Mode) ist eine Suchfunktion von Google, die Fragen im Dialog mit einer KI-generierten Antwort beantwortet, dafür viele Teilsuchen gleichzeitig ausführt und die verwendeten Webseiten als Links anzeigt.",
-  "seoTitel": "Google KI-Modus (AI Mode): Was ist das?",
+  "seoTitel": "Google KI-Modus (AI Mode): Suchen mit KI-Modus erklärt",
   "seoBeschreibung": "Was ist der Google KI-Modus (AI Mode)? Funktionsweise mit Query Fan-Out, Unterschied zu den Übersichten mit KI, Start in Deutschland und Messung.",
   "erstveroeffentlicht": "2026-10-19T09:00:00Z",
   "aktualisiert": "2026-10-19T09:00:00Z",

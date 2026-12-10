@@ -12,8 +12,8 @@
     "Answer Engine"
   ],
   "kurzdefinition": "Eine KI-Suche ist ein Suchsystem, das eine Frage nicht mit einer Linkliste beantwortet, sondern passende Webseiten abruft und ein Sprachmodell daraus eine formulierte Antwort mit Quellenangaben erzeugen lässt, etwa ChatGPT Search, Perplexity oder der Google KI-Modus.",
-  "seoTitel": "KI-Suche: Was ist das und wie funktioniert sie?",
-  "seoBeschreibung": "Was ist eine KI-Suche? Funktionsweise von ChatGPT Search, Perplexity, Gemini und Google KI-Modus, Unterschied zur klassischen Suche und zum Chatbot.",
+  "seoTitel": "KI-Suche: Wie Suchen mit KI funktioniert",
+  "seoBeschreibung": "Was ist eine KI-Suche und wie sucht man mit KI? ChatGPT Search, Perplexity, Gemini und Google KI-Modus im Vergleich zur klassischen Suche.",
   "erstveroeffentlicht": "2026-10-19T09:00:00Z",
   "aktualisiert": "2026-10-19T09:00:00Z",
   "steckbriefAussagen": [

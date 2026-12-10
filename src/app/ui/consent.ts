@@ -92,7 +92,7 @@ import { ConsentService } from '../core/consent.service';
       }
       h2 {
         margin: 0 0 4px;
-        font-family: 'Source Serif 4', Georgia, serif;
+        font-family: 'Archivo', ui-sans-serif, system-ui, sans-serif;
         font-size: 18px;
         line-height: 1.25;
       }

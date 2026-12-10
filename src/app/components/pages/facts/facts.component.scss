@@ -2,8 +2,8 @@
 
 .rechtsseite { padding-block: clamp(36px, 6vw, 88px) 0; }
 .rechtsseite h1 {
-  font-family: $serif; font-weight: 400;
-  font-size: clamp(29px, 3.4vw, 44px); line-height: 1.14; letter-spacing: -0.012em;
+  font-family: $sans; font-weight: 700;
+  font-size: clamp(29px, 3.4vw, 44px); line-height: 1.14; letter-spacing: -0.02em;
 }
 .rechtsseite__links { margin-top: $s7; }
 .rechtsseite__links a {

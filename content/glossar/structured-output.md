@@ -9,7 +9,7 @@
     "JSON-Mode"
   ],
   "kurzdefinition": "Structured Output ist die Fähigkeit eines Sprachmodells, seine Antwort in einem fest vorgegebenen Format zu liefern, meist als JSON nach einem bestimmten Schema.",
-  "seoTitel": "Was ist Structured Output? Einfach erklärt",
+  "seoTitel": "Structured Output (OpenAI & Co.): JSON nach Schema",
   "seoBeschreibung": "Was ist Structured Output? Sprachmodelle antworten als JSON nach festem Schema. Mit Funktionsweise, Vergleich zum JSON-Mode, n8n und Grenzen.",
   "erstveroeffentlicht": "2026-10-14T09:00:00Z",
   "aktualisiert": "2026-10-14T09:00:00Z",

@@ -9,7 +9,7 @@
     "Re-Ranking"
   ],
   "kurzdefinition": "Reranking ist ein zweiter Suchschritt, bei dem ein spezielles Modell die Treffer einer ersten Suche neu nach Relevanz sortiert, damit nur die passendsten Textstellen weiterverwendet werden.",
-  "seoTitel": "Was ist Reranking? Reranker einfach erklärt",
+  "seoTitel": "Reranking: Reranker-Modelle einfach erklärt",
   "seoBeschreibung": "Was ist Reranking? Wie ein Reranker Suchtreffer für RAG neu sortiert: Beispiel, Bi-Encoder vs. Cross-Encoder, Benchmark-Werte und typische Fehler.",
   "erstveroeffentlicht": "2026-10-14T09:00:00Z",
   "aktualisiert": "2026-10-14T09:00:00Z",

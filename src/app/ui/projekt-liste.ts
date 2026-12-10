@@ -95,8 +95,8 @@ interface Gruppe {
         padding-top: 0.5em; font-variant-numeric: tabular-nums;
       }
       .pl__titel {
-        display: block; font-family: $serif; font-weight: 400;
-        font-size: clamp(21px, 2.1vw, 29px); line-height: 1.15; letter-spacing: -0.01em;
+        display: block; font-family: $sans; font-weight: 700; letter-spacing: -0.02em;
+        font-size: clamp(21px, 2.1vw, 29px); line-height: 1.15; letter-spacing: -0.02em;
         transition: color 120ms linear;
       }
       .pl__lede {
