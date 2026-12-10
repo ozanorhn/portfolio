@@ -10,6 +10,19 @@ RewriteRule ^(.*)$ https://ozan-orhan.com/$1 [R=301,L]
 RewriteRule ^arbeiten/?$ https://ozan-orhan.com/projekte/ [R=301,L]
 RewriteRule ^arbeiten/([a-z0-9-]+)/?$ https://ozan-orhan.com/projekte/$1/ [R=301,L]
 
+# Vorübergehend unveröffentlichte Projekte: 302, weil sie zurückkommen sollen.
+# Nötig, weil das FTPS-Deployment nie löscht und die alte Seite sonst weiter mit 200 antwortet.
+# Beim Wiederveröffentlichen die Zeile entfernen.
+RewriteRule ^projekte/agentic-commerce-audit(/.*)?$ https://ozan-orhan.com/projekte/ [R=302,L]
+
+# llms.txt-Dateien sind für Antwortsysteme da, nicht für die Google-Ergebnisliste.
+# noindex verhindert die Suchtreffer; das Abrufen durch KI-Crawler bleibt erlaubt.
+<IfModule mod_headers.c>
+  <FilesMatch "^llms\.txt$">
+    Header set X-Robots-Tag "noindex"
+  </FilesMatch>
+</IfModule>
+
 # Security-Header. IfModule: fehlt mod_headers, ignoriert Apache den Block statt mit 500 abzubrechen.
 <IfModule mod_headers.c>
   # Ohne includeSubDomains, solange nicht alle Projekt-Subdomains sicher HTTPS liefern.
