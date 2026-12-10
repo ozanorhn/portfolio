@@ -63,3 +63,17 @@ Claude Code Mods mit Beispielen: was die JS-/TS-Plugins können, wie sie sich vo
 - `.htaccess` wird vom FTPS-Deployment ausgelassen. Nach dem Merge **manuell per FTP/KAS hochladen**.
 - Search Console: Nach dem Upload die URL des Reverse-Engineering-Artikels unter „URL-Prüfung“ erneut zur Indexierung einreichen.
 - Für die Namenssuche „ozan orhan“ (Pos. 7,4): Auf LinkedIn und GitHub die Website `https://ozan-orhan.com/` im Profil eintragen.
+
+## 5. Zu lange Blog-Titles kürzen (Google schneidet ab ~60 Zeichen ab)
+
+Gemessen am 10.12.2026 auf der Live-Seite. Vorschläge kürzen nur, sie fügen keine neuen Aussagen hinzu.
+
+| Artikel | aktuell (Zeichen) | neuer seoTitel |
+|---|---|---|
+| `rag-berechtigungsmanagement-company-brain` | 66 | RAG-Berechtigungen: RBAC & Pre-Filtering im Company Brain |
+| `ai-workspace-vergleich-claude-canvas-copilot` | 65 | Claude Projects vs. ChatGPT Canvas vs. Copilot Pages |
+| `ki-meeting-assistenten-vergleich-dsgvo` | 64 | KI-Meeting-Assistenten: Vergleich, DSGVO & § 201 StGB |
+| `ki-sichtbarkeit-messen-metriken-ga4-prompt-tracking` | 61 | KI-Sichtbarkeit messen: Metriken, Prompt-Tracking & GA4 |
+| `geo-b2b-leitfaden-ki-sichtbarkeit` | 61 | GEO für B2B: In ChatGPT & AI Overviews zitiert werden |
+| `ki-telefonagent-praxiseinsatz-kmu-handwerk` | 61 | KI-Telefonagent: Voice AI für KMU & Handwerk |
+| `human-in-the-loop-ki-agenten` | 61 | Human-in-the-Loop für KI-Agenten: Freigabe-Architekturen |

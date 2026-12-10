@@ -882,6 +882,7 @@ const BASIS: Work[] = [
     slug: 'dabubble',
     nr: '08',
     titel: 'DaBubble',
+    seoTitel: 'DaBubble: Team-Messenger mit Angular und Firebase',
     kicker: 'Angular · Firebase',
     lede:
       'Team-Messenger mit Kanälen, Direktnachrichten und Threads. Nachrichten synchronisieren in ' +
@@ -916,6 +917,7 @@ const BASIS: Work[] = [
     slug: 'join',
     nr: '09',
     titel: 'Join',
+    seoTitel: 'Join: Kanban-Aufgabenmanager mit JavaScript',
     kicker: 'JavaScript · Firebase',
     lede:
       'Aufgabenmanager nach dem Kanban-Prinzip: Tasks anlegen, per Drag-and-Drop zwischen ' +
@@ -950,6 +952,7 @@ const BASIS: Work[] = [
     slug: 'pokedex',
     nr: '10',
     titel: 'Pokedex',
+    seoTitel: 'Pokedex: Pokémon-Datenbank mit der PokéAPI',
     kicker: 'JavaScript · REST API',
     lede:
       'Pokémon-Datenbank auf Basis der PokéAPI: Liste mit Nachladen, Detailansicht und Suche. ' +
@@ -984,6 +987,7 @@ const BASIS: Work[] = [
     slug: 'el-pollo-loco',
     nr: '11',
     titel: 'El Pollo Loco',
+    seoTitel: 'El Pollo Loco: Jump-and-Run mit JavaScript-Canvas',
     kicker: 'JavaScript · OOP · Canvas',
     lede:
       'Jump-and-Run-Spiel mit Game-Loop, Kollisionserkennung und Endgegner. Objektorientiertes ' +
