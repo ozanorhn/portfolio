@@ -35,6 +35,7 @@
     "tool-calling",
     "mcp-model-context-protocol",
     "multi-agent-system",
+    "subagent",
     "n8n",
     "prompt-injection",
     "system-prompt",

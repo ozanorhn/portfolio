@@ -12,7 +12,7 @@
   "seoTitel": "Was ist MCP (Model Context Protocol)? Erklärt",
   "seoBeschreibung": "MCP (Model Context Protocol) ist der offene Standard, über den KI-Anwendungen Tools und Daten anbinden. Mit Praxisbeispiel, Vergleich und Fehlern.",
   "erstveroeffentlicht": "2026-10-14T09:00:00Z",
-  "aktualisiert": "2026-10-21T12:00:00Z",
+  "aktualisiert": "2026-12-10T21:00:00Z",
   "steckbriefAussagen": [
     "MCP (Model Context Protocol) ist ein offener Standard, über den KI-Anwendungen Werkzeuge und Daten über MCP-Server einheitlich ansprechen, statt für jede Kombination eine eigene Integration zu brauchen.",
     "MCP unterscheidet Host, Client und Server und überträgt Nachrichten als JSON-RPC 2.0 über stdio oder Streamable HTTP.",
@@ -31,7 +31,15 @@
     },
     {
       "label": "Aktuelle Spezifikation",
-      "wert": "Version 2026-07-28 (Stand: Oktober 2026)"
+      "wert": "Version 2026-07-28 (Stand: Dezember 2026)"
+    },
+    {
+      "label": "Nächste Spezifikation",
+      "wert": "2027-03-30, danach halbjährlich im März und September"
+    },
+    {
+      "label": "SDK-Downloads",
+      "wert": "mehr als 5 Milliarden insgesamt (MCP-Blog, November 2026)"
     },
     {
       "label": "Standard-Transporte",
@@ -43,7 +51,9 @@
     "tool-calling",
     "prompt-injection",
     "n8n",
-    "rag"
+    "rag",
+    "subagent",
+    "multi-agent-system"
   ],
   "verwandteArtikel": [
     "mcp-server-mit-n8n-erstellen",
@@ -90,6 +100,31 @@
       "titel": "OWASP Top 10 for LLM Applications 2025: LLM01 Prompt Injection",
       "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
       "abgerufen": "2026-10-14"
+    },
+    {
+      "titel": "MCP Blog (2026): A predictable release cycle for MCP",
+      "url": "https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "titel": "MCP Blog (2026): MCP turns two",
+      "url": "https://blog.modelcontextprotocol.io/posts/mcp-turns-two/",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "titel": "Model Context Protocol: Extensions, Skills",
+      "url": "https://modelcontextprotocol.io/extensions/skills/overview",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "titel": "Model Context Protocol: Extensions, Events",
+      "url": "https://modelcontextprotocol.io/extensions/events/overview",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "titel": "Google Workspace Updates (2026): MCP servers, CLI and standardized usage tiers now available",
+      "url": "https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html",
+      "abgerufen": "2026-12-10"
     }
   ],
   "faq": [
@@ -178,7 +213,23 @@ Anthropic hat MCP am 25. November 2024 als offenen Standard vorgestellt, zusamme
 
 Am 9. Dezember 2025 hat Anthropic MCP an die Agentic AI Foundation übergeben, einen Directed Fund unter dem Dach der Linux Foundation, den Anthropic, Block und OpenAI gemeinsam gegründet haben (Anthropic, 2025). Das Governance-Modell von MCP bleibt laut Anthropic dabei unverändert.
 
-Zum Zeitpunkt der Übergabe nannte Anthropic mehr als 10.000 aktive öffentliche MCP-Server und Unterstützung in ChatGPT, Cursor, Gemini, Microsoft Copilot und Visual Studio Code (Anthropic, 2025). Die Spezifikation erscheint in datierten Versionen; Stand Oktober 2026 ist die [Fassung 2026-07-28](/blog/mcp-2026-07-28-zustandslose-spezifikation/) aktuell.
+Zum Zeitpunkt der Übergabe nannte Anthropic mehr als 10.000 aktive öffentliche MCP-Server und Unterstützung in ChatGPT, Cursor, Gemini, Microsoft Copilot und Visual Studio Code (Anthropic, 2025). Die Spezifikation erscheint in datierten Versionen; Stand Dezember 2026 ist die [Fassung 2026-07-28](/blog/mcp-2026-07-28-zustandslose-spezifikation/) aktuell.
+
+Seit November 2026 gilt ein fester Rhythmus: Neue Spezifikationen erscheinen halbjährlich am letzten Dienstag im März und im September, die nächste ist für den 30. März 2027 geplant (MCP-Blog, 2026). Zum zweiten Geburtstag meldete das Projekt mehr als 5 Milliarden Downloads der offiziellen SDKs, davon über 4,5 Milliarden im letzten Jahr, und mehr als 2.500 Mitwirkende (MCP-Blog, 2026).
+
+Auch große Anbieter setzen MCP inzwischen als Schnittstelle für Agenten voraus. Google hat im November 2026 MCP-Server für Gmail, Drive, Docs, Sheets, Slides, Calendar, Chat und Tasks allgemein verfügbar gemacht; ab dem 1. Februar 2027 sollen KI-Agenten für Workspace-Daten diese Server oder die Workspace-CLI nutzen statt der REST-APIs (Google Workspace Updates, 2026).
+
+## Was sind MCP-Erweiterungen?
+
+Neben der Kernspezifikation gibt es offizielle Erweiterungen. Sie sind optional: Client und Server handeln beim Verbindungsaufbau aus, welche sie beide unterstützen.
+
+| Erweiterung | Kennung | Was sie leistet | Status (Dezember 2026) |
+| --- | --- | --- | --- |
+| Skills | `io.modelcontextprotocol/skills` | Server stellen Agent-Anleitungen (Agent Skills) samt Zusatzdateien bereit; jede Datei ist per SHA-256 im Manifest abgesichert | Beta |
+| Events | `io.modelcontextprotocol/events` | Clients abonnieren Ereignisse in Fremdsystemen per Poll, Push oder signiertem Webhook, damit ein Agent auch ohne Nutzer reagiert | Beta |
+| Enterprise-Managed Authorization | – | Zentrale Freigabe von MCP-Zugängen durch die Organisation | stabil |
+
+Quellen: MCP-Dokumentation zu Skills und Events, MCP-Blog (2026). Für Sicherheit wichtig: Die Spezifikation der Skills-Erweiterung verlangt, dass Hosts Skill-Inhalte als nicht vertrauenswürdig behandeln, und bei Events berechtigt ein eingehendes Ereignis einen Agenten nicht automatisch zum Handeln.
 
 ## Welche Fehler passieren beim Einsatz von MCP?
 
