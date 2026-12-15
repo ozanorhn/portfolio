@@ -30,7 +30,12 @@ export const SCHWERPUNKTE: Schwerpunkt[] = [
       'MCP-Anbindungen und passe den Entwicklungsablauf an das jeweilige Projekt an. Die Agenten ' +
       'unterstützen bei Implementierung, Überarbeitung, Fehlersuche und Dokumentation. Die ' +
       'technische Verantwortung und die Entscheidung, welche Änderung übernommen wird, liegen bei mir.',
-    projekte: ['mcp-plattform-self-hosted', 'seo-agent-multi-agent-system', 'wissensbasis-rag-mcp'],
+    projekte: [
+      'mcp-plattform-self-hosted',
+      'seo-agent-multi-agent-system',
+      'wissensbasis-rag-mcp',
+      'ki-agenten-release-check',
+    ],
     weitere: [
       { titel: 'Quellcode dieser Website', href: 'https://github.com/ozanorhn/portfolio', art: 'GitHub' },
       { titel: 'Claude Code Mods erklärt', href: '/blog/claude-code-mods/', art: 'Fachartikel' },

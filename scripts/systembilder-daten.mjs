@@ -336,4 +336,41 @@ export const SYSTEMBILDER = [
       },
     ],
   },
+  {
+    id: 'ki-agenten-release-check',
+    titel: 'KI-Agenten vor dem Release prüfen',
+    untertitel: 'Ein kritischer Fehler sperrt die Freigabe',
+    beschreibung:
+      'Release-Check: synthetische Tickets, Agent mit gewählter Prompt-Version, Schemaprüfung, Vergleich mit Sollwerten, Entscheidung und JSON-Bericht. Modelllauf auf manuellen Aufruf: dieselben Tickets über Ollama an ein lokales Modell, dieselbe Auswertung, gespeicherter Bericht. Öffentliche Demo: gespeicherte Berichte, Webseite nur lesend, Reverse Proxy.',
+    bahnen: [
+      {
+        titel: 'Release-Check', takt: 'vor jedem Release',
+        stationen: [
+          { label: 'Tickets', note: 'synthetisch' },
+          { label: 'Agent', note: 'Prompt-Version' },
+          { label: 'Schema', note: 'Validierung' },
+          { label: 'Vergleich', note: 'Sollwerte' },
+          { label: 'Entscheidung', note: 'Freigabe · Sperre' },
+          { label: 'Bericht', note: 'JSON · Exit-Code' },
+        ],
+      },
+      {
+        titel: 'Modelllauf', takt: 'manueller Aufruf',
+        stationen: [
+          { label: 'Tickets', note: 'dieselben Daten' },
+          { label: 'Ollama', note: 'lokales Modell' },
+          { label: 'Auswertung', note: 'dieselbe Regel' },
+          { label: 'Bericht', note: 'gespeichert' },
+        ],
+      },
+      {
+        titel: 'Öffentliche Demo', takt: 'nur lesend',
+        stationen: [
+          { label: 'Berichte', note: 'gespeichert' },
+          { label: 'Webseite', note: 'ohne Modell' },
+          { label: 'Reverse Proxy', note: 'HTTPS' },
+        ],
+      },
+    ],
+  },
 ];

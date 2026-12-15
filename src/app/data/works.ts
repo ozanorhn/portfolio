@@ -1033,6 +1033,7 @@ const REIHENFOLGE = [
   'pocket-ai-agent',
   'leistungsnachweis-automation',
   'ki-rechnungspruefung',
+  'ki-agenten-release-check',
   'recruiting-jobs-sync',
   'conversational-ai-meeting-assistant',
   'grounding-page-generator',

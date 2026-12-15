@@ -61,6 +61,10 @@ export const WEITERLESEN: Record<string, Weiterlesen> = {
     projekte: ['ai-visibility-monitoring-platform'],
     begriffe: ['llms-txt', 'geo-generative-engine-optimization', 'structured-output'],
   },
+  'ki-agenten-release-check': {
+    projekte: ['ki-rechnungspruefung', 'mcp-plattform-self-hosted'],
+    begriffe: ['system-prompt', 'structured-output', 'human-in-the-loop', 'lokales-llm'],
+  },
   'conversational-ai-meeting-assistant': {
     projekte: ['pocket-ai-agent'],
     begriffe: ['llm'],

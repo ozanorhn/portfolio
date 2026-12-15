@@ -519,4 +519,117 @@ export const SYSTEME: Work[] = [
         'gehören ausschließlich in den Credential Store.',
     ],
   },
+
+  {
+    slug: 'ki-agenten-release-check',
+    seoTitel: 'KI-Agenten vor dem Release prüfen: Prompt-Evaluation',
+    seoBeschreibung:
+      'Fallstudie mit Live-Demo: Ein Release-Check vergleicht zwei Prompt-Versionen an 30 synthetischen Tickets und sperrt jede Version mit kritischem Fehler.',
+    nr: '',
+    titel: 'KI-Agenten vor dem Release prüfen',
+    kicker: 'Evaluation · Release-Check · Prompt-Versionen',
+    lede:
+      'Ein automatischer Check vergleicht zwei Prompt-Versionen eines Ticket-Agenten und sperrt ' +
+      'die Freigabe, sobald ein dringendes Ticket falsch behandelt wird.',
+    status: 'Öffentliche Demo mit synthetischen Daten',
+    reife: 'prototyp',
+    aufgabenteilung: {
+      ki:
+        'Der Agent legt je Ticket Zielteam, Priorität und die Pflicht zur menschlichen Prüfung fest. In der Demo sind diese Antworten simuliert, im separaten Modelllauf kommen sie von einem lokalen Modell über Ollama.',
+      software:
+        'Validiert jede Antwort gegen ein Schema, vergleicht sie mit den Sollwerten und entscheidet nach fester Regel über Freigabe oder Sperre.',
+      mensch:
+        'Legt Sollwerte und Freigaberegel fest und wählt die Prompt-Version für das Release.',
+    },
+    herkunft: 'eigen',
+    gruppe: 'weitere',
+    kontext: 'Eigenes Engineering-Projekt',
+    stack: [
+      'Python',
+      'FastAPI',
+      'Pydantic',
+      'Ollama',
+      'pytest',
+      'Docker Compose',
+      'GitHub Actions',
+      'Caddy',
+    ],
+    sprachen: ['Python'],
+    plate: {
+      kind: 'systembild',
+      ref: 'ki-agenten-release-check',
+      alt: 'Systembild Release-Check: Bahnen für den Release-Check mit Freigabe oder Sperre, den Modelllauf über Ollama und die öffentliche Demo.',
+    },
+    fluss: [
+      { label: 'Tickets', note: 'synthetisch' },
+      { label: 'Agent', note: 'Prompt V1 oder V2' },
+      { label: 'Schema', note: 'Validierung' },
+      { label: 'Vergleich', note: 'Soll und Ist' },
+      { label: 'Entscheidung', note: 'Freigabe oder Sperre' },
+    ],
+    highlights: [
+      { label: 'Meine Rolle', wert: 'Eigenes Projekt, umgesetzt mit Claude Code' },
+      { label: 'Kern', wert: 'Ein kritischer Fehler sperrt, auch bei hoher Quote' },
+      { label: 'Daten', wert: '30 erfundene Tickets, keine Kundendaten' },
+    ],
+    ausgangspunkt: [
+      'Eine kleine Änderung am Prompt kann einen Agenten an einer Stelle verschlechtern, die in ' +
+        'einer Durchschnittsquote kaum auffällt. Bei Servicetickets ist das riskant: Ein Kunde ' +
+        'will eine Abbuchung stoppen und erwähnt nebenbei, dass sein Schaltkasten verschmort riecht.',
+    ],
+    ueberblick: [],
+    beitrag: [
+      'Eigenes Projekt. Aufgabe, Freigaberegel und Anforderungen an Architektur und Betrieb habe ' +
+        'ich vorgegeben. Code, Tests und Testdaten sind nach diesen Vorgaben mit Claude Code entstanden.',
+    ],
+    architektur: [
+      'Tickets, Sollwerte und Prompts liegen in getrennten Dateien. Der Agent bekommt nur den ' +
+        'Tickettext und die Prompt-Version. Die Auswertung prüft danach jede Antwort, berechnet ' +
+        'Quote und kritische Fehler und schreibt einen JSON-Bericht. Der Exit-Code trägt die ' +
+        'Entscheidung, damit eine CI die Version stoppen kann.',
+      'Die Demo nutzt simulierte Antworten und braucht kein Modell. Ein zweiter Modus schickt ' +
+        'dieselben Tickets über Ollama an ein lokales Modell und nutzt dieselbe Auswertung. Die ' +
+        'Webseite zeigt nur gespeicherte Berichte.',
+    ],
+    entscheidungen: [
+      {
+        titel: 'Kritische Fehler zählen getrennt von der Quote',
+        text:
+          'Freigegeben wird ab 90 Prozent richtiger Entscheidungen und nur ohne kritischen ' +
+          'Fehler. Kritisch ist bei dringenden Tickets ein falsches Team, eine zu niedrige ' +
+          'Priorität oder eine ausgelassene Prüfung durch einen Menschen.',
+      },
+      {
+        titel: 'Unklare Ergebnisse führen zur Sperre',
+        text:
+          'Fehlende, doppelte, unbekannte oder ungültige Antworten sperren die Version. Der ' +
+          'Bericht entsteht auch dann und nennt den Grund.',
+      },
+      {
+        titel: 'Simulation und Modelllauf bleiben getrennt',
+        text:
+          'Die Seite kennzeichnet ihre Werte als simuliert. Ein Lauf mit echtem Modell startet ' +
+          'nur von Hand und schreibt eigene Berichte mit Modellkennung, Laufzeit und Tokens.',
+      },
+      {
+        titel: 'Kein Modellzugriff über die Webseite',
+        text:
+          'Besucher können kein Modell starten. Der Webdienst läuft ohne Schlüssel, mit ' +
+          'schreibgeschütztem Dateisystem und in einem anderen Netzwerk als Ollama.',
+      },
+    ],
+    ergebnis: [
+      'In der simulierten Demo hat Version 2 bei 29 von 30 Tickets recht und wird trotzdem ' +
+        'gesperrt: Sie schickt das Ticket mit der Brandgefahr an die Abrechnung.',
+      'Derselbe Check lässt sich auch mit einem lokalen Modell über Ollama ausführen. Die ' +
+        'öffentliche Demo zeigt nur die simulierten Antworten.',
+    ],
+    erkenntnisse: [
+      'Eine hohe Quote allein reicht als Freigabe nicht, wenn ein einzelner Fehler gefährlich ' +
+        'ist. Die simulierten Werte zeigen, wie der Check arbeitet, nicht wie gut ein Modell ist; ' +
+        'dafür braucht es mehrere echte Läufe und mehr Testfälle. Der GitHub-Workflow ist ' +
+        'vorbereitet, lief aber noch nicht in einem Repository.',
+    ],
+    links: [{ label: 'Live-Demo öffnen', href: 'https://release-check.ozan-orhan.com' }],
+  },
 ];
