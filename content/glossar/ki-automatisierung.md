@@ -37,7 +37,8 @@
     "workflow-automatisierung"
   ],
   "verwandteArtikel": [
-    "n8n-agents-vs-ai-agent-node"
+    "n8n-agents-vs-ai-agent-node",
+    "ki-tools-arbeitsalltag-quick-write-chatgpt-work"
   ],
   "verwandteProjekte": [
     "leistungsnachweis-automation",

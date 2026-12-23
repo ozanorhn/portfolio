@@ -11,8 +11,8 @@
     "LLM Visibility"
   ],
   "kurzdefinition": "KI-Sichtbarkeit ist das Maß dafür, wie oft und in welcher Form eine Marke, eine Website oder eine Seite in Antworten von KI-Systemen wie ChatGPT, Perplexity oder den KI-Übersichten von Google genannt oder als Quelle zitiert wird.",
-  "seoTitel": "KI-Sichtbarkeit (AI Visibility): Was ist das?",
-  "seoBeschreibung": "Was ist KI-Sichtbarkeit? Erwähnungen und Zitate in KI-Antworten, die wichtigsten Kennzahlen, Messung mit Prompt-Sets, Search Console und Bing.",
+  "seoTitel": "KI-Sichtbarkeit (AI Visibility): Definition und Messung",
+  "seoBeschreibung": "KI-Sichtbarkeit zeigt, wie oft KI-Systeme wie ChatGPT, Perplexity und Google eine Marke nennen oder zitieren. Kennzahlen, Messung und Fehler.",
   "erstveroeffentlicht": "2026-10-19T09:00:00Z",
   "aktualisiert": "2026-10-19T09:00:00Z",
   "steckbriefAussagen": [
@@ -41,7 +41,10 @@
     "ki-suche",
     "llms-txt"
   ],
-  "verwandteArtikel": [],
+  "verwandteArtikel": [
+    "ki-sichtbarkeit-messen-metriken-ga4-prompt-tracking",
+    "geo-b2b-leitfaden-ki-sichtbarkeit"
+  ],
   "verwandteProjekte": [
     "ai-visibility-monitoring-platform"
   ],

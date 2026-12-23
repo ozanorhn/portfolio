@@ -103,7 +103,7 @@ const BASIS: Work[] = [
   // ── 01 ────────────────────────────────────────────────────────────────
   {
     slug: 'pocket-ai-agent',
-    seoTitel: 'Hermes: Voice AI Agent mit MCP und ESP32-S3',
+    seoTitel: 'Pocket AI Agent Hermes: Voice AI mit MCP und ESP32-S3',
     seoBeschreibung:
       'Fallstudie: Selbst gehosteter Sprachagent auf ESP32-S3. Aufnahme auf dem Gerät, Agentenlogik mit Python und FastAPI auf dem Server, Toolzugriff über MCP.',
     nr: '01',

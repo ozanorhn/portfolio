@@ -12,10 +12,10 @@
     "Answer Engine"
   ],
   "kurzdefinition": "Eine KI-Suche ist ein Suchsystem, das eine Frage nicht mit einer Linkliste beantwortet, sondern passende Webseiten abruft und ein Sprachmodell daraus eine formulierte Antwort mit Quellenangaben erzeugen lässt, etwa ChatGPT Search, Perplexity oder der Google KI-Modus.",
-  "seoTitel": "KI-Suche: Wie Suchen mit KI funktioniert",
-  "seoBeschreibung": "Was ist eine KI-Suche und wie sucht man mit KI? ChatGPT Search, Perplexity, Gemini und Google KI-Modus im Vergleich zur klassischen Suche.",
+  "seoTitel": "KI-Suche: Google, ChatGPT & Co. als Suchmaschine mit KI",
+  "seoBeschreibung": "Mit KI suchen: Wie die Google KI-Suche, ChatGPT Search und Perplexity funktionieren, worin sie sich unterscheiden und wie du gute Antworten bekommst.",
   "erstveroeffentlicht": "2026-10-19T09:00:00Z",
-  "aktualisiert": "2026-10-19T09:00:00Z",
+  "aktualisiert": "2026-12-23T14:00:00Z",
   "steckbriefAussagen": [
     "Eine KI-Suche kombiniert eine Websuche mit einem Sprachmodell: Erst werden passende Seiten abgerufen, dann formuliert das Modell daraus eine Antwort mit Quellen.",
     "Bekannte KI-Suchen sind ChatGPT Search, Perplexity, Gemini mit Google-Suche sowie die Übersichten mit KI und der KI-Modus in der Google-Suche.",
@@ -118,6 +118,10 @@
     {
       "frage": "Wie wird eine Website in KI-Suchen gefunden?",
       "antwort": "Eine Website muss zuerst für die Crawler des jeweiligen Dienstes erreichbar sein, etwa Googlebot für die Google-Suche, OAI-SearchBot für ChatGPT Search und PerplexityBot für Perplexity. Danach entscheidet die Qualität der Inhalte, ob das System eine Seite für eine Antwort auswählt. Klare Definitionen, belegte Aussagen und eigenständige Inhalte erhöhen die Chance, zitiert zu werden, garantieren es aber nicht."
+    },
+    {
+      "frage": "Hat Google eine KI-Suche?",
+      "antwort": "Ja, Google bietet zwei Formen der KI-Suche. Die Übersichten mit KI erscheinen bei einem Teil der Suchen als Zusammenfassung über den normalen Ergebnissen. Der KI-Modus ist eine eigene Ansicht, in der eine KI-Antwort mit Links die Ergebnisliste ersetzt und Folgefragen möglich sind. In Deutschland gibt es den KI-Modus seit dem 7. Oktober 2025."
     }
   ]
 }
@@ -161,6 +165,27 @@ Bei Gemini ist eine Besonderheit zu beachten: Mit dem robots.txt-Token Google-Ex
 **Perplexity** sucht nach eigener Darstellung in Echtzeit im Web, fasst die Funde zusammen und versieht jede Antwort mit nummerierten Quellenverweisen (Perplexity Help Center, Stand: Oktober 2026). Die Funktion Deep Research führt laut Perplexity Dutzende Suchen automatisch aus und liest Hunderte Quellen.
 
 Die **Google-Suche** bietet zwei Formen der KI-Suche: die [Übersichten mit KI](/glossar/ai-overviews/) über den normalen Ergebnissen und den [Google KI-Modus](/glossar/google-ki-modus/) als eigene Ansicht.
+
+## Wie funktioniert die Google KI-Suche?
+
+Die Google KI-Suche besteht aus zwei Funktionen, die beide auf dem Suchindex von Google aufbauen:
+
+- **Übersichten mit KI:** eine Zusammenfassung über der normalen Linkliste. Sie erscheint nur bei einem Teil der Suchen, vor allem bei Wissensfragen.
+- **KI-Modus:** eine eigene Ansicht, in der die KI-Antwort die Linkliste ersetzt. Folgefragen laufen im selben Gespräch weiter.
+
+Seit Januar 2026 hängen beide zusammen: Wer zu einer Übersicht mit KI eine Folgefrage stellt, landet im KI-Modus (Google, Januar 2026). In Deutschland und auf Deutsch gibt es den KI-Modus seit dem 7. Oktober 2025 (Google, Oktober 2025).
+
+## Wie sucht man mit KI?
+
+Mit KI zu suchen heißt, eine vollständige Frage zu stellen, statt einzelne Stichwörter einzugeben. Diese Schritte helfen bei jeder Suchmaschine mit KI:
+
+1. **Ganze Frage schreiben.** „Welche Heizung passt zu einem Haus von 1965 mit Heizkörpern?“ liefert mehr als „Heizung Altbau“.
+2. **Rahmen nennen.** Ort, Budget, Zeitraum oder Vorwissen grenzen die Antwort ein.
+3. **Nachfragen.** Der Zusammenhang bleibt erhalten, eine Folgefrage muss nicht alles wiederholen.
+4. **Quellen öffnen.** Die verlinkten Seiten zeigen, ob die Zusammenfassung stimmt und wie aktuell sie ist.
+5. **Bei wichtigen Themen gegenprüfen.** Zu Geld, Recht und Gesundheit gehört ein Blick in die Originalquelle.
+
+Für eine bestimmte Website, eine Telefonnummer oder Öffnungszeiten bleibt die klassische Suche meist der kürzere Weg.
 
 ## Was ist der Unterschied zwischen KI-Suche, klassischer Suche und Chatbot?
 

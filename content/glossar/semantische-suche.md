@@ -42,7 +42,8 @@
     "query-fan-out"
   ],
   "verwandteArtikel": [
-    "agentic-rag-mcp-architektur"
+    "agentic-rag-mcp-architektur",
+    "hybride-suche-rag-bm25-rrf"
   ],
   "verwandteProjekte": [
     "wissensbasis-rag-mcp"

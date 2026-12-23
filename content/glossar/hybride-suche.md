@@ -41,7 +41,8 @@
     "vektordatenbank"
   ],
   "verwandteArtikel": [
-    "company-brain-aufbauen-rag-architektur"
+    "company-brain-aufbauen-rag-architektur",
+    "hybride-suche-rag-bm25-rrf"
   ],
   "verwandteProjekte": [],
   "quellen": [

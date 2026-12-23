@@ -38,7 +38,10 @@
     "ki-halluzination",
     "lokales-llm"
   ],
-  "verwandteArtikel": [],
+  "verwandteArtikel": [
+    "zero-data-retention-ki-prompt-leaks",
+    "claude-in-microsoft-copilot-office-work-iq"
+  ],
   "verwandteProjekte": [],
   "quellen": [
     {

@@ -50,7 +50,8 @@
     "mcp-model-context-protocol"
   ],
   "verwandteArtikel": [
-    "company-brain-aufbauen-rag-architektur"
+    "company-brain-aufbauen-rag-architektur",
+    "ai-workspace-vergleich-claude-canvas-copilot"
   ],
   "verwandteProjekte": [],
   "quellen": [

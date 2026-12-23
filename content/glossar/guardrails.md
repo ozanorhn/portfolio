@@ -36,7 +36,10 @@
     "human-in-the-loop",
     "structured-output"
   ],
-  "verwandteArtikel": [],
+  "verwandteArtikel": [
+    "mcp-sicherheit-ki-agenten-tool-poisoning-schutz",
+    "human-in-the-loop-ki-agenten"
+  ],
   "verwandteProjekte": [
     "mcp-plattform-self-hosted"
   ],

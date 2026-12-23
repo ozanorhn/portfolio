@@ -10,7 +10,7 @@
   ],
   "kurzdefinition": "Reranking ist ein zweiter Suchschritt, bei dem ein spezielles Modell die Treffer einer ersten Suche neu nach Relevanz sortiert, damit nur die passendsten Textstellen weiterverwendet werden.",
   "seoTitel": "Reranking in RAG: Zweistufige Suche für bessere Antworten",
-  "seoBeschreibung": "Was ist Reranking? Wie ein Reranker Suchtreffer für RAG neu sortiert: Beispiel, Bi-Encoder vs. Cross-Encoder, Benchmark-Werte und typische Fehler.",
+  "seoBeschreibung": "Wie Reranking in RAG funktioniert: Ein Reranker sortiert Suchtreffer neu. Mit Beispiel, Bi-Encoder vs. Cross-Encoder und typischen Fehlern.",
   "erstveroeffentlicht": "2026-10-14T09:00:00Z",
   "aktualisiert": "2026-10-14T09:00:00Z",
   "steckbriefAussagen": [
@@ -41,7 +41,8 @@
     "vektordatenbank"
   ],
   "verwandteArtikel": [
-    "company-brain-aufbauen-rag-architektur"
+    "company-brain-aufbauen-rag-architektur",
+    "hybride-suche-rag-bm25-rrf"
   ],
   "verwandteProjekte": [],
   "quellen": [

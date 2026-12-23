@@ -40,7 +40,8 @@
   ],
   "verwandteArtikel": [
     "company-brain-aufbauen-rag-architektur",
-    "agentic-rag-mcp-architektur"
+    "agentic-rag-mcp-architektur",
+    "hybride-suche-rag-bm25-rrf"
   ],
   "verwandteProjekte": [
     "wissensbasis-rag-mcp"
@@ -153,6 +154,6 @@ Für die Antwort braucht es feste Testfragen mit geprüften Musterantworten. Wer
 
 ## Was ist der Unterschied zwischen RAG und Agentic RAG?
 
-Klassisches RAG folgt einem festen Ablauf: eine Suche, Treffer in den Prompt, Antwort. [Agentic RAG](/glossar/agentic-rag/) überlässt einem [KI-Agenten](/glossar/ki-agent/) die Entscheidung, welche Quellen er in welcher Reihenfolge abfragt und ob er nachsucht.
+Klassisches RAG folgt einem festen Ablauf: eine Suche, Treffer in den Prompt, Antwort. Agentic RAG ist eine Weiterentwicklung davon ([Agentic RAG: Definition und Beispiel](/glossar/agentic-rag/)): Es überlässt einem [KI-Agenten](/glossar/ki-agent/) die Entscheidung, welche Quellen er in welcher Reihenfolge abfragt und ob er nachsucht.
 
 Im Projekt Wissensbasis ist die Suche als Werkzeug über das [Model Context Protocol](/glossar/mcp-model-context-protocol/) verfügbar. Der Agent entscheidet selbst, wann er es aufruft. Mehr zu dieser Architektur steht im Artikel [Agentic RAG mit MCP](/blog/agentic-rag-mcp-architektur/).

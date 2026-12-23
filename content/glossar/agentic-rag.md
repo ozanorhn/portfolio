@@ -6,7 +6,7 @@
   "thema": "rag_suche",
   "alternativeNamen": [],
   "kurzdefinition": "Agentic RAG ist eine Weiterentwicklung von RAG, bei der ein KI-Agent selbst entscheidet, welche Datenquellen er in welcher Reihenfolge abfragt.",
-  "seoTitel": "Was ist Agentic RAG? Unterschied zu RAG",
+  "seoTitel": "Agentic RAG: Definition und Unterschied zu RAG",
   "seoBeschreibung": "Was ist Agentic RAG? Definition, Praxisbeispiel mit MCP, Entwurfsmuster, Risiken und wann sich Agentic RAG gegenüber klassischem RAG lohnt.",
   "erstveroeffentlicht": "2026-10-14T09:00:00Z",
   "aktualisiert": "2026-10-14T09:00:00Z",

@@ -58,7 +58,9 @@
   "verwandteArtikel": [
     "mcp-server-mit-n8n-erstellen",
     "agentic-rag-mcp-architektur",
-    "reverse-engineering-claude-ghidra-mcp"
+    "reverse-engineering-claude-ghidra-mcp",
+    "mcp-sicherheit-ki-agenten-tool-poisoning-schutz",
+    "mcp-2026-07-28-zustandslose-spezifikation"
   ],
   "verwandteProjekte": [
     "wissensbasis-rag-mcp",

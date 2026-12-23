@@ -11,8 +11,8 @@
     "Lokale LLMs"
   ],
   "kurzdefinition": "Ein lokales LLM ist ein Sprachmodell, das auf eigener Hardware läuft, etwa auf einem Rechner im Büro oder einem eigenen Server, statt über die Cloud eines Anbieters.",
-  "seoTitel": "Lokale LLMs (Local LLM): Modelle, Vorteile & Einsatz",
-  "seoBeschreibung": "Was ist ein lokales LLM? Sprachmodelle auf eigener Hardware: passende Open-Weight-Modelle, Vergleich zur Cloud, Quantisierung und Betrieb.",
+  "seoTitel": "Lokales LLM: Was ist das und welche Modelle gibt es?",
+  "seoBeschreibung": "Ein lokales LLM läuft auf eigener Hardware statt in der Cloud. Welche Modelle es gibt, was Quantisierung bringt und für welche Aufgaben es sich eignet.",
   "erstveroeffentlicht": "2026-10-14T09:00:00Z",
   "aktualisiert": "2026-10-21T12:00:00Z",
   "steckbriefAussagen": [
@@ -37,7 +37,10 @@
     "token",
     "fine-tuning"
   ],
-  "verwandteArtikel": [],
+  "verwandteArtikel": [
+    "zero-data-retention-ki-prompt-leaks",
+    "claude-dsgvo-konform-unternehmen"
+  ],
   "verwandteProjekte": [],
   "quellen": [
     {

@@ -10,10 +10,10 @@
     "MAS"
   ],
   "kurzdefinition": "Ein Multi-Agent-System ist eine KI-Anwendung, in der mehrere KI-Agenten mit getrennten Aufgaben zusammenarbeiten, meist gesteuert von einem Orchestrator, der Arbeit verteilt und die Ergebnisse zusammenführt.",
-  "seoTitel": "Multi-Agent-System: Aufbau, Muster und Grenzen",
-  "seoBeschreibung": "Was ist ein Multi-Agent-System? Wie Orchestrator, Worker und Kritiker zusammenarbeiten, wann sich mehrere KI-Agenten lohnen und was sie kosten.",
+  "seoTitel": "Multi-Agent-System: KI-Agenten richtig orchestrieren",
+  "seoBeschreibung": "KI-Agenten-Orchestrierung einfach erklärt: Wie Orchestrator, Worker und Kritiker in einem Multi-Agent-System arbeiten und wann es sich lohnt.",
   "erstveroeffentlicht": "2026-12-10T21:00:00Z",
-  "aktualisiert": "2026-12-10T21:00:00Z",
+  "aktualisiert": "2026-12-23T14:00:00Z",
   "steckbriefAussagen": [
     "Ein Multi-Agent-System verteilt eine Aufgabe auf mehrere KI-Agenten, die jeweils eigene Anweisungen, Werkzeuge und ein eigenes Kontextfenster haben.",
     "Das verbreitetste Muster ist Orchestrator und Worker: Ein Agent zerlegt die Aufgabe, andere bearbeiten die Teile, der Orchestrator führt die Ergebnisse zusammen.",
@@ -41,7 +41,8 @@
     "token"
   ],
   "verwandteArtikel": [
-    "agentic-rag-mcp-architektur"
+    "agentic-rag-mcp-architektur",
+    "claude-code-subagents-explore-agent"
   ],
   "verwandteProjekte": [
     "seo-agent-multi-agent-system"
@@ -79,6 +80,10 @@
     {
       "frage": "Was ist ein Orchestrator in einem Multi-Agent-System?",
       "antwort": "Der Orchestrator ist der Agent, der eine Aufgabe zerlegt, die Teilaufgaben an andere Agenten vergibt und deren Ergebnisse zusammenführt. Anthropic beschreibt dieses Muster als Orchestrator-Worker. Der Orchestrator entscheidet dabei selbst, wie viele Teilaufgaben nötig sind, statt einem festen Ablauf zu folgen."
+    },
+    {
+      "frage": "Was bedeutet KI-Agenten-Orchestrierung?",
+      "antwort": "KI-Agenten-Orchestrierung bedeutet, dass eine steuernde Instanz mehrere KI-Agenten koordiniert: Sie zerlegt eine Aufgabe, verteilt die Teile, gibt jedem Agenten nur die nötigen Daten und Werkzeuge und führt die Ergebnisse zusammen. Diese Rolle übernimmt entweder ein eigener Orchestrator-Agent oder ein fester Ablauf im Code."
     }
   ]
 }

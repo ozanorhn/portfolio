@@ -9,10 +9,10 @@
     "JSON-Mode"
   ],
   "kurzdefinition": "Structured Output ist die Fähigkeit eines Sprachmodells, seine Antwort in einem fest vorgegebenen Format zu liefern, meist als JSON nach einem bestimmten Schema.",
-  "seoTitel": "Structured Output (OpenAI & Co.): JSON nach Schema",
-  "seoBeschreibung": "Was ist Structured Output? Sprachmodelle antworten als JSON nach festem Schema. Mit Funktionsweise, Vergleich zum JSON-Mode, n8n und Grenzen.",
+  "seoTitel": "OpenAI Structured Output: JSON nach Schema mit Beispiel",
+  "seoBeschreibung": "Structured Output erklärt: Wie OpenAI, Claude und lokale Modelle JSON nach festem Schema liefern. Mit Python-Beispiel, Vergleich zum JSON-Mode und Grenzen.",
   "erstveroeffentlicht": "2026-10-14T09:00:00Z",
-  "aktualisiert": "2026-10-14T09:00:00Z",
+  "aktualisiert": "2026-12-23T14:00:00Z",
   "steckbriefAussagen": [
     "Structured Output zwingt ein Sprachmodell, seine Antwort als JSON nach einem vorgegebenen Schema zu liefern.",
     "Der JSON-Mode garantiert nur gültiges JSON, Structured Output zusätzlich die Einhaltung des Schemas.",
@@ -44,7 +44,7 @@
     {
       "titel": "OpenAI API Docs: Structured model outputs",
       "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
-      "abgerufen": "2026-10-14"
+      "abgerufen": "2026-12-23"
     },
     {
       "titel": "Claude Docs: Structured outputs",
@@ -70,6 +70,10 @@
     {
       "frage": "Warum ist Structured Output für Automatisierungen wichtig?",
       "antwort": "Automatisierungen brauchen verlässliche Daten, etwa ein Feld „Kategorie“ mit festen Werten oder ein Datum im richtigen Format. Mit Structured Output lässt sich das erzwingen und prüfen, bevor die Daten in ein CRM oder eine Datenbank geschrieben werden. Pflichtfelder sollten trotzdem zusätzlich im Workflow geprüft werden."
+    },
+    {
+      "frage": "Wie nutzt man Structured Output mit OpenAI?",
+      "antwort": "In der Responses API von OpenAI übergibt man das JSON-Schema im Feld text.format mit dem Typ json_schema und strict auf true. Jedes Objekt im Schema braucht additionalProperties: false. Die Python- und JavaScript-Bibliotheken von OpenAI nehmen alternativ ein Pydantic- oder Zod-Modell entgegen."
     }
   ]
 }
@@ -90,6 +94,48 @@ Die Anwendung übergibt dem Modell zusammen mit dem Prompt ein JSON-Schema. Es l
 Bei echtem Structured Output prüft nicht erst die Anwendung das Ergebnis, sondern das Modell kann gar nicht anders antworten. Anthropic beschreibt, dass das Schema in eine Grammatik übersetzt wird, die die Ausgabe von Claude einschränkt; das Verfahren heißt Constrained Decoding (Anthropic, Structured Outputs). OpenAI formuliert das Ziel so, dass das Modell immer Antworten erzeugt, die dem übergebenen JSON-Schema entsprechen (OpenAI, Structured Outputs).
 
 Auch lokale Modelle unterstützen das. Ollama nimmt über das Feld format ein JSON-Schema entgegen und erzwingt damit die Struktur der Antwort (Ollama-Dokumentation, Structured Outputs); mehr dazu unter [lokales LLM](/glossar/lokales-llm/).
+
+## Wie nutzt man Structured Output mit OpenAI?
+
+In der Responses API von OpenAI steht das Schema im Feld `text.format`. Dieses Beispiel in Python liest aus einer Stellenanzeige zwei Felder aus:
+
+```python
+import json
+from openai import OpenAI
+
+client = OpenAI()
+antwort = client.responses.create(
+    model="MODELLNAME",  # ein aktuelles Modell aus der OpenAI-Modellliste
+    input="Senior Data Engineer (m/w/d) in Hannover, Vollzeit",
+    text={
+        "format": {
+            "type": "json_schema",
+            "name": "stelle",
+            "strict": True,
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "ort": {"type": ["string", "null"]},
+                    "seniority": {"type": "string", "enum": ["junior", "mid", "senior", "unbekannt"]},
+                },
+                "required": ["ort", "seniority"],
+                "additionalProperties": False,
+            },
+        }
+    },
+)
+
+if antwort.status == "completed" and antwort.output_text:
+    stelle = json.loads(antwort.output_text)
+```
+
+Drei Punkte sind dabei wichtig (OpenAI, Structured Outputs, Stand: Dezember 2026):
+
+- **`additionalProperties: false`** muss bei jedem Objekt im Schema stehen, sonst nimmt die API es im strikten Modus nicht an.
+- **Fehlende Werte** bildet man über den Typ `null` ab, wie im Beispiel beim Ort. So muss das Modell nichts erfinden.
+- **Ablehnungen und abgebrochene Antworten** halten sich nicht an das Schema. Deshalb prüft der Code zuerst den Status und ob überhaupt Text da ist.
+
+Wer nicht von Hand schreiben will, kann das Schema in Python als Pydantic-Modell und in JavaScript mit Zod definieren; die Bibliotheken von OpenAI wandeln es um (OpenAI, Structured Outputs).
 
 ## Structured Output vs. JSON-Mode: Was ist der Unterschied?
 

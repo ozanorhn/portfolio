@@ -36,7 +36,8 @@
   ],
   "verwandteArtikel": [
     "mcp-server-mit-n8n-erstellen",
-    "agentic-rag-mcp-architektur"
+    "agentic-rag-mcp-architektur",
+    "mcp-sicherheit-ki-agenten-tool-poisoning-schutz"
   ],
   "verwandteProjekte": [],
   "quellen": [
