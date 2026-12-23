@@ -10,7 +10,7 @@
     "MAS"
   ],
   "kurzdefinition": "Ein Multi-Agent-System ist eine KI-Anwendung, in der mehrere KI-Agenten mit getrennten Aufgaben zusammenarbeiten, meist gesteuert von einem Orchestrator, der Arbeit verteilt und die Ergebnisse zusammenführt.",
-  "seoTitel": "Multi-Agent-System: KI-Agenten richtig orchestrieren",
+  "seoTitel": "Multi-Agent-System: KI-Agenten-Orchestrierung erklärt",
   "seoBeschreibung": "KI-Agenten-Orchestrierung einfach erklärt: Wie Orchestrator, Worker und Kritiker in einem Multi-Agent-System arbeiten und wann es sich lohnt.",
   "erstveroeffentlicht": "2026-12-10T21:00:00Z",
   "aktualisiert": "2026-12-23T14:00:00Z",
