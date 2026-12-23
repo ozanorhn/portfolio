@@ -45,7 +45,7 @@ fi
 # via --user did not authenticate on the GitHub runner (GetPass() / 530).
 # --env-password avoids exposing the password in the process argument list.
 export LFTP_PASSWORD="$FTP_PASSWORD"
-timeout 12m lftp --env-password --user "$FTP_USERNAME" --port 21 "ftp://$FTP_SERVER" <<LFTP_CMDS
+timeout 20m lftp --env-password --user "$FTP_USERNAME" --port 21 "ftp://$FTP_SERVER" <<LFTP_CMDS
 set cmd:fail-exit yes
 set net:max-retries 2
 set net:timeout 20
