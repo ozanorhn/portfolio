@@ -1,8 +1,14 @@
-import { Component, ChangeDetectionStrategy, OnInit, computed, inject } from '@angular/core';
+import {
+  AfterViewInit, Component, ChangeDetectionStrategy, ElementRef, OnDestroy, OnInit, PLATFORM_ID,
+  computed, inject, signal, viewChildren,
+} from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { KopfComponent } from '../../ui/kopf';
 import { FussComponent } from '../../ui/fuss';
+import { TafelComponent } from '../../ui/tafel';
+import { SystemVisualComponent } from '../../ui/system-visual';
 import { LucideAngularModule, Mail, Github, Linkedin, MapPin, ArrowRight } from 'lucide-angular';
 import { SeoService } from '../../core/seo.service';
 import { PORTRAET_ALT, SITE, person, seiteUrl } from '../../core/site';
@@ -35,13 +41,18 @@ const HOME_ARTIKEL = [
   selector: 'app-home',
   standalone: true,
   imports: [
-    RouterLink, KopfComponent, FussComponent, LucideAngularModule,
+    RouterLink, KopfComponent, FussComponent, LucideAngularModule, TafelComponent, SystemVisualComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
+  private readonly platform = inject(PLATFORM_ID);
+  private readonly stuecke = viewChildren<ElementRef<HTMLElement>>('stueck');
+  private beobachter: IntersectionObserver | undefined;
+  /** Index des Projekts, das gerade in der Bildmitte steht; steuert die stehende Systemszene. */
+  readonly aktiv = signal(0);
   private readonly seo = inject(SeoService);
   readonly site = SITE;
   readonly IconMail = Mail;
@@ -54,6 +65,8 @@ export class HomeComponent implements OnInit {
   /** Berufliche und eigene Fallstudien ohne Ausbildungsprojekte. */
   readonly anzahlKern = WORKS.filter((w) => w.reife !== 'abgeschlossen').length;
   readonly anzahlImEinsatz = WORKS.filter((w) => w.reife === 'produktiv').length;
+  /** Fallstudien mit Messwerten; leer, solange keine Messung eingetragen ist. */
+  readonly gemessen = WORKS.filter((w) => !!w.messung);
   readonly schwerpunkte = SCHWERPUNKTE;
   readonly grundsaetze = GRUNDSAETZE;
   readonly reifeTitel = REIFE_TITEL;
@@ -74,6 +87,22 @@ export class HomeComponent implements OnInit {
   herkunft(w: Work): string {
     return w.herkunft === 'eigen' ? 'Eigenes Projekt' : 'Beruflich · anonymisiert';
   }
+
+  ngAfterViewInit(): void {
+    if (!isPlatformBrowser(this.platform) || typeof IntersectionObserver === 'undefined') return;
+    // Aktiv ist das Projekt, das den mittleren Streifen des Fensters schneidet.
+    this.beobachter = new IntersectionObserver(
+      (eintraege) => {
+        for (const e of eintraege) {
+          if (e.isIntersecting) this.aktiv.set(Number((e.target as HTMLElement).dataset['index']));
+        }
+      },
+      { rootMargin: '-45% 0px -45% 0px', threshold: 0 },
+    );
+    for (const s of this.stuecke()) this.beobachter.observe(s.nativeElement);
+  }
+
+  ngOnDestroy(): void { this.beobachter?.disconnect(); }
 
   ngOnInit(): void {
     this.seo.set({

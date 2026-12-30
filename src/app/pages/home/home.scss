@@ -1,215 +1,341 @@
 @use 'styles/tokens' as *;
 
-// Startseite: klare Blöcke, je Block eine Aufgabe.
-// Struktur vor Schmuck: wer scannt, findet Rolle, Projekte und Kontakt in Sekunden.
+// Startseite: je Block eine Aufgabe. Wer scannt, findet Rolle, Projekte und Kontakt in Sekunden.
 
 /* ─── Erstes Bild ──────────────────────────────────────────────────── */
 .auftakt {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
-  gap: clamp(32px, 6vw, 112px);
-  align-items: end;
-  padding-block: clamp(48px, 8vw, 128px) clamp(40px, 5vw, 80px);
+  @include millimeter;
   border-bottom: $strich-regel solid $linie;
+  /* Das Raster läuft nach links aus, damit der Text auf ruhigem Grund steht */
+  position: relative;
 }
-.auftakt__rolle {
-  display: block;
-  margin-bottom: clamp(16px, 1.8vw, 28px);
-  font-size: clamp(17px, 1.4vw, 21px);
-  font-weight: 600;
-  letter-spacing: -0.005em;
-  line-height: 1.3;
-  color: $petrol;
+.auftakt::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to right, var(--papier) 0%, var(--papier) 38%, transparent 78%);
 }
-.auftakt__these {
-  font-family: $sans;
-  font-weight: 750;
-  font-size: clamp(34px, 6.4vw, 96px);
-  line-height: 0.98;
-  letter-spacing: -0.035em;
+.auftakt__raster {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 372px);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: end;
+  padding-block: clamp(44px, 7vw, 104px) clamp(40px, 6vw, 88px);
+}
+.auftakt__these { font-weight: inherit; }
+.auftakt__aussage {
+  display: block; max-width: 13ch;
+  font-family: $display; font-weight: 650;
+  font-size: clamp(40px, 6.6vw, 96px);
+  line-height: 0.96; letter-spacing: -0.035em;
   text-wrap: balance;
 }
-.auftakt__aussage { display: block; max-width: 15ch; }
 /* Der Bindestrich in „KI-Automatisierung“ ist kein Trennpunkt */
 @media (min-width: $bp-s) { .zusammen { white-space: nowrap; } }
+.auftakt__rolle {
+  display: block;
+  margin-top: clamp(20px, 2.2vw, 32px);
+  font-family: $sans; font-size: clamp(18px, 1.5vw, 22px); font-weight: 600;
+  line-height: 1.3; letter-spacing: -0.005em;
+}
 .auftakt__lede {
-  margin-top: clamp(24px, 2.6vw, 40px);
-  font-size: clamp(18px, 1.35vw, 21px);
+  margin-top: $s3;
+  font-size: clamp(17px, 1.3vw, 19.5px);
   line-height: 1.55;
   color: $tusche-2;
-  max-width: 52ch;
+  max-width: 56ch;
 }
 .auftakt__aktionen {
   display: flex; flex-wrap: wrap; align-items: center; gap: $s3;
-  margin-top: clamp(28px, 3vw, 44px);
+  margin-top: clamp(28px, 3vw, 40px);
 }
 
-/* Steckbrief: Foto plus Kenndaten, ohne Rahmen, nur Linien */
+/* Steckbrief: ein ausgefülltes Blatt. Vordruck in Grau, Einträge in Tintenblau. */
+.steckbrief {
+  background: var(--flaeche);
+  border: $strich-regel solid $tusche;
+  box-shadow: 0 24px 48px -28px rgb(15 20 24 / 0.35);
+}
 .steckbrief__bild {
-  width: 100%; height: auto; aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: 4px;
+  width: 100%; height: auto; aspect-ratio: 5 / 4;
+  object-fit: cover; object-position: 50% 18%;
   background: $papier-tief;
+  border-bottom: $strich-regel solid $tusche;
 }
-.steckbrief__name {
-  margin-top: $s4;
-  font-weight: 700; font-size: 19px; letter-spacing: -0.01em;
-}
-.steckbrief__daten { margin-top: $s3; }
 .steckbrief__daten > div {
-  display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: $s3;
-  padding-block: 9px;
-  border-top: $strich-haar solid $linie;
+  display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: $s3;
+  padding: 10px $s4;
   font-size: 14.5px; line-height: 1.45;
 }
+.steckbrief__daten > div + div { border-top: $strich-regel solid $linie; }
 .steckbrief__daten dt { color: $tusche-2; }
-.steckbrief__daten dd { color: $tusche; }
+.steckbrief__daten dd { font-family: $mono; font-size: 13px; line-height: 1.6; color: $petrol; }
+
+/* Der eine gesetzte Moment: die Einträge werden nacheinander eingetragen */
+@media (prefers-reduced-motion: no-preference) {
+  .steckbrief__daten dd {
+    animation: eintragen 620ms $aus both;
+    animation-delay: calc(260ms + var(--i, 0) * 110ms);
+  }
+  .steckbrief__daten > div:nth-child(2) dd { --i: 1; }
+  .steckbrief__daten > div:nth-child(3) dd { --i: 2; }
+  .steckbrief__daten > div:nth-child(4) dd { --i: 3; }
+  .steckbrief__daten > div:nth-child(5) dd { --i: 4; }
+}
+@keyframes eintragen {
+  from { clip-path: inset(0 100% 0 0); opacity: 0.4; }
+  to   { clip-path: inset(0 0 0 0); opacity: 1; }
+}
 
 /* ─── Blöcke ──────────────────────────────────────────────────────── */
-.block { padding-block: clamp(64px, 7vw, 112px) 0; }
+.block { padding-block: clamp(72px, 9vw, 136px) 0; }
 .block__kopf {
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
-  gap: $s3 $s5; padding-bottom: $s5;
+  gap: $s2 $s5; padding-bottom: $s4;
+  border-bottom: $strich-stark solid $tusche;
 }
-.block__notiz { color: $tusche-2; font-size: 15.5px; }
+.block__notiz { color: $tusche-2; font-size: 16px; }
 .block__links { display: inline-flex; gap: $s5; }
 
-/* ─── Projekte als Index: eine Zeile pro Arbeit ───────────────────── */
-.index { border-top: $strich-stark solid $tusche; }
-.index__zeile {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr) 24px;
-  gap: $s3 clamp(20px, 3vw, 48px);
-  align-items: baseline;
-  padding: clamp(20px, 2.2vw, 30px) $s3;
-  margin-inline: -$s3;
-  border-bottom: $strich-regel solid $linie;
-  transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+/* ─── Gemessen: erscheint nur, wenn eine Fallstudie Messwerte trägt ── */
+.messkarte {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: $s5 clamp(24px, 4vw, 64px); align-items: end;
+  margin-top: $s5; padding: clamp(20px, 3vw, 40px);
+  border-color: $tusche;
+  transition: border-color 140ms linear;
 }
-.index__titel {
-  font-weight: 700;
-  font-size: clamp(20px, 1.9vw, 27px);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-  transition: color 120ms linear;
+.messkarte:hover { border-color: $petrol; }
+.messkarte__kopf { display: grid; gap: $s2; }
+.messkarte__titel {
+  font-family: $display; font-weight: 650; font-size: clamp(23px, 2.3vw, 32px);
+  line-height: 1.1; letter-spacing: -0.022em;
 }
-.index__satz { font-size: 15.5px; line-height: 1.55; color: $tusche-2; max-width: 56ch; }
-.index__meta { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
-.index__herkunft { color: $tusche-2; }
-.index__stack { font-size: 11.5px; }
-.index__pfeil {
-  align-self: center; color: $tusche-2;
-  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), color 120ms linear;
+.messkarte__frage { color: $tusche-2; font-size: 16.5px; line-height: 1.5; max-width: 44ch; }
+.messkarte__zahlen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: $s5; }
+.messkarte__wert {
+  display: block; font-family: $display; font-weight: 650; color: $petrol;
+  font-size: clamp(34px, 4vw, 60px); line-height: 1; letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
 }
-.index__zeile:hover { background: $papier-tief; }
-.index__zeile:hover .index__titel,
-.index__zeile:hover .index__pfeil { color: $petrol; }
-.index__zeile:hover .index__pfeil { transform: translateX(4px); }
-@media (prefers-reduced-motion: reduce) {
-  .index__zeile:hover .index__pfeil { transform: none; }
-}
+.messkarte__label { display: block; margin-top: $s2; font-size: 14.5px; line-height: 1.4; color: $tusche-2; }
 
-/* ─── Schwerpunkte: zwei Spalten, oben eine Linie, kein Kasten ────── */
-.felder {
+/* ─── Ausgewählte Projekte: Text läuft, die Systemszene bleibt stehen ─ */
+.werk {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(32px, 3.4vw, 56px) clamp(32px, 4vw, 72px);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  column-gap: clamp(32px, 6vw, 104px);
+  align-items: start;
 }
+.stueck {
+  padding-block: clamp(40px, 6vw, 88px);
+  border-bottom: $strich-regel solid $linie;
+}
+.stueck:last-child { border-bottom: 0; padding-bottom: 0; }
+.stueck__bild { display: none; margin-bottom: $s5; padding: clamp(10px, 3vw, 20px); }
+.stueck__titel {
+  font-family: $display; font-weight: 650;
+  font-size: clamp(28px, 3.2vw, 46px);
+  line-height: 1.04; letter-spacing: -0.028em; text-wrap: balance;
+}
+.stueck__titel a { transition: color 140ms linear; }
+.stueck__titel a:hover { color: $petrol; }
+.stueck__lede { margin-top: $s4; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.5; max-width: 48ch; }
+.stueck__daten { margin-block: $s5 $s3; border-top: $strich-regel solid $linie; }
+.stueck__daten > div {
+  display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: $s4;
+  padding-block: 12px; border-bottom: $strich-regel solid $linie;
+  font-size: 15.5px; line-height: 1.5;
+}
+.stueck__daten dt { color: $tusche-2; font-size: 14.5px; padding-top: 1px; }
+.stueck__daten dd.eintrag { padding-top: 2px; }
+
+.werk__buehne {
+  position: sticky; top: clamp(24px, 12vh, 120px);
+  padding-top: clamp(40px, 6vw, 88px);
+}
+.werk__rahmen {
+  aspect-ratio: 16 / 11;
+  display: grid; place-items: center;
+  padding: clamp(16px, 2.4vw, 36px);
+  border-color: $tusche;
+}
+.werk__szene { width: 100%; }
+.werk__szene app-tafel { box-shadow: 0 0 0 1px var(--tusche); }
+@media (prefers-reduced-motion: no-preference) {
+  .werk__szene { animation: szene 520ms $aus both; }
+}
+@keyframes szene {
+  from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(10px); }
+  to   { opacity: 1; clip-path: inset(0 0 0 0); transform: none; }
+}
+.werk__marken {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: $s3;
+  margin-top: $s3;
+}
+.werk__marken li {
+  padding-top: $s2; border-top: $strich-stark solid $linie;
+  font-size: 13px; line-height: 1.35; color: $tusche-2;
+  transition: color 200ms linear, border-color 200ms linear;
+}
+.werk__marken li.ist-aktiv { color: $tusche; border-top-color: $petrol; font-weight: 500; }
+
+/* ─── Arbeitsweise: das dunkle Band, vier Grundsätze groß gesetzt ──── */
+.band {
+  margin-top: clamp(72px, 9vw, 136px);
+  padding-block: clamp(56px, 7vw, 112px);
+  background: #0E141B; color: #E6ECEF;
+  @include millimeter;
+  --raster: #17212B; --raster-fein: #121A22;
+}
+.band__titel { color: #8C9AA3; font-size: clamp(19px, 1.5vw, 22px); letter-spacing: -0.01em; }
+.grundsaetze {
+  margin-top: clamp(24px, 3vw, 40px);
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(36px, 5vw, 72px) clamp(32px, 6vw, 104px);
+}
+.grundsatz__titel {
+  font-family: $display; font-weight: 650;
+  font-size: clamp(26px, 3vw, 44px); line-height: 1.04; letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+.grundsatz__text { margin: $s3 0 0; font-size: 17px; line-height: 1.55; color: #A9B6BE; max-width: 46ch; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .grundsatz__titel {
+      background: linear-gradient(to right, #E6ECEF 50%, #4B5A66 50%) 100% 0 / 200% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: lesen linear both; animation-timeline: view(); animation-range: entry 15% cover 45%;
+    }
+  }
+}
+@keyframes lesen { to { background-position: 0 0; } }
+
+/* ─── Schwerpunkte: Feld, Beschreibung, Beleg ─────────────────────── */
 .feld {
-  padding-top: $s4;
-  border-top: $strich-stark solid $tusche;
-  scroll-margin-top: 96px;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
+  gap: $s3 clamp(24px, 3vw, 56px);
+  padding-block: clamp(24px, 2.8vw, 36px);
+  border-bottom: $strich-regel solid $linie;
+  scroll-margin-top: 24px;
 }
 .feld__titel {
-  font-weight: 700; font-size: clamp(19px, 1.6vw, 23px);
-  line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance;
+  font-family: $display; font-weight: 650; font-size: clamp(21px, 1.9vw, 27px);
+  line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance;
 }
-.feld__text { margin-top: $s3; font-size: 15.5px; line-height: 1.6; color: $tusche-2; max-width: 60ch; }
-.feld__belege { margin-top: $s3; font-size: 15px; line-height: 1.6; }
-.feld__label { margin-right: $s2; font-weight: 600; color: $tusche; }
+.feld__text { font-size: 16.5px; line-height: 1.6; color: $tusche-2; max-width: 58ch; }
+.feld__label { font-size: 13px; font-weight: 500; color: $tusche-2; }
+.feld__belege ul { margin-top: 6px; }
+.feld__belege li { font-size: 15.5px; line-height: 1.4; }
+.feld__belege li + li { margin-top: 6px; }
+.feld__belege a { display: inline-block; padding-block: 2px; }
 
-/* ─── Über mich und Arbeitsweise ──────────────────────────────────── */
+/* ─── Über mich und Technologien: Titel links, Inhalt rechts ──────── */
 .profil {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  gap: $s5 clamp(32px, 4vw, 72px);
+  gap: $s5 clamp(24px, 3vw, 56px);
   padding-top: $s4;
   border-top: $strich-stark solid $tusche;
 }
-.profil__text { max-width: 64ch; }
-.profil__text p { font-size: 16.5px; line-height: 1.65; color: $tusche-2; }
+.profil__text { max-width: 66ch; }
+.profil__text p { font-size: 17.5px; line-height: 1.65; color: $tusche-2; }
 .profil__text p + p { margin-top: $s4; }
-.profil__text .profil__intro { font-size: clamp(19px, 1.5vw, 22px); line-height: 1.5; color: $tusche; }
-
-.grundsaetze {
-  margin-top: clamp(40px, 4vw, 64px);
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: $s5 clamp(20px, 2.4vw, 40px);
+.profil__text .profil__intro {
+  font-family: $display; font-weight: 600; letter-spacing: -0.015em;
+  font-size: clamp(22px, 2.1vw, 30px); line-height: 1.25; color: $tusche; text-wrap: pretty;
 }
-.grundsatz { padding-top: $s3; border-top: $strich-regel solid $linie; }
-.grundsatz__titel { font-weight: 700; font-size: 16.5px; line-height: 1.3; letter-spacing: -0.01em; }
-.grundsatz__text { margin: $s2 0 0; font-size: 14.5px; line-height: 1.55; color: $tusche-2; }
+
+.technik__zeile {
+  display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: $s2 $s5;
+  padding-block: 14px; border-bottom: $strich-regel solid $linie;
+}
+.technik__zeile:first-child { padding-top: 0; }
+.technik__zeile dt { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; }
+.technik__zeile dt lucide-icon { color: $tusche-2; flex: none; }
+.technik__zeile dd {
+  font-family: $mono; font-size: 13.5px; line-height: 1.75; color: $petrol;
+  /* Angular entfernt den Leerraum zwischen den Spans; Flex-Wrap stellt den Umbruchpunkt wieder her. */
+  display: flex; flex-wrap: wrap; align-items: baseline;
+}
+.technik__eintrag { white-space: nowrap; }
+.technik__eintrag:not(:last-child)::after { content: '·'; padding-inline: 8px; color: $tusche-2; }
 
 /* ─── Wissen ──────────────────────────────────────────────────────── */
-.artikelliste { border-top: $strich-stark solid $tusche; }
 .artikelliste__link {
-  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: $s2 clamp(24px, 3vw, 48px);
-  padding-block: $s5; border-bottom: $strich-regel solid $linie;
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 24px;
+  gap: $s2 clamp(24px, 3vw, 56px); align-items: start;
+  padding-block: clamp(20px, 2.4vw, 30px); border-bottom: $strich-regel solid $linie;
 }
 .artikelliste__titel {
-  font-weight: 650; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.3; letter-spacing: -0.01em;
-  transition: color 120ms linear;
+  font-family: $display; font-weight: 600; font-size: clamp(19px, 1.7vw, 24px);
+  line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance;
+  transition: color 140ms linear;
 }
-.artikelliste__link:hover .artikelliste__titel { color: $petrol; }
-.artikelliste__kurz { color: $tusche-2; font-size: 15px; line-height: 1.55; max-width: 68ch; }
+.artikelliste__kurz { color: $tusche-2; font-size: 16px; line-height: 1.55; max-width: 64ch; }
+.artikelliste__pfeil { color: $tusche-2; margin-top: 4px; transition: transform 220ms $aus, color 140ms linear; }
+.artikelliste__link:hover .artikelliste__titel,
+.artikelliste__link:hover .artikelliste__pfeil { color: $petrol; }
+.artikelliste__link:hover .artikelliste__pfeil { transform: translateX(4px); }
 
-/* ─── Kontakt: der Abschluss ist eine Einladung, groß gesetzt ─────── */
-.block--kontakt { padding-bottom: clamp(48px, 6vw, 96px); }
+/* ─── Kontakt: der Abschluss in Tintenblau ────────────────────────── */
 .kontakt {
-  padding: clamp(40px, 5vw, 80px) clamp(24px, 4vw, 64px);
-  background: $platte; color: $kreide;
-  border-radius: 4px;
+  margin-top: clamp(72px, 9vw, 136px);
+  padding-block: clamp(56px, 8vw, 128px);
+  background: #1A3BD1; color: #fff;
 }
+.kontakt ::selection { background: #fff; color: #1A3BD1; }
+.kontakt :focus-visible { outline-color: #fff; }
 .kontakt__titel {
-  font-weight: 750; font-size: clamp(34px, 4.6vw, 68px);
-  line-height: 1; letter-spacing: -0.03em;
+  font-family: $display; font-weight: 650; font-size: clamp(44px, 7.4vw, 96px);
+  line-height: 0.96; letter-spacing: -0.035em;
 }
-.kontakt__zeile { margin-top: $s4; color: $kreide-2; font-size: 16.5px; line-height: 1.55; max-width: 56ch; }
+.kontakt__zeile { margin-top: $s5; color: #DCE3FF; font-size: 18px; line-height: 1.55; max-width: 56ch; }
 .kontakt__mail { margin-top: clamp(24px, 3vw, 40px); }
 .kontakt__mail a {
-  font-weight: 600; font-size: clamp(20px, 2.4vw, 32px); letter-spacing: -0.015em;
-  color: $kreide;
-  border-bottom: $strich-stark solid var(--petrol-platte);
-  transition: color 120ms linear;
+  font-family: $display; font-weight: 600; font-size: clamp(22px, 3.2vw, 44px); letter-spacing: -0.02em;
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em;
+  text-decoration-color: rgb(255 255 255 / 0.45);
+  transition: text-decoration-color 140ms linear;
+  overflow-wrap: anywhere;
 }
-.kontakt__mail a:hover { color: var(--petrol-platte); }
-.kontakt__links { display: flex; flex-wrap: wrap; gap: 0 $s5; margin-top: $s4; color: $kreide-2; font-size: 15px; }
+.kontakt__mail a:hover { text-decoration-color: #fff; }
+.kontakt__links { display: flex; flex-wrap: wrap; gap: 0 $s6; margin-top: $s4; color: #DCE3FF; font-size: 16px; }
 /* Berührungsziele: 44 px hoch */
 .kontakt__links a, .kontakt__links li { display: inline-flex; align-items: center; gap: $s2; min-height: 44px; }
-.kontakt__links a { transition: color 120ms linear; }
-.kontakt__links a:hover { color: $kreide; }
+.kontakt__links a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.3em; transition: color 140ms linear, text-decoration-color 140ms linear; }
+.kontakt__links a:hover { color: #fff; text-decoration-color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .artikelliste__link:hover .artikelliste__pfeil { transform: none; }
+}
 
 /* ─── Schmal ──────────────────────────────────────────────────────── */
 @media (max-width: $bp-l) {
-  .grundsaetze { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .feld { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .feld__titel { grid-column: 1 / -1; }
 }
 @media (max-width: $bp-m) {
-  .auftakt { grid-template-columns: minmax(0, 1fr); align-items: start; }
-  .steckbrief { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 0 $s4; }
-  .steckbrief__bild { grid-row: span 2; }
-  .steckbrief__name { margin-top: 0; }
-  .steckbrief__daten > div { grid-template-columns: 88px minmax(0, 1fr); font-size: 14px; }
-  .index__zeile { grid-template-columns: minmax(0, 1fr) 24px; }
-  .index__titel, .index__satz, .index__meta { grid-column: 1; }
-  .index__pfeil { grid-column: 2; grid-row: 1; }
-  .index__meta { flex-direction: row; flex-wrap: wrap; gap: 4px $s4; }
-  .felder, .profil, .artikelliste__link { grid-template-columns: minmax(0, 1fr); }
+  .auftakt::before { background: linear-gradient(to bottom, var(--papier) 0%, var(--papier) 45%, transparent 100%); }
+  .auftakt__raster { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .steckbrief { display: grid; grid-template-columns: 132px minmax(0, 1fr); max-width: 560px; }
+  .steckbrief__bild { height: 100%; aspect-ratio: auto; border-bottom: 0; border-right: $strich-regel solid $tusche; }
+  .steckbrief__daten > div { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 8px $s3; }
+  .steckbrief__daten dt { font-size: 12.5px; }
+  .werk { grid-template-columns: minmax(0, 1fr); }
+  .werk__buehne { display: none; }
+  .stueck__bild { display: block; }
+  .stueck { padding-block: clamp(36px, 7vw, 56px); }
+  .grundsaetze, .profil, .messkarte { grid-template-columns: minmax(0, 1fr); }
+  .artikelliste__link { grid-template-columns: minmax(0, 1fr) 24px; }
+  .artikelliste__kurz { grid-column: 1; }
+  .artikelliste__pfeil { grid-column: 2; grid-row: 1; }
+  .technik__zeile { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: $bp-s) {
-  .steckbrief { grid-template-columns: minmax(0, 1fr); }
-  .steckbrief__bild { grid-row: auto; max-width: 160px; }
-  .steckbrief__name { margin-top: $s4; }
-  .grundsaetze { grid-template-columns: minmax(0, 1fr); }
+  .feld { grid-template-columns: minmax(0, 1fr); }
+  .steckbrief { grid-template-columns: 104px minmax(0, 1fr); }
+  .steckbrief__daten > div:nth-child(n + 4) { display: none; }
+  .stueck__daten > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .messkarte__zahlen { grid-template-columns: minmax(0, 1fr); }
 }

@@ -5,52 +5,59 @@
    Hell ist der Standard. Dunkel spiegelt die Palette an den benannten
    Gegenwerten, die das System für die Plattenflächen ohnehin führt. */
 :root {
-  --papier:        #F5F2ED;
-  --papier-tief:   #EBE7E0;
-  --tusche:        #1A1917;
-  --tusche-2:      #5F5B54;
-  --linie:         #D6D1C8;
-  --petrol:        #17403C;
-  --petrol-schwach: #93A9A5;
+  --papier:        #F4F6F3;
+  --papier-tief:   #E9EEEA;
+  --tusche:        #0F1418;
+  --tusche-2:      #4E5A60;
+  --linie:         #CDD6D0;
+  /* Tintenblau: alles, was eingetragen, verlinkt oder gemessen ist */
+  --petrol:        #1A3BD1;
+  --petrol-schwach: #A6B4EC;
+  --raster:        #DDE5DF;
+  --raster-fein:   #E9EEEA;
+  --signal:        #C2410C;
 
-  --platte:        #1C1B19;
-  --kreide:        #E8E4DC;
-  --kreide-2:      #8F8A81;
-  --linie-platte:  #3A3833;
-  --petrol-platte: #479A84;
+  --platte:        #0E141B;
+  --kreide:        #E6ECEF;
+  --kreide-2:      #8C9AA3;
+  --linie-platte:  #26323C;
+  --petrol-platte: #8FA5FF;
 
   /* Akzente für Systemvisuals: je System eine Farbe, gedämpft und druckfest */
-  --akz-petrol:    #1F7A6A;
-  --akz-indigo:    #4D55C7;
-  --akz-bernstein: #C47A12;
-  --akz-koralle:   #CC5236;
-  --akz-salbei:    #4F8743;
-  --akz-himmel:    #2280B0;
-  --flaeche:       #FBF9F5;
+  --akz-petrol:    #0F7A6C;
+  --akz-indigo:    #1A3BD1;
+  --akz-bernstein: #B86A0B;
+  --akz-koralle:   #C2410C;
+  --akz-salbei:    #3F7D3A;
+  --akz-himmel:    #1C78A8;
+  --flaeche:       #FBFCFA;
 
   color-scheme: light;
 }
 
 [data-theme='dunkel'] {
-  --papier:        #141310;
-  --papier-tief:   #1C1B18;
-  --tusche:        #E8E4DC;
-  --tusche-2:      #948E84;
-  --linie:         #33312B;
-  --petrol:        #6FB59D;
-  --petrol-schwach: #3D5C54;
+  --papier:        #0B1016;
+  --papier-tief:   #121922;
+  --tusche:        #E6ECEF;
+  --tusche-2:      #93A1AA;
+  --linie:         #26323C;
+  --petrol:        #8FA5FF;
+  --petrol-schwach: #3B4A8C;
+  --raster:        #172029;
+  --raster-fein:   #111820;
+  --signal:        #FB8A4C;
 
   /* Plattenflächen bleiben Flächen: eine Stufe heller als der Seitengrund */
-  --platte:        #201F1C;
-  --linie-platte:  #403D37;
+  --platte:        #131B24;
+  --linie-platte:  #2C3945;
 
   --akz-petrol:    #5CC2A8;
-  --akz-indigo:    #8F96F0;
+  --akz-indigo:    #8FA5FF;
   --akz-bernstein: #E9A94A;
-  --akz-koralle:   #F0866B;
+  --akz-koralle:   #FB8A4C;
   --akz-salbei:    #8CC27E;
   --akz-himmel:    #6BB8E3;
-  --flaeche:       #1A1916;
+  --flaeche:       #0F151C;
 
   color-scheme: dark;
 }
@@ -75,6 +82,7 @@ body {
   font-family: $sans;
   font-size: 17px;
   line-height: 1.6;
+  caret-color: $petrol;
   font-variant-numeric: proportional-nums;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -82,10 +90,12 @@ body {
 }
 
 /* ─── Browserflächen, die sonst niemandem gehören ───────────────────── */
-::selection { background: $petrol; color: $papier; }
+::selection { background: $petrol; color: #fff; }
+[data-theme='dunkel'] ::selection { color: #0B1016; }
 :focus-visible {
   outline: 2px solid $petrol;
   outline-offset: 3px;
+  border-radius: 2px;
 }
 ::-webkit-scrollbar { width: 11px; height: 11px; }
 ::-webkit-scrollbar-track { background: $papier-tief; }
@@ -113,49 +123,51 @@ body {
 
 /* ─── Schriftrollen ─────────────────────────────────────────────────── */
 .display {
-  font-family: $sans;
-  font-weight: 750;
-  font-size: clamp(38px, 5.4vw, 80px);
-  line-height: 1;
-  letter-spacing: -0.035em;
+  font-family: $display;
+  font-weight: 650;
+  font-size: clamp(40px, 6vw, 88px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 .titel {
-  font-family: $sans;
-  font-weight: 700;
-  font-size: clamp(29px, 3.4vw, 48px);
-  line-height: 1.08;
+  font-family: $display;
+  font-weight: 650;
+  font-size: clamp(32px, 4.2vw, 60px);
+  line-height: 1.02;
   letter-spacing: -0.028em;
   text-wrap: balance;
 }
 .untertitel {
-  font-family: $sans;
-  font-weight: 750;
-  font-size: clamp(24px, 2.4vw, 34px);
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+  font-family: $display;
+  font-weight: 650;
+  font-size: clamp(25px, 2.5vw, 36px);
+  line-height: 1.1;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
 }
 .lede {
   font-family: $sans;
-  font-size: clamp(18px, 1.35vw, 21px);
-  line-height: 1.55;
+  font-size: clamp(18px, 1.4vw, 21px);
+  line-height: 1.5;
   color: $tusche;
 }
+/* Vordruck: die Beschriftung eines Feldes. Klein, ruhig, nie versal gesperrt. */
 .meta {
   font-family: $sans;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   line-height: 1.4;
   color: $tusche-2;
 }
+/* Eintrag: was in ein Feld geschrieben wurde, also Stack, Status, Messwert. */
 .mono {
   font-family: $mono;
   overflow-wrap: break-word;
-  font-size: 12px;
-  letter-spacing: 0.03em;
-  line-height: 1.5;
+  font-size: 12.5px;
+  letter-spacing: 0;
+  line-height: 1.55;
   color: $tusche-2;
   font-variant-numeric: tabular-nums;
 }
@@ -190,122 +202,71 @@ a.textlink {
 .prosa a:hover,
 a.textlink:hover { text-decoration-color: $petrol; }
 
-/* ─── Handlung als beschriftete Linie, nie als Pille ────────────────── */
+/* ─── Handlung ──────────────────────────────────────────────────────── */
 .aktion {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-family: $sans;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: $tusche;
-  padding-block: 12px;
-  border-bottom: $strich-regel solid $linie;
-  transition: border-color 120ms linear, color 120ms linear;
+  color: $petrol;
+  padding-block: 10px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  text-decoration-color: var(--petrol-schwach);
+  transition: text-decoration-color 140ms linear;
 }
-.aktion:hover { color: $petrol; border-bottom-color: $petrol; }
-.aktion--primaer { border-bottom-width: $strich-stark; border-bottom-color: $tusche; }
-.aktion--primaer:hover { border-bottom-color: $petrol; }
+.aktion:hover { text-decoration-color: $petrol; }
 
 .knopf {
   display: inline-flex; align-items: center; gap: $s2;
-  height: 44px; padding-inline: $s5;
+  height: 48px; padding-inline: 22px;
   background: $tusche; color: $papier;
-  border: $strich-regel solid $tusche; border-radius: 2px;
-  font-family: $sans; font-size: 12.5px; font-weight: 600;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  transition: background-color 120ms linear, border-color 120ms linear, color 120ms linear;
+  border: $strich-regel solid $tusche; border-radius: 3px;
+  font-family: $sans; font-size: 15.5px; font-weight: 600;
+  transition: background-color 140ms linear, border-color 140ms linear, color 140ms linear;
 }
+.knopf lucide-icon { transition: transform 220ms $aus; }
 .knopf:hover { background: $petrol; border-color: $petrol; color: $papier; }
+.knopf:hover lucide-icon:last-child { transform: translateX(3px); }
+[data-theme='dunkel'] .knopf:hover { color: var(--papier); }
 .knopf--leise { background: transparent; color: $tusche; border-color: $tusche; }
 .knopf--leise:hover { background: $tusche; border-color: $tusche; color: $papier; }
+.knopf--leise:hover lucide-icon:last-child { transform: none; }
 .rundknopf {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 44px; height: 44px;
-  border: $strich-regel solid $linie; border-radius: 2px;
-  color: $tusche-2;
-  transition: color 120ms linear, border-color 120ms linear, background-color 120ms linear;
-}
-.rundknopf:hover { color: $petrol; border-color: $petrol; background: $papier-tief; }
-
-/* ─── Tech-Stack ────────────────────────────────────────────────────── */
-.techstack { row-gap: $s6; align-items: start; }
-.techstack__titel { grid-column: 1 / 4; }
-.techstack__gruppen {
-  grid-column: 5 / 13;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: clamp(24px, 3vw, 40px);
-}
-@media (max-width: $bp-s) {
-  .techstack__gruppen { grid-template-columns: 1fr; }
-}
-.techstack__gruppe {
-  min-width: 0;
-  padding-block: $s4 $s5;
-  border-top: $strich-regel solid $linie;
-}
-.techstack__gruppe dt {
-  display: flex;
-  align-items: center;
-  gap: $s2;
-  font-family: $sans;
-  font-size: 13.5px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  width: 48px; height: 48px;
+  border: $strich-regel solid $linie; border-radius: 3px;
   color: $tusche;
+  transition: color 140ms linear, border-color 140ms linear;
 }
-.techstack__gruppe dt lucide-icon { color: $petrol; flex: none; }
-/* Jede Gruppe trägt die Farbe ihres Systembereichs */
-.techstack__gruppe { border-top: 2px solid var(--c, var(--linie)); }
-.techstack__gruppe:nth-child(1) { --c: var(--akz-indigo); }
-.techstack__gruppe:nth-child(2) { --c: var(--akz-petrol); }
-.techstack__gruppe:nth-child(3) { --c: var(--akz-himmel); }
-.techstack__gruppe:nth-child(4) { --c: var(--akz-koralle); }
-.techstack__gruppe:nth-child(5) { --c: var(--akz-bernstein); }
-.techstack__gruppe:nth-child(6) { --c: var(--akz-salbei); }
-.techstack__gruppe dt lucide-icon { color: var(--c, $petrol); }
-.techstack__gruppe dd {
-  margin: $s3 0 0;
-  font-family: $mono;
-  font-size: 12.5px;
-  line-height: 1.7;
-  color: $tusche-2;
-  /* Angular entfernt den Leerraum zwischen den Spans, damit fehlt der Zeilenumbruch-
-     Punkt. Flex-Wrap stellt ihn unabhängig vom Markup wieder her. */
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-}
-/* Einträge brechen zwischen sich um, nie innerhalb eines Namens.
-   Der Trenner hängt hinten, damit keine Folgezeile mit einem Punkt beginnt. */
-.techstack__eintrag { white-space: nowrap; }
-.techstack__eintrag:not(:last-child)::after {
-  content: '·';
-  padding-inline: 7px;
-  color: $linie;
+.rundknopf:hover { color: $petrol; border-color: $petrol; }
+@media (prefers-reduced-motion: reduce) {
+  .knopf:hover lucide-icon:last-child { transform: none; }
 }
 
 /* ─── Fließtext ─────────────────────────────────────────────────────── */
 .prosa {
-  /* Langer Lesetext bleibt in der Serife; Oberfläche und Überschriften stehen in der Grotesk. */
-  font-family: $serif;
-  font-variant-numeric: oldstyle-nums proportional-nums;
+  font-family: $sans;
+  font-size: 17.5px;
+  line-height: 1.65;
   max-width: 68ch;
   overflow-wrap: break-word;
   p + p { margin-top: 1.1em; }
   h2 {
-    font-family: $sans; font-weight: 700; letter-spacing: -0.02em;
+    font-family: $display; font-weight: 650; letter-spacing: -0.02em;
     font-size: clamp(22px, 2vw, 28px); line-height: 1.2;
     margin-top: 2em; margin-bottom: 0.5em;
   }
   h3 {
-    font-family: $sans; font-weight: 600; font-size: 15px;
-    letter-spacing: 0.04em; margin-top: 1.6em; margin-bottom: 0.4em;
+    font-family: $sans; font-weight: 600; font-size: 18px;
+    letter-spacing: -0.005em; margin-top: 1.6em; margin-bottom: 0.4em;
   }
   h4 {
-    font-family: $sans; font-weight: 600; font-size: 13.5px;
-    letter-spacing: 0.03em; margin-top: 1.3em; margin-bottom: 0.3em; color: $tusche-2;
+    font-family: $sans; font-weight: 600; font-size: 15.5px;
+    letter-spacing: 0; margin-top: 1.3em; margin-bottom: 0.3em; color: $tusche-2;
   }
   strong { font-weight: 600; }
   ul { margin: 0.9em 0; }
@@ -337,11 +298,11 @@ a.textlink:hover { text-decoration-color: $petrol; }
   width: 100%;
   border-collapse: collapse;
   font-family: $sans;
-  font-size: 13.5px;
+  font-size: 15px;
   font-variant-numeric: tabular-nums;
   th {
-    text-align: left; font-weight: 600; font-size: 11.5px;
-    letter-spacing: 0.1em; text-transform: uppercase; color: $tusche-2;
+    text-align: left; font-weight: 500; font-size: 13px;
+    color: $tusche-2;
     padding: 0 $s5 $s3 0; border-bottom: $strich-regel solid $linie; white-space: nowrap;
   }
   td { padding: $s3 $s5 $s3 0; vertical-align: top; border-bottom: $strich-haar solid $linie; }
@@ -378,10 +339,8 @@ a.textlink:hover { text-decoration-color: $petrol; }
     content: attr(data-label);
     display: block;
     margin-bottom: 2px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-size: 13px;
+    font-weight: 500;
     color: $tusche-2;
   }
 }
@@ -390,11 +349,8 @@ a.textlink:hover { text-decoration-color: $petrol; }
 .skip {
   position: absolute; left: -9999px; top: 0; z-index: 100;
   background: $tusche; color: $papier; padding: 12px 18px;
-  font-family: $sans; font-size: 13px; letter-spacing: 0.06em;
+  font-family: $sans; font-size: 15px; font-weight: 600;
   &:focus { left: 0; }
-}
-@media (max-width: $bp-m) {
-  .techstack__titel, .techstack__gruppen { grid-column: 1 / -1; }
 }
 
 .sr-only {
@@ -412,7 +368,18 @@ a.textlink:hover { text-decoration-color: $petrol; }
 
 /* Lange deutsche Komposita („Prozessautomatisierung“) in Überschriften auf schmalen Geräten trennen */
 .display, .titel, .untertitel, .prosa h2 {
-  hyphens: auto;
-  -webkit-hyphens: auto;
   overflow-wrap: break-word;
 }
+@media (max-width: $bp-s) {
+  .display, .titel, .untertitel, .prosa h2 { hyphens: auto; -webkit-hyphens: auto; }
+}
+
+/* ─── Messfläche: Millimeterpapier unter allem, was gezeigt oder gemessen wird ─ */
+.messflaeche {
+  @include millimeter;
+  background-color: var(--flaeche);
+  border: $strich-regel solid $linie;
+}
+
+/* ─── Belegt und offen: durchgezogen heißt nachgewiesen, gestrichelt heißt offen ─ */
+.eintrag { font-family: $mono; font-size: 13px; line-height: 1.55; color: $petrol; font-variant-numeric: tabular-nums; }

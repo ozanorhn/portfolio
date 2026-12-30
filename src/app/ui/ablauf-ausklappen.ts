@@ -45,10 +45,8 @@ import { Component, ChangeDetectionStrategy, input } from '@angular/core';
         cursor: pointer;
         list-style: none;
         font-family: $sans;
-        font-size: 13px;
+        font-size: 15.5px;
         font-weight: 600;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
         color: $tusche;
       }
       .ak__kopf::-webkit-details-marker {

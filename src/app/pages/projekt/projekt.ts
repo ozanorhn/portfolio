@@ -11,7 +11,8 @@ import { AgentStateFlowComponent } from '../../ui/agent-state-flow';
 import { ToolInvocationComponent, type ToolAufruf } from '../../ui/tool-invocation';
 import { ApprovalExampleComponent } from '../../ui/approval-example';
 import { CaseStudyNavComponent } from '../../ui/case-study-nav';
-import { LucideAngularModule, ArrowUpRight } from 'lucide-angular';
+import { LucideAngularModule, ArrowRight, ArrowUpRight } from 'lucide-angular';
+import { MesswerteComponent } from '../../ui/messwerte';
 import { SeoService } from '../../core/seo.service';
 import { AnalyticsService } from '../../core/analytics.service';
 import { SITE, seiteUrl } from '../../core/site';
@@ -34,7 +35,7 @@ import { WEITERLESEN } from '../../data/weiterlesen';
   imports: [
     RouterLink, KopfComponent, FussComponent, TafelComponent, SystemFlowComponent,
     AgentStateFlowComponent, ToolInvocationComponent, ApprovalExampleComponent,
-    CaseStudyNavComponent, LucideAngularModule, SystemVisualComponent, AblaufAusklappenComponent,
+    CaseStudyNavComponent, LucideAngularModule, SystemVisualComponent, AblaufAusklappenComponent, MesswerteComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './projekt.html',
@@ -46,6 +47,7 @@ export class ProjektComponent {
   /** Zuletzt gemeldete Fallstudie: ein Event pro Aufruf, auch wenn der effect erneut läuft. */
   private gemeldet: string | null = null;
   readonly IconExtern = ArrowUpRight;
+  readonly IconPfeil = ArrowRight;
   readonly reifeTitel = REIFE_TITEL;
   readonly site = SITE;
   readonly slug = input<string>('');

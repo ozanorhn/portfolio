@@ -51,15 +51,15 @@ function ogHtml(a) {
     day: 'numeric', month: 'long', year: 'numeric',
   });
   return `<!doctype html><html lang="de"><head><meta charset="utf-8"><style>
-@font-face { font-family: Archivo; src: url(/assets/fonts/archivo-normal-latin.woff2) format('woff2'); font-weight: 100 900; }
-@font-face { font-family: Mono; src: url(/assets/fonts/spline-sans-mono-normal-latin.woff2) format('woff2'); }
+@font-face { font-family: Titel; src: url(/assets/fonts/bricolage-grotesque-latin.woff2) format('woff2'); font-weight: 500 700; }
+@font-face { font-family: Mono; src: url(/assets/fonts/ibm-plex-mono-400-latin.woff2) format('woff2'); }
 * { margin: 0; box-sizing: border-box; }
-body { width: 1200px; height: 630px; padding: 72px 80px; background: #F5F2ED; color: #1A1917;
-  display: flex; flex-direction: column; justify-content: space-between; font-family: Archivo, sans-serif; }
-.mono { font-family: Mono, monospace; font-size: 24px; color: #6E6A63; letter-spacing: .02em; }
+body { width: 1200px; height: 630px; padding: 72px 80px; background: #F4F6F3; color: #0F1418;
+  display: flex; flex-direction: column; justify-content: space-between; font-family: Titel, sans-serif; }
+.mono { font-family: Mono, monospace; font-size: 24px; color: #4E5A60; letter-spacing: .02em; }
 h1 { font-size: 66px; line-height: 1.08; font-weight: 700; letter-spacing: -.02em; max-width: 1000px;
   display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-.fuss { display: flex; justify-content: space-between; border-top: 2px solid #D6D1C8; padding-top: 28px; }
+.fuss { display: flex; justify-content: space-between; border-top: 2px solid #1A3BD1; padding-top: 28px; }
 </style></head><body>
 <p class="mono">ozan.orhan / Blog</p>
 <h1>${esc(a.titel)}</h1>

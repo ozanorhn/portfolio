@@ -1,18 +1,19 @@
 <app-kopf />
 
 @if (work(); as w) {
+  <div class="fortschritt" aria-hidden="true"></div>
   <main id="inhalt" class="wrap">
     <header class="einstieg grid" [class.einstieg--bild]="w.plate?.kind === 'bild'"
       [class.einstieg--seite]="w.visual && w.layout !== 'buehne' && w.plate?.kind !== 'bild'" [attr.data-motiv]="w.visual">
       <div class="einstieg__text">
         <h1 class="titel">{{ w.titel }}</h1>
         <p class="lede einstieg__lede">{{ w.lede }}</p>
+        <p class="eintrag einstieg__marke">Projekt {{ w.nr }} · {{ w.kicker }}</p>
         <p class="einstieg__autor">Fallstudie von <a routerLink="/facts">{{ site.name }}</a>, {{ site.rolle }} aus Hannover</p>
-        <p class="mono einstieg__marke">Projekt {{ w.nr }} · {{ w.kicker }}</p>
       </div>
       <!-- Ein Foto als Tafel ist selbst die Hauptvisualisierung; dann keine zweite Szene daneben -->
       @if (w.visual && w.layout !== 'buehne' && w.plate?.kind !== 'bild') {
-        <div class="einstieg__visual">
+        <div class="einstieg__visual messflaeche">
           <app-system-visual [motiv]="w.visual" [alt]="'Systemszene ' + w.titel + ': ' + w.lede" />
         </div>
       }
@@ -24,7 +25,7 @@
     </header>
 
     @if (w.visual && w.layout === 'buehne') {
-      <div class="buehne" [attr.data-motiv]="w.visual">
+      <div class="buehne messflaeche" [attr.data-motiv]="w.visual">
         <app-system-visual [motiv]="w.visual" [alt]="'Systemszene ' + w.titel + ': ' + w.lede" />
       </div>
     }
@@ -55,6 +56,13 @@
         </div>
       </dl>
     </section>
+
+    @if (w.messung) {
+      <section id="messung" class="messung" aria-labelledby="t-messung">
+        <h2 id="t-messung" class="untertitel messung__titel">Messwerte</h2>
+        <app-messwerte [messung]="w.messung" />
+      </section>
+    }
 
     <!-- Mit eigener Systemszene wandert das Diagramm aufklappbar in den Abschnitt Architektur -->
     @if (w.plate?.kind === 'systembild' && !w.visual) {
@@ -98,13 +106,13 @@
             <h2 id="t-teilung" class="untertitel teil__titel">Wer macht was</h2>
             <dl class="teilung">
               @if (a.ki) {
-                <div class="teilung__spalte"><dt class="meta">KI</dt><dd>{{ a.ki }}</dd></div>
+                <div class="teilung__spalte" data-rolle="ki"><dt>KI</dt><dd>{{ a.ki }}</dd></div>
               }
               @if (a.software) {
-                <div class="teilung__spalte"><dt class="meta">Deterministische Software</dt><dd>{{ a.software }}</dd></div>
+                <div class="teilung__spalte" data-rolle="software"><dt>Deterministische Software</dt><dd>{{ a.software }}</dd></div>
               }
               @if (a.mensch) {
-                <div class="teilung__spalte"><dt class="meta">Mensch</dt><dd>{{ a.mensch }}</dd></div>
+                <div class="teilung__spalte" data-rolle="mensch"><dt>Mensch</dt><dd>{{ a.mensch }}</dd></div>
               }
             </dl>
           </section>
@@ -253,10 +261,10 @@
 
     @if (naechste(); as n) {
       <nav class="weiter" aria-label="Weiteres Projekt">
-        <hr class="regel-stark" />
         <a class="weiter__link" [routerLink]="['/projekte', n.slug]">
           <span class="meta">Nächstes Projekt</span>
-          <span class="untertitel weiter__titel">{{ n.titel }}</span>
+          <span class="titel weiter__titel">{{ n.titel }}<lucide-icon [img]="IconPfeil" [size]="34" [strokeWidth]="1.6" aria-hidden="true" /></span>
+          <span class="weiter__lede">{{ n.lede }}</span>
         </a>
         <p><a class="aktion" routerLink="/projekte">Alle Projekte</a></p>
       </nav>

@@ -31,15 +31,15 @@ import type { Abschnitt } from '../data/works';
     `
       @use 'styles/tokens' as *;
       .csn { position: sticky; top: $s6; }
-      .csn__liste { display: flex; flex-direction: column; gap: $s2; }
+      .csn__liste { display: flex; flex-direction: column; gap: 0; }
       .csn__link {
-        display: block; padding: 4px 0 4px $s4;
-        border-left: $strich-regel solid $linie;
-        font-family: $sans; font-size: 12.5px; letter-spacing: 0.04em; color: $tusche-2;
+        display: block; padding: 7px 0 7px $s4;
+        border-left: $strich-stark solid $linie;
+        font-family: $sans; font-size: 15px; color: $tusche-2;
         transition: color 120ms linear, border-color 120ms linear;
       }
       .csn__link:hover { color: $tusche; }
-      .csn__link.ist-aktiv { color: $petrol; border-left-color: $petrol; }
+      .csn__link.ist-aktiv { color: $tusche; font-weight: 600; border-left-color: $petrol; }
 
       @media (max-width: $bp-m) {
         .csn {

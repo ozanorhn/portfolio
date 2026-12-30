@@ -10,10 +10,10 @@ import { writeFileSync } from 'node:fs';
 import { SYSTEMBILDER } from './systembilder-daten.mjs';
 
 const F = {
-  platte: '#1C1B19', kreide: '#E8E4DC', kreide2: '#8A857C', linie: '#3A3833', petrol: '#3F8C79',
+  platte: '#0E141B', kreide: '#E6ECEF', kreide2: '#8C9AA3', linie: '#26323C', petrol: '#7C96FF',
 };
-const MONO = `'Spline Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace`;
-const SANS = 'Archivo, ui-sans-serif, system-ui, sans-serif';
+const MONO = `'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace`;
+const SANS = ''IBM Plex Sans', ui-sans-serif, system-ui, sans-serif';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const gross = (s) => esc(String(s).toUpperCase());
 

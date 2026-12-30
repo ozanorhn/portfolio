@@ -1,107 +1,126 @@
 @use 'styles/tokens' as *;
 
-.einstieg { padding-block: clamp(24px, 3vw, 44px) clamp(20px, 2.4vw, 32px); row-gap: $s5; align-items: end; }
-.einstieg__text { grid-column: 1 / 9; }
+/* Lesefortschritt: eine Linie am oberen Rand, nur wo der Browser sie ohne Skript führen kann */
+.fortschritt { display: none; }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fortschritt {
+      display: block; position: fixed; inset: 0 0 auto 0; z-index: 50; height: 3px;
+      background: $petrol; transform-origin: left center;
+      animation: fortschritt linear both; animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes fortschritt { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.einstieg { padding-block: clamp(36px, 5vw, 80px) clamp(28px, 3.4vw, 48px); row-gap: $s6; align-items: end; }
+.einstieg__text { grid-column: 1 / 10; }
 .einstieg--bild .einstieg__text { grid-column: 1 / 7; }
-.einstieg__bild { grid-column: 7 / 13; }
+.einstieg__bild { grid-column: 7 / 13; border: $strich-regel solid $tusche; }
 .einstieg--seite { align-items: center; }
 .einstieg--seite .einstieg__text { grid-column: 1 / 7; }
-.einstieg__visual { grid-column: 7 / 13; }
-/* Bühne: die Systemszene als breite Fläche unter dem Titel, mit Farbband */
+.einstieg__visual { grid-column: 7 / 13; padding: clamp(10px, 1.6vw, 24px); border-color: $tusche; }
+/* Bühne: die Systemszene als breite Fläche unter dem Titel */
 .buehne {
-  margin-bottom: clamp(24px, 3vw, 44px); padding: clamp(16px, 3vw, 48px);
-  border-radius: 8px; background: color-mix(in srgb, var(--akz-bernstein) 7%, var(--papier-tief));
+  margin-bottom: clamp(28px, 3.4vw, 48px); padding: clamp(12px, 3vw, 48px);
+  border-color: $tusche;
 }
-.buehne[data-motiv='rechnung'] { background: color-mix(in srgb, var(--akz-koralle) 7%, var(--papier-tief)); }
 .buehne app-system-visual { max-width: 760px; margin-inline: auto; }
-@media (max-width: $bp-m) {
-  .einstieg--seite .einstieg__text, .einstieg__visual { grid-column: 1 / -1; }
-  .buehne { padding: 10px; }
-}
-.einstieg__lede { margin-top: $s4; color: $tusche-2; max-width: 52ch; }
-.einstieg__autor { margin-top: $s3; font-size: 14px; color: $tusche-2; }
+.einstieg__lede { margin-top: $s5; color: $tusche; max-width: 50ch; }
+.einstieg__marke { margin-top: $s5; }
+.einstieg__autor { margin-top: 6px; font-size: 14.5px; color: $tusche-2; }
 .einstieg__autor a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-.einstieg__marke { margin-top: $s4; }
 
-/* Kenndaten: nur der Stack, über die volle Breite */
-.kenn { padding-bottom: clamp(24px, 3vw, 40px); }
+/* Kenndaten als ausgefülltes Blatt: Linien zwischen den Feldern, Rahmen außen */
+.kenn { padding-bottom: clamp(40px, 5vw, 72px); }
 .kenn__liste {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  column-gap: clamp(16px, 2.4vw, 40px);
-  border-top: $strich-regel solid $linie;
+  display: flex; flex-wrap: wrap;
+  gap: 1px;
+  background: $linie;
+  border: $strich-regel solid $tusche;
 }
-.kenn__paar { padding-block: $s3; border-bottom: $strich-haar solid $linie; }
-.kenn__paar dd { margin-top: 4px; font-size: 15.5px; line-height: 1.45; }
-.kenn__paar--breit { grid-column: 1 / -1; }
-.kenn__stack { font-family: $mono; font-size: 12px; line-height: 1.7; color: $tusche-2; overflow-wrap: break-word; }
+.kenn__paar { flex: 1 1 200px; padding: 14px $s4 $s4; background: var(--flaeche); }
+.kenn__paar dd { margin-top: 4px; font-size: 16px; line-height: 1.45; font-weight: 500; }
+.kenn__paar--breit { flex-basis: 100%; }
+.kenn__paar dd.kenn__stack { font-family: $mono; font-size: 13.5px; font-weight: 400; line-height: 1.7; color: $petrol; overflow-wrap: break-word; }
+
+.messung { padding-bottom: clamp(40px, 5vw, 72px); scroll-margin-top: $s5; }
+.messung__titel { margin-bottom: $s4; }
 
 /* Systembild in voller Satzbreite — das größte Element der Seite */
-.systembild { margin-bottom: clamp(24px, 3vw, 40px); }
+.systembild { margin-bottom: clamp(28px, 3.4vw, 48px); }
 
 .korpus { align-items: start; }
-.korpus__nav { grid-column: 1 / 3; position: sticky; top: $s6; }
-.korpus__inhalt { grid-column: 4 / 12; }
+.korpus__nav { grid-column: 1 / 4; position: sticky; top: $s6; }
+.korpus__inhalt { grid-column: 4 / 13; }
 
-.teil { padding-top: clamp(36px, 4vw, 60px); scroll-margin-top: $s7; }
-.teil:first-child { padding-top: clamp(16px, 2vw, 28px); }
-.teil__titel { padding-bottom: $s4; border-bottom: $strich-haar solid $linie; margin-bottom: $s5; }
+.teil { padding-top: clamp(48px, 5.5vw, 88px); scroll-margin-top: $s5; }
+.teil:first-child { padding-top: 0; }
+.teil__titel { margin-bottom: $s5; padding-top: $s4; border-top: $strich-stark solid $tusche; }
 /* Flächen im Fließtext tragen oben und unten denselben Abstand wie ein Absatzwechsel */
 .teil__flow { display: block; margin-block: $s5; }
 .teil__flow--allein { margin-top: 0; }
 .teil__tabelle { margin-top: $s6; }
-.teil__links { display: flex; flex-wrap: wrap; gap: $s6; margin-top: $s5; }
-.teil__links a { display: inline-flex; align-items: center; gap: $s2; }
-.teil__links lucide-icon { color: $tusche-2; }
+.teil__links { display: flex; flex-wrap: wrap; gap: $s2 $s6; margin-top: $s5; }
 
 .journal { background: $platte; padding: clamp(20px, 2.4vw, 32px) clamp(20px, 2.6vw, 36px); }
-.journal__kopf {
-  font-family: $sans; font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
-  text-transform: uppercase; color: $kreide-2; margin-bottom: $s5;
-}
+.journal__kopf { font-family: $sans; font-size: 13px; font-weight: 500; color: $kreide-2; margin-bottom: $s5; }
 
-.entsch { padding-block: $s5; border-bottom: $strich-haar solid $linie; }
+.entsch { padding-block: $s5; border-bottom: $strich-regel solid $linie; }
 .entsch:last-of-type { border-bottom: 0; }
-.entsch__titel { font-family: $sans; font-size: 14px; font-weight: 600; letter-spacing: 0.03em; }
-.entsch__text { margin-top: $s3; max-width: 66ch; }
+.entsch__titel { font-family: $display; font-size: 20px; font-weight: 650; line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
+.entsch__text { margin-top: $s2; max-width: 60ch; font-size: 16.5px; line-height: 1.6; color: $tusche-2; }
 
 .tabelle__punkt { font-weight: 600; }
 @media (min-width: 561px) { .tabelle-scroll .tabelle { min-width: 42rem; } }
 
-.weiter { padding-top: clamp(48px, 5.5vw, 80px); }
+.weiter { margin-top: clamp(64px, 8vw, 120px); border-top: $strich-stark solid $tusche; }
 .weiter__link { display: block; padding-block: $s5 $s4; }
-.weiter__titel { display: block; margin-top: 6px; transition: color 120ms linear; }
+.weiter__titel {
+  display: flex; flex-wrap: wrap; align-items: center; gap: $s3 $s4; margin-top: $s2;
+  transition: color 140ms linear;
+}
+.weiter__titel lucide-icon { flex: none; transition: transform 260ms $aus; }
+.weiter__lede { display: block; margin-top: $s3; max-width: 56ch; color: $tusche-2; }
 .weiter__link:hover .weiter__titel { color: $petrol; }
+.weiter__link:hover .weiter__titel lucide-icon { transform: translateX(8px); }
+@media (prefers-reduced-motion: reduce) {
+  .weiter__link:hover .weiter__titel lucide-icon { transform: none; }
+}
 
 .leer { padding-block: clamp(48px, 8vw, 120px); }
 .leer__text { margin-block: $s4 $s6; max-width: 42ch; color: $tusche-2; }
 
 @media (max-width: $bp-m) {
   .einstieg__text, .einstieg--bild .einstieg__text, .einstieg__bild,
+  .einstieg--seite .einstieg__text, .einstieg__visual,
   .korpus__nav, .korpus__inhalt { grid-column: 1 / -1; }
   /* Nur das Foto darf vor dem Titel stehen; ein Diagramm braucht erst den Kontext. */
   .einstieg--bild .einstieg__bild { order: -1; }
-  .korpus__nav { position: static; top: auto; margin-bottom: $s5; }
+  .korpus__nav { position: static; top: auto; margin-bottom: $s6; }
   .teil { scroll-margin-top: 64px; }
 }
 
 /* Entscheidungen als Raster: auf breiten Flächen zwei Spalten, schneller zu überfliegen */
 @media (min-width: $bp-m) {
-  #entscheidungen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 3vw, 48px); }
-  #entscheidungen > .teil__titel { grid-column: 1 / -1; }
-  #entscheidungen .entsch:last-of-type { border-bottom: $strich-haar solid $linie; }
+  #entscheidungen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 4vw, 64px); }
+  #entscheidungen > .teil__titel { grid-column: 1 / -1; margin-bottom: 0; }
+  #entscheidungen .entsch:last-of-type { border-bottom: $strich-regel solid $linie; }
 }
 
 /* Weiterlesen: drei kurze Linklisten, auf breiten Flächen nebeneinander */
-.weiterlesen { display: grid; gap: $s5; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.weiterlesen { display: grid; gap: $s5 clamp(24px, 3vw, 48px); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
 .weiterlesen__titel { margin: 0 0 $s2; }
-.weiterlesen ul { margin: 0; padding-left: 1.1em; }
+.weiterlesen ul { margin: 0; font-size: 16px; }
 .weiterlesen li + li { margin-top: $s2; }
 
-/* Aufgabenteilung: drei Spalten nebeneinander, auf schmalen Flächen untereinander */
+/* Aufgabenteilung: wer im Ablauf was übernimmt. Die Kopflinie trägt die Rolle. */
 .teilung {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: $s5 clamp(20px, 2.4vw, 36px); margin: 0;
 }
-.teilung__spalte { padding-top: $s3; border-top: $strich-regel solid $tusche; }
-.teilung__spalte dd { margin: $s2 0 0; font-size: 15.5px; line-height: 1.55; color: $tusche-2; }
+.teilung__spalte { padding-top: $s3; border-top: 4px solid var(--rolle, #{$tusche}); }
+.teilung__spalte[data-rolle='ki'] { --rolle: var(--petrol); }
+.teilung__spalte[data-rolle='mensch'] { --rolle: var(--signal); }
+.teilung__spalte dt { font-weight: 600; font-size: 16px; }
+.teilung__spalte dd { margin: $s2 0 0; font-size: 16px; line-height: 1.55; color: $tusche-2; }
