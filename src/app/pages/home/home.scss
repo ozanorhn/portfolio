@@ -202,13 +202,11 @@
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .grundsatz__titel {
-      background: linear-gradient(to right, #E6ECEF 50%, #4B5A66 50%) 100% 0 / 200% 100%;
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-      animation: lesen linear both; animation-timeline: view(); animation-range: entry 15% cover 45%;
+      animation: lesen linear both; animation-timeline: view(); animation-range: entry 15% cover 35%;
     }
   }
 }
-@keyframes lesen { to { background-position: 0 0; } }
+@keyframes lesen { from { color: #4B5A66; } to { color: #E6ECEF; } }
 
 /* ─── Schwerpunkte: Feld, Beschreibung, Beleg ─────────────────────── */
 .feld {
