@@ -124,9 +124,9 @@ export class BlogComponent implements OnInit {
 
   ngOnInit(): void {
     this.seo.set({
-      titel: `Blog: AI-Agenten, RAG, MCP und n8n — ${SITE.name}`,
+      titel: `Blog: KI-Agenten, RAG, MCP und Claude Code — ${SITE.name}`,
       beschreibung:
-        'Artikel von Ozan Orhan zu AI-Agenten, n8n-Automationen, MCP, RAG und LLM-Anwendungen.',
+        'Fachartikel von Ozan Orhan zu KI-Agenten, RAG, MCP und Claude Code: Architektur, Sicherheit und Evaluation von LLM-Anwendungen im Unternehmen.',
       pfad: '/blog',
       breadcrumb: [
         { name: 'Start', pfad: '/' },

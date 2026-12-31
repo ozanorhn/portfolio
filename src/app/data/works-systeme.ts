@@ -787,7 +787,7 @@ export const SYSTEME: Work[] = [
     slug: 'auftragsagent-ki-agent-erp-fehlaktionen',
     seoTitel: 'KI-Agent im ERP: falsche Schreibaktionen messen',
     seoBeschreibung:
-      'Fallstudie mit Messwerten: Ein Agent bucht 200 Bestell-Mails in ein ERP. Ohne Schutz sind je nach Modell 17 bis 44 Mails falsch gebucht, mit Schutzregeln und Freigabe 5 bis 12.',
+      'Fallstudie mit Messwerten: Ein KI-Agent bucht 200 Bestell-Mails in ein ERP. Ohne Schutz 17 bis 44 falsch gebucht, mit Schutzregeln und Freigabe 5 bis 12.',
     nr: '',
     titel: 'Auftragsagent: Fehlaktionen messen',
     kicker: 'KI-Agent · Tool-Aufrufe · Freigabe',
