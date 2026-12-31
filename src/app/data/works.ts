@@ -1058,6 +1058,8 @@ const BASIS: Work[] = [
  * Ausbildungsprojekte. Die Nummer ergibt sich aus der Position.
  */
 const REIHENFOLGE = [
+  'belegprobe-ki-rechnungseingang-messen',
+  'auftragsagent-ki-agent-erp-fehlaktionen',
   'seo-agent-multi-agent-system',
   // 'agentic-commerce-audit', // vorübergehend unveröffentlicht
   'wissensbasis-rag-mcp',
@@ -1066,8 +1068,6 @@ const REIHENFOLGE = [
   'pocket-ai-agent',
   'leistungsnachweis-automation',
   'ki-rechnungspruefung',
-  'belegprobe-ki-rechnungseingang-messen',
-  'auftragsagent-ki-agent-erp-fehlaktionen',
   'ki-agenten-release-check',
   'recruiting-jobs-sync',
   'conversational-ai-meeting-assistant',

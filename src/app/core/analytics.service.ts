@@ -8,6 +8,8 @@ export interface AnalyticsEreignisse {
   contact_email_click: { link_location: string };
   linkedin_profile_click: { link_location: string };
   portfolio_project_view: { project_slug: string; project_name: string; project_category: string };
+  /** Klick auf die Ergebnisseite einer Messung, z. B. belegprobe.ozan-orhan.com. */
+  project_result_click: { result_host: string; link_location: string };
 }
 
 type Fenster = Window & { dataLayer?: unknown[] };
@@ -55,8 +57,23 @@ export class AnalyticsService {
     }
     if (ohneSchraegstrich(href) === ohneSchraegstrich(SITE.linkedin)) {
       this.senden('linkedin_profile_click', { link_location: ort(link) });
+      return;
     }
+    const host = ergebnisHost(href);
+    if (host) this.senden('project_result_click', { result_host: host, link_location: ort(link) });
   }
+}
+
+/** Host einer eigenen Ergebnisseite (Subdomain der Hauptdomain), sonst null. */
+export function ergebnisHost(href: string): string | null {
+  let host: string;
+  try {
+    host = new URL(href).hostname;
+  } catch {
+    return null;
+  }
+  const haupt = new URL(SITE.origin).hostname.replace(/^www\./, '');
+  return host.endsWith(`.${haupt}`) && host !== `www.${haupt}` ? host : null;
 }
 
 const ohneSchraegstrich = (u: string) => u.replace(/\/+$/, '');
