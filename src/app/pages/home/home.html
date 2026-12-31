@@ -202,6 +202,24 @@
     </div>
   </section>
 
+  <section class="block wrap" id="werdegang" aria-labelledby="werdegang-titel">
+    <div class="profil">
+      <h2 id="werdegang-titel" class="untertitel">Werdegang</h2>
+      <ol class="werdegang">
+        @for (st of werdegang; track st.von + st.rolle) {
+          <li class="werdegang__station">
+            <p class="werdegang__zeit">{{ st.von }} – {{ st.bis }}</p>
+            <div>
+              <h3 class="werdegang__rolle">{{ st.rolle }}</h3>
+              <p class="werdegang__ort">{{ st.ort }}</p>
+              <p class="werdegang__text">{{ st.text }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+
   <section class="block wrap" id="stack" aria-labelledby="stack-titel">
     <div class="profil">
       <h2 id="stack-titel" class="untertitel">Technologien</h2>

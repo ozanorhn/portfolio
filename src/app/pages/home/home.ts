@@ -16,6 +16,7 @@ import { REIFE_TITEL, WORKS, type Work } from '../../data/works';
 import { GRUNDSAETZE, SCHWERPUNKTE } from '../../data/schwerpunkte';
 import { BlogService } from '../../data/blog';
 import { STACK } from '../../data/stack';
+import { WERDEGANG } from '../../data/werdegang';
 
 /**
  * Vier Projekte mit dem klarsten eigenen Beitrag: Agent mit MCP, eigene MCP-Plattform,
@@ -87,6 +88,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     HOME_ARTIKEL.map((s) => this.blog().find((a) => a.slug === s)).filter((a) => !!a),
   );
   readonly stack = STACK;
+  readonly werdegang = WERDEGANG;
 
   /** Slugs in Projekte auflösen; ein fehlender Slug fällt weg statt die Seite zu brechen. */
   belege(slugs: string[]): Work[] {
