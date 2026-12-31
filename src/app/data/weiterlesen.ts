@@ -12,7 +12,11 @@ export interface Weiterlesen {
 
 export const WEITERLESEN: Record<string, Weiterlesen> = {
   'seo-agent-multi-agent-system': {
-    projekte: ['ai-visibility-monitoring-platform', 'mcp-plattform-self-hosted'],
+    projekte: [
+      'ai-visibility-monitoring-platform',
+      'mcp-plattform-self-hosted',
+      'auftragsagent-ki-agent-erp-fehlaktionen',
+    ],
     artikel: ['n8n-agents-vs-ai-agent-node', 'ki-agenten-sicherheit-tuev-bsi-studie'],
     begriffe: ['ki-agent', 'mcp-model-context-protocol', 'human-in-the-loop'],
   },
@@ -25,12 +29,17 @@ export const WEITERLESEN: Record<string, Weiterlesen> = {
       'seo-agent-multi-agent-system',
       'wissensbasis-rag-mcp',
       'automation-betrieb-self-hosting',
+      'auftragsagent-ki-agent-erp-fehlaktionen',
     ],
     artikel: ['mcp-server-mit-n8n-erstellen', 'ki-agenten-sicherheit-tuev-bsi-studie'],
     begriffe: ['mcp-model-context-protocol', 'human-in-the-loop', 'guardrails'],
   },
   'ki-rechnungspruefung': {
-    projekte: ['recruiting-jobs-sync', 'leistungsnachweis-automation'],
+    projekte: [
+      'belegprobe-ki-rechnungseingang-messen',
+      'recruiting-jobs-sync',
+      'leistungsnachweis-automation',
+    ],
     begriffe: ['structured-output', 'human-in-the-loop', 'ki-automatisierung'],
   },
   'automation-betrieb-self-hosting': {
@@ -63,14 +72,30 @@ export const WEITERLESEN: Record<string, Weiterlesen> = {
   },
   'auftragsagent-ki-agent-erp-fehlaktionen': {
     projekte: ['belegprobe-ki-rechnungseingang-messen', 'ki-agenten-release-check'],
+    artikel: [
+      'guardrails-ki-agenten-architektur-sprawl',
+      'human-in-the-loop-ki-agenten',
+      'ki-agenten-evaluation-metriken-finops-observability',
+    ],
     begriffe: ['ki-agent', 'human-in-the-loop', 'guardrails', 'lokales-llm'],
   },
   'belegprobe-ki-rechnungseingang-messen': {
-    projekte: ['ki-rechnungspruefung', 'ki-agenten-release-check'],
+    projekte: [
+      'auftragsagent-ki-agent-erp-fehlaktionen',
+      'ki-rechnungspruefung',
+      'ki-agenten-release-check',
+    ],
+    artikel: ['ki-agenten-evaluation-metriken-finops-observability'],
     begriffe: ['structured-output', 'human-in-the-loop', 'lokales-llm'],
   },
   'ki-agenten-release-check': {
-    projekte: ['ki-rechnungspruefung', 'mcp-plattform-self-hosted'],
+    projekte: [
+      'belegprobe-ki-rechnungseingang-messen',
+      'auftragsagent-ki-agent-erp-fehlaktionen',
+      'ki-rechnungspruefung',
+      'mcp-plattform-self-hosted',
+    ],
+    artikel: ['ki-agenten-evaluation-metriken-finops-observability'],
     begriffe: ['system-prompt', 'structured-output', 'human-in-the-loop', 'lokales-llm'],
   },
   'conversational-ai-meeting-assistant': {

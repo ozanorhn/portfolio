@@ -18,7 +18,7 @@ import { MesswerteComponent } from '../../ui/messwerte';
 import { SeoService } from '../../core/seo.service';
 import { AnalyticsService } from '../../core/analytics.service';
 import { SITE, seiteUrl } from '../../core/site';
-import { REIFE_TITEL, abschnitte, findWork, nachbar, type FlussStation } from '../../data/works';
+import { REIFE_TITEL, abschnitte, findWork, nachbar, standIso, type FlussStation } from '../../data/works';
 import { BlogService } from '../../data/blog';
 import { GlossarService } from '../../data/glossar';
 import { WEITERLESEN } from '../../data/weiterlesen';
@@ -140,6 +140,12 @@ export class ProjektComponent {
         creator: { '@type': 'Person', '@id': `${SITE.origin}/#person`, name: SITE.name, url: seiteUrl('/') },
         isPartOf: { '@id': `${seiteUrl('/projekte')}#sammlung` },
       };
+      const stand = standIso(w);
+      if (stand) schema['dateModified'] = stand;
+      if (bild) schema['image'] = /^https?:/.test(bild) ? bild : `${SITE.origin}/${bild.replace(/^\//, '')}`;
+      // Die Fallstudie fasst die öffentliche Ergebnisseite der Messung zusammen
+      const ergebnisseiten = (w.messung?.links ?? []).map((l) => l.href);
+      if (ergebnisseiten.length) schema['isBasedOn'] = ergebnisseiten;
       if (w.repo) schema['codeRepository'] = w.repo;
       // programmingLanguage gibt es nur an SoftwareSourceCode
       if (w.repo && w.sprachen?.length) schema['programmingLanguage'] = w.sprachen;
