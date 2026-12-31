@@ -1098,6 +1098,15 @@ export const GRUPPEN_TITEL: Record<Work['gruppe'], string> = {
   ausbildung: 'Ausbildungsprojekte — Developer Akademie',
 };
 
+/**
+ * Änderungsdatum einer Fallstudie als ISO-Datum, für Sitemap und strukturierte Daten.
+ * Quelle ist das Datum des Messlaufs („31.12.2026“); ohne Messung gibt es kein belegtes Datum.
+ */
+export function standIso(w: Pick<Work, 'messung'>): string | undefined {
+  const m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(w.messung?.stand ?? '');
+  return m ? `${m[3]}-${m[2]}-${m[1]}` : undefined;
+}
+
 export function findWork(slug: string): Work | undefined {
   return WORKS.find((w) => w.slug === slug);
 }

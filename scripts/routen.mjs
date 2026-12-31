@@ -49,16 +49,18 @@ export function glossarBegriffe() {
 }
 
 export async function routen() {
-  const w = await projekte();
+  const { WORKS: w, standIso } = await ladeTs('works');
   const b = blogArtikel();
   const g = glossarBegriffe();
   // lastmod nur, wo ein echtes Änderungsdatum existiert; Build-Datum wäre ein falsches Signal.
   const tag = (iso) => iso?.slice(0, 10);
   const neuestes = (xs) => xs.map((x) => tag(x.geaendert)).filter(Boolean).sort().at(-1);
+  const neuesteFallstudie = w.map(standIso).filter(Boolean).sort().at(-1);
   return [
-    { pfad: '/', prio: '1.0', freq: 'monthly' },
-    { pfad: '/projekte', prio: '0.9', freq: 'monthly' },
-    ...w.map((p) => ({ pfad: `/projekte/${p.slug}`, prio: '0.8', freq: 'yearly' })),
+    // Startseite und Übersicht zeigen die Fallstudien als Karten, ändern sich also mit der neuesten
+    { pfad: '/', prio: '1.0', freq: 'monthly', lastmod: neuesteFallstudie },
+    { pfad: '/projekte', prio: '0.9', freq: 'monthly', lastmod: neuesteFallstudie },
+    ...w.map((p) => ({ pfad: `/projekte/${p.slug}`, prio: '0.8', freq: 'yearly', lastmod: standIso(p) })),
     { pfad: '/blog', prio: '0.8', freq: 'weekly', lastmod: neuestes(b) },
     ...b.map((a) => ({ pfad: `/blog/${a.slug}`, prio: '0.7', freq: 'monthly', lastmod: tag(a.geaendert) })),
     // Glossar erst, wenn es veröffentlichte Begriffe gibt
