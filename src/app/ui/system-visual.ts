@@ -7,7 +7,8 @@ export type Motiv =
  * Individuelle Systemszene je Projekt: inline-SVG mit ruhiger Bewegung. Jede Szene zeigt
  * nur Bausteine, die in der Fallstudie als HTML-Text beschrieben sind; die Grafik selbst
  * ist ergänzend und trägt eine Kurzbeschreibung für Screenreader.
- * Bewegung: Linienfluss per CSS, Datenpunkte per SMIL; bei reduzierter Bewegung steht alles.
+ * Bewegung: ein Umlauf je Szene. Ein Impuls läuft die Strecke ab, die Stationen reagieren in
+ * der Reihenfolge des Ablaufs; bei reduzierter Bewegung steht das fertige Bild.
  */
 @Component({
   selector: 'app-system-visual',
@@ -27,84 +28,77 @@ export type Motiv =
         @case ('seo-agent') {
           <text class="t tm" x="28" y="34">MCP-TOOLS</text>
           @for (w of ['SUCHDATEN', 'RANKINGS', 'CRAWL']; track w; let i = $index) {
-            <rect class="k" x="28" [attr.y]="48 + i * 44" width="104" height="30" rx="4" />
+            <rect class="k re" x="28" [attr.y]="48 + i * 44" width="104" height="30" rx="4" [style.--p]="i * 0.25" />
             <text class="t" x="40" [attr.y]="67 + i * 44">{{ w }}</text>
-            <path
-              class="fl"
+            <path class="l"
+              [attr.d]="'M132 ' + (63 + i * 44) + ' C 170 ' + (63 + i * 44) + ', 180 120, 212 120'"
+            />
+            <path class="imp" pathLength="100" [style.--p]="0.4 + i * 0.25"
               [attr.d]="'M132 ' + (63 + i * 44) + ' C 170 ' + (63 + i * 44) + ', 180 120, 212 120'"
             />
           }
-          <circle class="ka puls" cx="240" cy="120" r="30" />
+          <circle class="ka stoss" cx="240" cy="120" r="30" style="--p: 1.9" />
           <text class="t tw" x="240" y="124" text-anchor="middle">AGENT</text>
           <text class="t tm" x="352" y="34">FACHROLLEN</text>
           @for (r of ['STRATEGIE', 'ONPAGE', 'TECHNIK', 'KI-SICHT']; track r; let i = $index) {
-            <path
-              class="fl"
+            <path class="l"
               [attr.d]="'M270 120 C 300 120, 310 ' + (60 + i * 34) + ', 352 ' + (60 + i * 34)"
             />
-            <rect class="k" x="352" [attr.y]="47 + i * 34" width="100" height="26" rx="13" />
+            <path class="imp" pathLength="100" [style.--p]="2.3 + i * 0.2"
+              [attr.d]="'M270 120 C 300 120, 310 ' + (60 + i * 34) + ', 352 ' + (60 + i * 34)"
+            />
+            <rect class="k re" x="352" [attr.y]="47 + i * 34" width="100" height="26" rx="13" [style.--p]="3.5 + i * 0.2" />
             <text class="t" x="402" [attr.y]="64 + i * 34" text-anchor="middle">{{ r }}</text>
           }
           <path class="l" d="M402 177 V 215 H 290" />
-          <rect class="k" x="190" y="200" width="100" height="30" rx="4" />
+          <path class="imp" pathLength="100" d="M402 177 V 215 H 290" style="--p: 4.6" />
+          <rect class="k re" x="190" y="200" width="100" height="30" rx="4" style="--p: 5.8" />
           <text class="t" x="240" y="219" text-anchor="middle">KRITIK</text>
-          <path class="fl" d="M190 215 H 150" />
-          <rect class="k" x="50" y="200" width="100" height="30" rx="4" />
+          <path class="l" d="M190 215 H 150" />
+          <path class="imp" pathLength="100" d="M190 215 H 150" style="--p: 6.2" />
+          <rect class="k re" x="50" y="200" width="100" height="30" rx="4" style="--p: 7.3" />
           <text class="t" x="100" y="219" text-anchor="middle">ERGEBNIS</text>
-          <rect class="ka" x="96" y="246" width="8" height="30" />
+          <rect class="ka an" x="96" y="246" width="8" height="30" style="--p: 7.8" />
           <text class="t" x="116" y="266">FREIGABE · MENSCH</text>
-          <circle class="bewegt d" r="3.5">
-            <animateMotion
-              dur="2.6s"
-              repeatCount="indefinite"
-              path="M132 107 C 170 107, 180 120, 212 120"
-            />
-          </circle>
-          <circle class="bewegt d" r="3.5">
-            <animateMotion
-              dur="2.6s"
-              begin="1.3s"
-              repeatCount="indefinite"
-              path="M270 120 C 300 120, 310 94, 352 94"
-            />
-          </circle>
-          <circle class="bewegt d" r="3.5">
-            <animateMotion dur="3.2s" begin="0.6s" repeatCount="indefinite" path="M290 215 H 150" />
-          </circle>
         }
         @case ('aca') {
-          <rect class="k" x="24" y="118" width="112" height="64" rx="6" />
+          <rect class="k re" x="24" y="118" width="112" height="64" rx="6" />
           <text class="t tm" x="36" y="138">KAUFFRAGE</text>
           <rect class="b" x="36" y="148" width="86" height="5" rx="2" />
           <rect class="b" x="36" y="160" width="62" height="5" rx="2" />
           @for (m of ['CHATGPT', 'GEMINI', 'PERPLEXITY']; track m; let i = $index) {
-            <path
-              class="fl"
+            <path class="l"
               [attr.d]="'M136 150 C 170 150, 170 ' + (58 + i * 92) + ', 200 ' + (58 + i * 92)"
             />
-            <rect class="k" x="200" [attr.y]="30 + i * 92" width="128" height="62" rx="6" />
+            <path class="imp" pathLength="100" [style.--p]="0.5 + i * 0.25"
+              [attr.d]="'M136 150 C 170 150, 170 ' + (58 + i * 92) + ', 200 ' + (58 + i * 92)"
+            />
+            <rect class="k re" x="200" [attr.y]="30 + i * 92" width="128" height="62" rx="6" [style.--p]="1.7 + i * 0.25" />
             <text class="t tm" x="212" [attr.y]="48 + i * 92">{{ m }}</text>
             <rect class="b" x="212" [attr.y]="58 + i * 92" width="96" height="5" rx="2" />
             <rect class="b" x="212" [attr.y]="69 + i * 92" width="70" height="5" rx="2" />
             <rect
-              class="ka mark"
+              class="ka an"
+              [style.--p]="2.4 + i * 0.3"
               [attr.x]="250 - i * 20"
               [attr.y]="57 + i * 92 + (i === 1 ? 11 : 0)"
               width="30"
               height="7"
               rx="2"
-              [style.animation-delay]="i * 0.8 + 's'"
             />
-            <path
-              class="fl"
+            <path class="l"
+              [attr.d]="'M328 ' + (61 + i * 92) + ' C 352 ' + (61 + i * 92) + ', 350 150, 372 150'"
+            />
+            <path class="imp" pathLength="100" [style.--p]="3.4 + i * 0.25"
               [attr.d]="'M328 ' + (61 + i * 92) + ' C 352 ' + (61 + i * 92) + ', 350 150, 372 150'"
             />
           }
-          <rect class="k" x="372" y="104" width="84" height="92" rx="6" />
+          <rect class="k re" x="372" y="104" width="84" height="92" rx="6" style="--p: 4.9" />
           <text class="t tm" x="384" y="122">AUSWERTUNG</text>
           @for (h of [34, 22, 46, 16]; track $index; let i = $index) {
             <rect
-              class="ka"
+              class="ka saeule"
+              [style.--p]="5.1 + i * 0.2"
               [attr.x]="386 + i * 16"
               [attr.y]="184 - h"
               width="10"
@@ -121,42 +115,21 @@ export type Motiv =
             rx="3"
             transform="rotate(-6 415 236)"
           />
-          <rect class="k" x="384" y="214" width="62" height="44" rx="3" />
+          <rect class="k re" x="384" y="214" width="62" height="44" rx="3" style="--p: 6.6" />
           <text class="t" x="415" y="240" text-anchor="middle">DECK</text>
-          <circle class="bewegt d" r="3.5">
-            <animateMotion
-              dur="2.4s"
-              repeatCount="indefinite"
-              path="M136 150 C 170 150, 170 150, 200 150"
-            />
-          </circle>
-          <circle class="bewegt d" r="3.5">
-            <animateMotion
-              dur="2.4s"
-              begin="0.8s"
-              repeatCount="indefinite"
-              path="M136 150 C 170 150, 170 58, 200 58"
-            />
-          </circle>
-          <circle class="bewegt d" r="3.5">
-            <animateMotion
-              dur="2.4s"
-              begin="1.6s"
-              repeatCount="indefinite"
-              path="M136 150 C 170 150, 170 242, 200 242"
-            />
-          </circle>
         }
         @case ('mcp') {
-          <circle class="k" cx="50" cy="96" r="24" />
+          <circle class="k re" cx="50" cy="96" r="24" />
           <text class="t" x="50" y="100" text-anchor="middle">AGENT</text>
-          <path class="fl" d="M74 96 H 132" />
-          <rect class="k" x="132" y="76" width="70" height="40" rx="6" />
+          <path class="l" d="M74 96 H 132" />
+          <path class="imp" pathLength="100" d="M74 96 H 132" style="--p: 0.4" />
+          <rect class="k re" x="132" y="76" width="70" height="40" rx="6" style="--p: 1.6" />
           <path class="l" d="M157 92 v-6 a10 10 0 0 1 20 0 v6" />
-          <rect class="ka" x="153" y="92" width="28" height="16" rx="3" />
+          <rect class="ka an" x="153" y="92" width="28" height="16" rx="3" style="--p: 1.6" />
           <text class="t tm" x="167" y="134" text-anchor="middle">OAUTH</text>
-          <path class="fl" d="M202 96 H 252" />
-          <rect class="k" x="252" y="64" width="110" height="64" rx="6" />
+          <path class="l" d="M202 96 H 252" />
+          <path class="imp" pathLength="100" d="M202 96 H 252" style="--p: 2" />
+          <rect class="k re" x="252" y="64" width="110" height="64" rx="6" style="--p: 3.2" />
           <text class="t tm" x="264" y="82">MCP-SERVER</text>
           @for (i of [0, 1, 2]; track i) {
             <rect
@@ -169,34 +142,34 @@ export type Motiv =
             />
           }
           <path class="l" d="M307 128 V 148 H 115 V 168" />
-          <rect class="k" x="40" y="168" width="150" height="96" rx="6" />
+          <path class="imp" pathLength="100" d="M307 128 V 148 H 115 V 168" style="--p: 3.5" />
+          <rect class="k re" x="40" y="168" width="150" height="96" rx="6" style="--p: 4.8" />
           <text class="t tm" x="52" y="186">VORSCHAU</text>
           <text class="t plus" x="52" y="206">+ projekt/compose</text>
           <text class="t plus" x="52" y="224">+ route /demo</text>
           <text class="t minus" x="52" y="242">− alter dienst</text>
-          <path class="fl" d="M190 216 H 236" />
-          <g class="schranke"><rect class="ka" x="236" y="186" width="8" height="64" rx="2" /></g>
-          <circle class="k" cx="276" cy="216" r="18" />
+          <path class="l" d="M190 216 H 236" />
+          <path class="imp" pathLength="100" d="M190 216 H 236" style="--p: 5.2" />
+          <g class="schranke" style="--p: 6.2"><rect class="ka" x="236" y="186" width="8" height="64" rx="2" /></g>
+          <circle class="k re" cx="276" cy="216" r="18" style="--p: 6.2" />
           <path class="l" d="M268 216 a8 8 0 0 1 16 0 M264 220 a12 12 0 0 1 24 0 M272 216 v6" />
           <text class="t tm" x="276" y="250" text-anchor="middle">PASSKEY</text>
-          <path class="fl" d="M294 216 H 330" />
+          <path class="l" d="M294 216 H 330" />
+          <path class="imp" pathLength="100" d="M294 216 H 330" style="--p: 6.8" />
           @for (c of [0, 1, 2]; track c) {
             @for (r of [0, 1]; track r) {
               <rect
-                class="k box"
+                class="k re"
                 [attr.x]="330 + c * 42"
                 [attr.y]="182 + r * 38"
                 width="36"
                 height="30"
                 rx="3"
-                [style.animation-delay]="(c * 2 + r) * 0.35 + 's'"
+                [style.--p]="7.8 + (c * 2 + r) * 0.15"
               />
             }
           }
           <text class="t tm" x="330" y="270">CONTAINER</text>
-          <circle class="bewegt d" r="3.5">
-            <animateMotion dur="4s" repeatCount="indefinite" path="M74 96 H 252" />
-          </circle>
         }
         @case ('rechnung') {
           <rect class="k" x="28" y="40" width="104" height="136" rx="4" />
@@ -212,39 +185,42 @@ export type Motiv =
             />
           }
           <rect class="ka scan" x="30" y="70" width="100" height="2" />
-          <path class="fl" d="M132 108 H 172" />
-          <rect class="k" x="172" y="40" width="150" height="136" rx="4" />
+          <path class="l" d="M132 108 H 172" />
+          <path class="imp" pathLength="100" d="M132 108 H 172" style="--p: 2.2" />
+          <rect class="k re" x="172" y="40" width="150" height="136" rx="4" style="--p: 3.3" />
           <text class="t tm" x="184" y="60">JSON-SCHEMA</text>
           @for (f of ['nummer', 'monat', 'positionen', 'netto']; track f; let i = $index) {
             <text class="t" x="184" [attr.y]="84 + i * 22">"{{ f }}":</text>
             <rect
-              class="ka feld"
+              class="ka an"
               x="284"
               [attr.y]="76 + i * 22"
               [attr.width]="i === 2 ? 28 : 24"
               height="9"
               rx="2"
-              [style.animation-delay]="i * 0.5 + 's'"
+              [style.--p]="3.6 + i * 0.35"
             />
           }
-          <path class="fl" d="M322 108 H 352" />
-          <rect class="k" x="352" y="40" width="104" height="136" rx="4" />
+          <path class="l" d="M322 108 H 352" />
+          <path class="imp" pathLength="100" d="M322 108 H 352" style="--p: 5" />
+          <rect class="k re" x="352" y="40" width="104" height="136" rx="4" style="--p: 6.1" />
           <text class="t tm" x="364" y="60">REGELN</text>
           @for (r of ['SUMME', 'DUPLIKAT', 'MONAT']; track r; let i = $index) {
             <circle
-              class="ka ok"
+              class="ka an"
               cx="372"
               [attr.cy]="84 + i * 28"
               r="7"
-              [style.animation-delay]="1 + i * 0.5 + 's'"
+              [style.--p]="6.3 + i * 0.35"
             />
             <text class="t" x="386" [attr.y]="88 + i * 28">{{ r }}</text>
           }
           <path class="l" d="M404 176 V 206" />
+          <path class="imp" pathLength="100" d="M404 176 V 206" style="--p: 7.4" />
           <rect class="k" x="236" y="206" width="220" height="62" rx="6" />
           <text class="t tm" x="250" y="226">VORSCHLAG · ZUORDNUNG</text>
           <rect class="b" x="250" y="236" width="110" height="5" rx="2" />
-          <rect class="ka" x="372" y="230" width="72" height="24" rx="12" />
+          <rect class="ka stoss" x="372" y="230" width="72" height="24" rx="12" style="--p: 8.5" />
           <text class="t tw" x="408" y="246" text-anchor="middle">FREIGEBEN</text>
           <rect class="k" x="28" y="206" width="180" height="62" rx="6" />
           <text class="t tm" x="40" y="226">UNKLAR</text>
@@ -278,23 +254,22 @@ export type Motiv =
               rx="2"
             />
           }
-          <path class="fl alarm" d="M178 188 V 236 H 238" />
+          <path class="l" d="M178 188 V 236 H 238" />
+          <path class="imp alarm" pathLength="100" d="M178 188 V 236 H 238" style="--p: 2.4" />
           <rect class="k" x="370" y="36" width="88" height="152" rx="6" />
           <text class="t tm" x="382" y="56">ZUGANG</text>
           <path class="l" d="M396 92 v-10 a18 18 0 0 1 36 0 v10" />
           <rect class="ka" x="388" y="92" width="52" height="34" rx="4" />
           <text class="t" x="382" y="150">VPN</text>
           <text class="t" x="382" y="170">FESTE IP</text>
-          <rect class="k" x="28" y="208" width="210" height="56" rx="6" />
+          <rect class="k re" x="28" y="208" width="210" height="56" rx="6" style="--p: 3.6" />
           <text class="t tm" x="40" y="228">FEHLER-WORKFLOW</text>
           <text class="t" x="40" y="248">EIN PFAD FÜR ALLE</text>
-          <path class="fl alarm" d="M238 236 H 370" />
-          <rect class="k" x="370" y="208" width="88" height="56" rx="6" />
+          <path class="l" d="M238 236 H 370" />
+          <path class="imp alarm" pathLength="100" d="M238 236 H 370" style="--p: 4" />
+          <rect class="k re" x="370" y="208" width="88" height="56" rx="6" style="--p: 5.2" />
           <text class="t tm" x="382" y="228">ALERT</text>
           <text class="t" x="382" y="248">KANAL</text>
-          <circle class="bewegt d alarm-d" r="3.5">
-            <animateMotion dur="3s" repeatCount="indefinite" path="M178 188 V 236 H 370" />
-          </circle>
         }
         @case ('rag') {
           @for (i of [0, 1, 2]; track i) {
@@ -308,25 +283,29 @@ export type Motiv =
             />
           }
           <text class="t tm" x="28" y="56">DOKUMENTE</text>
-          <path class="fl" d="M120 128 H 156" />
+          <path class="l" d="M120 128 H 156" />
+          <path class="imp" pathLength="100" d="M120 128 H 156" style="--p: 0.3" />
           @for (i of [0, 1, 2, 3, 4]; track i) {
-            <rect class="k" x="156" [attr.y]="74 + i * 22" width="56" height="14" rx="2" />
+            <rect class="k re" x="156" [attr.y]="74 + i * 22" width="56" height="14" rx="2" [style.--p]="1.4 + i * 0.18" />
           }
           <text class="t tm" x="156" y="56">CHUNKS</text>
-          <path class="fl" d="M212 128 H 248" />
-          <rect class="k" x="248" y="40" width="204" height="176" rx="6" />
+          <path class="l" d="M212 128 H 248" />
+          <path class="imp" pathLength="100" d="M212 128 H 248" style="--p: 2.6" />
+          <rect class="k re" x="248" y="40" width="204" height="176" rx="6" style="--p: 3.7" />
           <text class="t tm" x="260" y="58">VEKTORRAUM</text>
           @for (p of punkte; track $index) {
             <circle
-              [attr.class]="p[2] ? 'ka treffer' : 'b'"
+              [attr.class]="p[2] ? 'ka an' : 'b'"
+              [style.--p]="4.6"
               [attr.cx]="p[0]"
               [attr.cy]="p[1]"
               [attr.r]="p[2] ? 5 : 3.5"
             />
           }
-          <circle class="ring" cx="350" cy="122" r="32" />
-          <path class="fl" d="M350 216 V 246" />
-          <rect class="k" x="284" y="246" width="132" height="32" rx="16" />
+          <circle class="ring" cx="350" cy="122" r="32" style="--p: 4" />
+          <path class="l" d="M350 216 V 246" />
+          <path class="imp" pathLength="100" d="M350 216 V 246" style="--p: 5.8" />
+          <rect class="k re" x="284" y="246" width="132" height="32" rx="16" style="--p: 6.9" />
           <text class="t" x="350" y="266" text-anchor="middle">MCP-TOOL · LESEND</text>
         }
         @case ('monitoring') {
@@ -336,14 +315,15 @@ export type Motiv =
             <path [attr.class]="'kurve k' + i" [attr.d]="k" />
           }
           <rect
-            class="ka puls"
+            class="ka stoss"
+            style="--p: 4.4"
             x="300"
             y="96"
             width="12"
             height="12"
             transform="rotate(45 306 102)"
           />
-          <rect class="k" x="324" y="48" width="128" height="52" rx="6" />
+          <rect class="k re" x="324" y="48" width="128" height="52" rx="6" style="--p: 4.9" />
           <text class="t tm" x="336" y="68">ANALYSE-AGENT</text>
           <text class="t" x="336" y="88">MASSNAHME · PRIO</text>
         }
@@ -361,24 +341,24 @@ export type Motiv =
               [style.animation-delay]="i * 0.12 + 's'"
             />
           }
-          <path class="fl" d="M136 148 H 214" />
+          <path class="l" d="M136 148 H 214" />
+          <path class="imp" pathLength="100" d="M136 148 H 214" style="--p: 1" />
           <text class="t tm" x="150" y="138">AUDIO</text>
-          <rect class="k" x="214" y="96" width="112" height="104" rx="6" />
+          <rect class="k re" x="214" y="96" width="112" height="104" rx="6" style="--p: 2.1" />
           <text class="t tm" x="226" y="116">SERVER</text>
           <text class="t" x="226" y="140">STT · AGENT</text>
           <text class="t" x="226" y="160">TTS</text>
           @for (w of ['AUFGABEN', 'NOTIZEN', 'KALENDER']; track w; let i = $index) {
-            <path
-              class="fl"
+            <path class="l"
               [attr.d]="'M326 148 C 350 148, 350 ' + (92 + i * 56) + ', 368 ' + (92 + i * 56)"
             />
-            <rect class="k" x="368" [attr.y]="78 + i * 56" width="88" height="28" rx="14" />
+            <path class="imp" pathLength="100" [style.--p]="3 + i * 0.3"
+              [attr.d]="'M326 148 C 350 148, 350 ' + (92 + i * 56) + ', 368 ' + (92 + i * 56)"
+            />
+            <rect class="k re" x="368" [attr.y]="78 + i * 56" width="88" height="28" rx="14" [style.--p]="4.1 + i * 0.3" />
             <text class="t" x="412" [attr.y]="96 + i * 56" text-anchor="middle">{{ w }}</text>
           }
           <text class="t tm" x="368" y="64">MCP</text>
-          <circle class="bewegt d" r="3.5">
-            <animateMotion dur="2.2s" repeatCount="indefinite" path="M136 148 H 214" />
-          </circle>
         }
       }
     </svg>
@@ -437,12 +417,15 @@ export type Motiv =
         stroke: var(--tusche-2);
         stroke-width: 1;
       }
-      .fl {
+      /* Impuls: ein kurzes helles Stück, das die Strecke einmal je Umlauf durchläuft. */
+      .imp {
         fill: none;
         stroke: var(--a);
-        stroke-width: 1.4;
-        stroke-dasharray: 3 5;
-        animation: sv-fluss 1.6s linear infinite;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-dasharray: 14 100;
+        stroke-dashoffset: 14;
+        opacity: 0;
       }
       .t {
         font-family: $mono;
@@ -460,7 +443,7 @@ export type Motiv =
         font-weight: 600;
       }
       .plus {
-        fill: var(--akz-salbei);
+        fill: var(--stand-ein);
       }
       .minus {
         fill: var(--akz-koralle);
@@ -468,37 +451,67 @@ export type Motiv =
       .d {
         fill: var(--a);
       }
-      .puls {
-        animation: sv-puls 3s ease-in-out infinite;
+      /* Ein Umlauf dauert --u. Die Phase --p (in Schritten von --s) legt fest, wann ein Teil an der Reihe ist. */
+      :host {
+        --u: 9.6s;
+        --s: 0.72s;
+      }
+      .imp,
+      .re,
+      .an,
+      .stoss,
+      .saeule,
+      .ring,
+      .schranke {
+        animation-duration: var(--u);
+        animation-iteration-count: infinite;
+        animation-delay: calc(var(--p, 0) * var(--s));
+      }
+      .imp {
+        animation-name: sv-impuls;
+        animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+      }
+      .re {
+        animation-name: sv-re;
+        animation-timing-function: ease-out;
+      }
+      .an {
+        opacity: 0.28;
+        animation-name: sv-an;
+        animation-timing-function: ease-out;
+      }
+      .stoss,
+      .saeule {
         transform-box: fill-box;
         transform-origin: center;
+        animation-name: sv-stoss;
+        animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
       }
-      .mark,
-      .feld,
-      .ok,
-      .box,
-      .treffer {
-        animation: sv-an 4s ease-in-out infinite;
+      .saeule {
+        transform-origin: 50% 100%;
+        animation-name: sv-saeule;
       }
       .scan {
-        animation: sv-scan 3.2s ease-in-out infinite;
+        animation: sv-scan var(--u) cubic-bezier(0.5, 0, 0.3, 1) infinite;
       }
       .schranke {
-        animation: sv-schranke 5s ease-in-out infinite;
+        animation-name: sv-schranke;
+        animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
         transform-box: fill-box;
-        transform-origin: 50% 100%;
+        /* Die Schranke zieht sich nach oben zurück, wenn die Freigabe da ist */
+        transform-origin: 50% 0%;
       }
       .welle {
-        animation: sv-welle 1.1s ease-in-out infinite alternate;
+        animation: sv-welle 1.4s ease-in-out infinite alternate;
         transform-box: fill-box;
         transform-origin: center;
       }
       .ok-dot {
-        fill: var(--akz-salbei);
+        fill: var(--stand-ein);
       }
       .stoer {
-        fill: var(--akz-salbei);
-        animation: sv-stoer 5s steps(1) infinite;
+        fill: var(--stand-ein);
+        animation: sv-stoer var(--u) steps(1) infinite;
       }
       .alarm {
         stroke: var(--akz-koralle);
@@ -511,7 +524,9 @@ export type Motiv =
         stroke: var(--a);
         stroke-width: 1;
         stroke-dasharray: 2 4;
-        animation: sv-puls 3s ease-in-out infinite;
+        opacity: 0;
+        animation-name: sv-ring;
+        animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
         transform-box: fill-box;
         transform-origin: center;
       }
@@ -520,7 +535,7 @@ export type Motiv =
         stroke-width: 1.6;
         stroke-dasharray: 600;
         stroke-dashoffset: 600;
-        animation: sv-zeichnen 6s ease-out infinite;
+        animation: sv-zeichnen var(--u) cubic-bezier(0.5, 0, 0.3, 1) infinite;
       }
       .k0 {
         stroke: var(--akz-himmel);
@@ -541,108 +556,69 @@ export type Motiv =
         stroke: var(--akz-koralle);
         animation-delay: 1.2s;
       }
-      @keyframes sv-fluss {
-        to {
-          stroke-dashoffset: -16;
-        }
+      @keyframes sv-impuls {
+        0% { stroke-dashoffset: 14; opacity: 1; }
+        11% { stroke-dashoffset: -100; opacity: 1; }
+        11.01%, 100% { stroke-dashoffset: -100; opacity: 0; }
       }
-      @keyframes sv-puls {
-        0%,
-        100% {
-          transform: scale(1);
-          opacity: 1;
-        }
-        50% {
-          transform: scale(1.06);
-          opacity: 0.85;
-        }
+      /* Eine Station nimmt den Impuls an: Rand in Akzentfarbe, dann zurück */
+      @keyframes sv-re {
+        0% { stroke: var(--a); stroke-width: 2.4; }
+        16%, 100% { stroke: var(--tusche); stroke-width: 1; }
       }
       @keyframes sv-an {
-        0%,
-        15% {
-          opacity: 0.25;
-        }
-        35%,
-        85% {
-          opacity: 1;
-        }
-        100% {
-          opacity: 0.25;
-        }
+        0% { opacity: 0.28; }
+        4%, 58% { opacity: 1; }
+        72%, 100% { opacity: 0.28; }
       }
+      @keyframes sv-stoss {
+        0% { transform: scale(1); }
+        3% { transform: scale(1.14); }
+        14%, 100% { transform: scale(1); }
+      }
+      @keyframes sv-saeule {
+        0% { transform: scaleY(0.2); }
+        9%, 100% { transform: scaleY(1); }
+      }
+      @keyframes sv-ring {
+        0% { opacity: 0; transform: scale(0.3); }
+        8%, 55% { opacity: 1; transform: scale(1); }
+        68%, 100% { opacity: 0; transform: scale(1); }
+      }
+      /* Der Lesestrich fährt einmal über das Dokument und verschwindet */
       @keyframes sv-scan {
-        0% {
-          transform: translateY(0);
-        }
-        50% {
-          transform: translateY(96px);
-        }
-        100% {
-          transform: translateY(0);
-        }
+        0% { transform: translateY(0); opacity: 1; }
+        20% { transform: translateY(96px); opacity: 1; }
+        24%, 100% { transform: translateY(96px); opacity: 0; }
       }
       @keyframes sv-schranke {
-        0%,
-        35% {
-          transform: rotate(0deg);
-        }
-        50%,
-        80% {
-          transform: rotate(-80deg);
-        }
-        100% {
-          transform: rotate(0deg);
-        }
+        0% { transform: scaleY(1); }
+        6%, 30% { transform: scaleY(0.12); }
+        40%, 100% { transform: scaleY(1); }
       }
       @keyframes sv-welle {
-        from {
-          transform: scaleY(0.25);
-        }
-        to {
-          transform: scaleY(1);
-        }
+        from { transform: scaleY(0.3); }
+        to { transform: scaleY(1); }
       }
+      /* Ein Dienst fällt aus, der Fehlerpfad meldet es, danach läuft er wieder */
       @keyframes sv-stoer {
-        0%,
-        60% {
-          fill: var(--akz-salbei);
-        }
-        61%,
-        100% {
-          fill: var(--akz-koralle);
-        }
+        0%, 14% { fill: var(--stand-ein); }
+        15%, 62% { fill: var(--a); }
+        63%, 100% { fill: var(--stand-ein); }
       }
       @keyframes sv-zeichnen {
-        0% {
-          stroke-dashoffset: 600;
-        }
-        45%,
-        100% {
-          stroke-dashoffset: 0;
-        }
+        0% { stroke-dashoffset: 600; opacity: 1; }
+        32%, 82% { stroke-dashoffset: 0; opacity: 1; }
+        92%, 100% { stroke-dashoffset: 0; opacity: 0; }
       }
+      /* Ohne Bewegung steht das fertige Bild: alle Stationen an, keine Impulse */
       @media (prefers-reduced-motion: reduce) {
-        .fl,
-        .puls,
-        .mark,
-        .feld,
-        .ok,
-        .box,
-        .scan,
-        .schranke,
-        .welle,
-        .stoer,
-        .treffer,
-        .ring,
-        .kurve {
+        .imp, .re, .an, .stoss, .saeule, .ring, .scan, .schranke, .welle, .stoer, .kurve {
           animation: none !important;
         }
-        .kurve {
-          stroke-dashoffset: 0;
-        }
-        .bewegt {
-          display: none;
-        }
+        .an, .ring { opacity: 1; }
+        .imp, .scan { opacity: 0; }
+        .kurve { stroke-dashoffset: 0; }
       }
     `,
   ],
