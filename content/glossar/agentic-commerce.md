@@ -158,7 +158,7 @@ Stand Oktober 2026 konkurrieren und ergänzen sich mehrere offene Ansätze. Die 
 
 AP2 unterscheidet laut Google zwischen einem Intent Mandate, das den Auftrag und seine Regeln festhält, und einem Cart Mandate, mit dem der Nutzer einen konkreten Warenkorb bestätigt. Beide sind kryptografisch signiert und ergeben eine nachvollziehbare Kette vom Auftrag bis zur Zahlung (Google Cloud, 2025). AP2 kann als Erweiterung des Agent2Agent-Protokolls genutzt werden und arbeitet mit dem [Model Context Protocol](/glossar/mcp-model-context-protocol/) zusammen.
 
-Google hat UCP am 11. Januar 2026 auf der Handelsmesse NRF vorgestellt; erster Einsatz war ein Checkout in den Produktlisten des KI-Modus und der Gemini-App für US-Händler (Google, 2026). UCP ist unter Apache 2.0 lizenziert und nennt AP2 für Zahlungen sowie A2A und MCP als unterstützte Standards (ucp.dev, Stand: Oktober 2026).
+Google hat UCP am 11. Januar 2026 auf der Handelsmesse NRF vorgestellt; erster Einsatz war ein Checkout in den Produktlisten des KI-Modus und der Gemini-App für US-Händler (Google, 2026). UCP ist unter Apache 2.0 lizenziert und nennt AP2 für Zahlungen sowie [A2A](/glossar/a2a-agent2agent/) und MCP als unterstützte Standards (ucp.dev, Stand: Oktober 2026).
 
 ## Welche Rolle spielen Visa und Mastercard?
 

@@ -14,7 +14,7 @@
   "seoTitel": "Kontextfenster (Context Window) einfach erklärt",
   "seoBeschreibung": "Was ist ein Kontextfenster? Die Token-Grenze eines Sprachmodells pro Anfrage. Mit aktuellen Größen, Lost in the Middle, Kosten und Bezug zu RAG.",
   "erstveroeffentlicht": "2026-10-19T09:00:00Z",
-  "aktualisiert": "2026-10-21T12:00:00Z",
+  "aktualisiert": "2026-12-31T12:00:00Z",
   "steckbriefAussagen": [
     "Das Kontextfenster begrenzt, wie viele Tokens ein Sprachmodell in einer einzelnen Anfrage berücksichtigt, Eingabe und Ausgabe zusammen.",
     "Alles in einer Anfrage zählt mit: Systemprompt, Verlauf, Dokumente, Tool-Definitionen, Tool-Ergebnisse und die Antwort einschließlich Denkschritten.",
@@ -25,15 +25,15 @@
   "steckbriefFakten": [
     {
       "label": "Aktuelle Claude-Modelle",
-      "wert": "1 Mio. Tokens, ältere Modelle 200.000 Tokens (Anthropic, Stand: Oktober 2026)"
+      "wert": "1 Mio. Tokens, ältere Modelle 200.000 Tokens (Anthropic, Stand: Dezember 2026)"
     },
     {
       "label": "Gemini-Modelle",
-      "wert": "1.048.576 Tokens (Google AI for Developers, Stand: Oktober 2026)"
+      "wert": "1.048.576 Tokens (Google AI for Developers, Stand: Dezember 2026)"
     },
     {
       "label": "OpenAI-Flaggschiffmodelle",
-      "wert": "1,05 Mio. Tokens (OpenAI, Models, Stand: Oktober 2026)"
+      "wert": "1,05 Mio. Tokens (OpenAI, Models, Stand: Dezember 2026)"
     },
     {
       "label": "Lost in the Middle",
@@ -47,7 +47,8 @@
     "chunking",
     "ki-halluzination",
     "ki-agent",
-    "mcp-model-context-protocol"
+    "mcp-model-context-protocol",
+    "kontext-engineering"
   ],
   "verwandteArtikel": [
     "company-brain-aufbauen-rag-architektur",
@@ -58,7 +59,7 @@
     {
       "titel": "Claude Docs: Context windows",
       "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
-      "abgerufen": "2026-10-19"
+      "abgerufen": "2026-12-31"
     },
     {
       "titel": "Liu et al. (2024): Lost in the Middle: How Language Models Use Long Contexts, TACL 12",
@@ -68,12 +69,12 @@
     {
       "titel": "Google AI for Developers: Understand and count tokens",
       "url": "https://ai.google.dev/gemini-api/docs/tokens",
-      "abgerufen": "2026-10-19"
+      "abgerufen": "2026-12-31"
     },
     {
       "titel": "OpenAI API Docs: Models",
       "url": "https://developers.openai.com/api/docs/models",
-      "abgerufen": "2026-10-19"
+      "abgerufen": "2026-12-31"
     },
     {
       "titel": "Claude Docs: Prompting best practices (Long context prompting)",
@@ -116,18 +117,18 @@ Anthropic beschreibt es eindeutig: Alles in einer Anfrage zählt zum Kontextfens
 
 Bei Gesprächen wächst der Inhalt mit jeder Runde. Jede Nachricht und jede Antwort bleibt im Verlauf und wird bei der nächsten Anfrage erneut mitgeschickt (Anthropic, Context windows). Ein Chat, der sich über viele Runden zieht, verbraucht deshalb mit jeder Runde mehr [Tokens](/glossar/token/).
 
-Prompt Caching ändert daran nichts Grundsätzliches. Laut Anthropic verändert Caching nur, was man für wiederverwendete Tokens bezahlt, nicht ob sie zum Kontextfenster zählen (Anthropic, Context windows).
+[Prompt Caching](/glossar/prompt-caching/) ändert daran nichts Grundsätzliches. Laut Anthropic verändert Caching nur, was man für wiederverwendete Tokens bezahlt, nicht ob sie zum Kontextfenster zählen (Anthropic, Context windows).
 
 ## Wie groß sind Kontextfenster aktueller Modelle?
 
-Die Größen ändern sich mit jeder Modellgeneration. Die folgende Übersicht gibt die Angaben der Anbieter wieder, Stand: Oktober 2026.
+Die Größen ändern sich mit jeder Modellgeneration. Die folgende Übersicht gibt die Angaben der Anbieter wieder, Stand: Dezember 2026.
 
 | Anbieter | Modelle | Kontextfenster | Quelle |
 | --- | --- | --- | --- |
-| Anthropic | aktuelle Claude-Modelle, etwa Opus 5.5 und Sonnet 5.5 | 1 Mio. Tokens | Claude Docs, Context windows |
-| Anthropic | ältere Modelle, etwa Claude Sonnet 4.5 | 200.000 Tokens | Claude Docs, Context windows |
+| Anthropic | die meisten Claude-Modelle | 1 Mio. Tokens | Claude Docs, Context windows |
+| Anthropic | einzelne ältere Modelle, etwa Claude Haiku 4.5 | 200.000 Tokens | Claude Docs, Context windows |
 | Google | Gemini 4, 3 und 2.5 | 1.048.576 Tokens | Google AI for Developers, Tokens |
-| OpenAI | GPT-6 Astra, GPT-6.1 Sol, GPT-6 Luna | 1,05 Mio. Tokens | OpenAI, Models |
+| OpenAI | GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna | 1,05 Mio. Tokens | OpenAI, Models |
 
 Neben dem Kontextfenster gibt es ein eigenes Ausgabelimit. Anthropic nennt für die Modelle mit 1 Million Tokens bis zu 128.000 Ausgabe-Tokens pro Anfrage, OpenAI für die genannten Modelle ebenfalls 128.000 (Anthropic, Context windows; OpenAI, Models, Stand: Oktober 2026). Bei Gemini 4 teilen sich Eingabe, Denkschritte und Ausgabe ein gemeinsames Fenster, bei Gemini 3 und 2.5 gibt es getrennte Budgets für Eingabe und Ausgabe (Google AI for Developers, Stand: Oktober 2026).
 

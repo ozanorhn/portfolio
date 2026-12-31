@@ -16,7 +16,7 @@
   "seoTitel": "KI-Crawler: GPTBot, ClaudeBot & Co. erklärt",
   "seoBeschreibung": "Was sind KI-Crawler? Tabelle der User-Agents von OpenAI, Anthropic, Perplexity, Google und Apple, Training vs. Suche und Steuerung per robots.txt.",
   "erstveroeffentlicht": "2026-10-19T09:00:00Z",
-  "aktualisiert": "2026-10-19T09:00:00Z",
+  "aktualisiert": "2026-12-31T12:00:00Z",
   "steckbriefAussagen": [
     "KI-Crawler sind automatisierte Programme von KI-Anbietern, die Webseiten für Training, Suche oder Nutzeranfragen abrufen.",
     "OpenAI, Anthropic und Perplexity trennen ihre Crawler nach Zweck: Training, Suchindex und Abruf im Auftrag eines Nutzers.",
@@ -40,7 +40,8 @@
     "ki-suche",
     "geo-generative-engine-optimization",
     "ai-overviews",
-    "llm"
+    "llm",
+    "grounding"
   ],
   "verwandteArtikel": [],
   "verwandteProjekte": [],
@@ -74,6 +75,11 @@
       "titel": "IETF RFC 9309: Robots Exclusion Protocol",
       "url": "https://www.rfc-editor.org/rfc/rfc9309.html",
       "abgerufen": "2026-10-19"
+    },
+    {
+      "titel": "Bing Webmaster Blog (2026): Your content, your choice: clearer preferences for training and grounding",
+      "url": "https://blogs.bing.com/search/2026/10/your-content-your-choice-clearer-preferences-for-training-and-grounding/",
+      "abgerufen": "2026-12-31"
     }
   ],
   "faq": [
@@ -176,7 +182,9 @@ Die robots.txt ist keine Zugriffskontrolle. RFC 9309 stellt ausdrücklich klar, 
 
 Google-Extended ist ein Token in der robots.txt, kein eigener Crawler. Laut Google hat es keinen eigenen User-Agent-String; gecrawlt wird mit den bestehenden Google-Crawlern (Google Search Central, Stand Oktober 2026).
 
-Das Token steuert, ob von Google gecrawlte Inhalte für das Training künftiger Gemini-Modelle und für das Grounding in Gemini-Apps und Vertex AI verwendet werden. Auf die Aufnahme in die Google-Suche und das Ranking hat es laut Google keinen Einfluss.
+Das Token steuert, ob von Google gecrawlte Inhalte für das Training künftiger Gemini-Modelle und für das [Grounding](/glossar/grounding/) in Gemini-Apps und Vertex AI verwendet werden. Auf die Aufnahme in die Google-Suche und das Ranking hat es laut Google keinen Einfluss.
+
+Bing trennt die beiden Zwecke inzwischen ebenfalls. Website-Betreiber können eigene Präferenzen für AI Training und AI Grounding setzen, zum Beispiel per Meta-Tag für Bingbot; sie greifen ab dem 1. Februar 2027 (Bing Webmaster Blog, Oktober 2026).
 
 Die [KI-Übersichten](/glossar/ai-overviews/) und der [KI-Modus](/glossar/google-ki-modus/) gehören zur Google-Suche und werden über Googlebot sowie die Snippet-Steuerungen nosnippet, data-nosnippet, max-snippet und noindex geregelt (Google Search Central, Stand Oktober 2026). Wer dort nicht erscheinen will, muss also diese Mittel nutzen, nicht Google-Extended.
 

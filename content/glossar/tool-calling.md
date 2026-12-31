@@ -38,7 +38,8 @@
     "llm",
     "prompt-injection",
     "human-in-the-loop",
-    "guardrails"
+    "guardrails",
+    "tool-poisoning"
   ],
   "verwandteArtikel": [
     "n8n-agents-vs-ai-agent-node",

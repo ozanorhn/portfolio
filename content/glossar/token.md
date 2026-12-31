@@ -14,7 +14,7 @@
   "seoTitel": "Token bei KI: Definition, Kosten und Limits",
   "seoBeschreibung": "Was ist ein Token bei KI? Die Texteinheit, die Sprachmodelle verarbeiten. Mit Faustregeln, Tokenisierung, Kosten, Limits und deutschen Texten.",
   "erstveroeffentlicht": "2026-10-19T09:00:00Z",
-  "aktualisiert": "2026-10-21T12:00:00Z",
+  "aktualisiert": "2026-12-31T12:00:00Z",
   "steckbriefAussagen": [
     "Sprachmodelle verarbeiten Text nicht als Wörter, sondern als Tokens: ganze Wörter, Wortteile, Satzzeichen oder einzelne Zeichen.",
     "Für englischen Text gilt als Faustregel etwa 4 Zeichen pro Token oder rund 75 Wörter pro 100 Tokens.",
@@ -46,7 +46,8 @@
     "embeddings",
     "chunking",
     "ki-halluzination",
-    "lokales-llm"
+    "lokales-llm",
+    "prompt-caching"
   ],
   "verwandteArtikel": [],
   "verwandteProjekte": [],
@@ -74,7 +75,7 @@
     {
       "titel": "OpenAI API Docs: Models",
       "url": "https://developers.openai.com/api/docs/models",
-      "abgerufen": "2026-10-19"
+      "abgerufen": "2026-12-31"
     }
   ],
   "faq": [
@@ -137,7 +138,7 @@ Einen festen Aufschlag für Deutsch sollte man deshalb nicht pauschal annehmen. 
 
 ## Warum bestimmen Tokens Kosten und Limits?
 
-Fast alle API-Preise werden pro Million Tokens angegeben, getrennt nach Eingabe und Ausgabe. Ein Beispiel: OpenAI listet für GPT-6 Astra 10 US-Dollar pro Million Eingabe-Tokens und 50 US-Dollar pro Million Ausgabe-Tokens (OpenAI, Models, Stand: Oktober 2026). Ausgabe-Tokens sind also deutlich teurer, und eine lange Antwort kostet mehr als ein langer Prompt.
+Fast alle API-Preise werden pro Million Tokens angegeben, getrennt nach Eingabe und Ausgabe. Ein Beispiel: OpenAI listet für GPT-6.3 Astra 8 US-Dollar pro Million Eingabe-Tokens und 40 US-Dollar pro Million Ausgabe-Tokens (OpenAI, Models, Stand: Dezember 2026). Ausgabe-Tokens sind also deutlich teurer, und eine lange Antwort kostet mehr als ein langer Prompt.
 
 Auch die Grenzen eines Modells werden in Tokens gemessen:
 

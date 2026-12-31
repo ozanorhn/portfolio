@@ -42,7 +42,8 @@
     "rag",
     "embeddings",
     "bm25",
-    "reranking"
+    "reranking",
+    "prompt-caching"
   ],
   "verwandteArtikel": [
     "company-brain-aufbauen-rag-architektur"
@@ -109,7 +110,7 @@ Außerdem war es in den Tests wirksamer, dem Sprachmodell die besten 20 Abschnit
 
 ## Was kostet Contextual Retrieval?
 
-Die Kosten entstehen einmalig beim Einlesen, nicht bei jeder Frage. Anthropic beziffert sie mit Prompt Caching auf 1,02 US-Dollar pro Million Dokument-Tokens (Anthropic, 2024).
+Die Kosten entstehen einmalig beim Einlesen, nicht bei jeder Frage. Anthropic beziffert sie mit [Prompt Caching](/glossar/prompt-caching/) auf 1,02 US-Dollar pro Million Dokument-Tokens (Anthropic, 2024).
 
 Die Rechnung beruht auf Annahmen von Anthropic: Abschnitte mit 800 Tokens, Dokumente mit 8.000 Tokens, 50 Tokens Anweisung und 100 Tokens Kontext pro Abschnitt (Anthropic, 2024). Andere Dokumentlängen, Modelle oder Preise führen zu anderen Kosten. Prompt Caching spart, weil das ganze Dokument nur einmal geladen und für alle seine Abschnitte wiederverwendet wird.
 

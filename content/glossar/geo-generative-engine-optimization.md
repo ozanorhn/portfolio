@@ -43,7 +43,8 @@
     "ki-sichtbarkeit",
     "llms-txt",
     "agentic-commerce",
-    "rag"
+    "rag",
+    "grounding"
   ],
   "verwandteArtikel": [],
   "verwandteProjekte": [

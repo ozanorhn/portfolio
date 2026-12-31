@@ -12,7 +12,7 @@
   "seoTitel": "Was ist MCP (Model Context Protocol)? Erklärt",
   "seoBeschreibung": "MCP (Model Context Protocol) ist der offene Standard, über den KI-Anwendungen Tools und Daten anbinden. Mit Praxisbeispiel, Vergleich und Fehlern.",
   "erstveroeffentlicht": "2026-10-14T09:00:00Z",
-  "aktualisiert": "2026-12-10T21:00:00Z",
+  "aktualisiert": "2026-12-31T12:00:00Z",
   "steckbriefAussagen": [
     "MCP (Model Context Protocol) ist ein offener Standard, über den KI-Anwendungen Werkzeuge und Daten über MCP-Server einheitlich ansprechen, statt für jede Kombination eine eigene Integration zu brauchen.",
     "MCP unterscheidet Host, Client und Server und überträgt Nachrichten als JSON-RPC 2.0 über stdio oder Streamable HTTP.",
@@ -53,7 +53,8 @@
     "n8n",
     "rag",
     "subagent",
-    "multi-agent-system"
+    "multi-agent-system",
+    "agent-skills"
   ],
   "verwandteArtikel": [
     "mcp-server-mit-n8n-erstellen",
@@ -127,6 +128,16 @@
       "titel": "Google Workspace Updates (2026): MCP servers, CLI and standardized usage tiers now available",
       "url": "https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html",
       "abgerufen": "2026-12-10"
+    },
+    {
+      "titel": "A2A Protocol (2026): A New Chapter for A2A: Joining the Agentic AI Foundation",
+      "url": "https://a2a-protocol.org/latest/blog/2026/08/27/a-new-chapter-for-a2a-joining-the-agentic-ai-foundation/",
+      "abgerufen": "2026-12-31"
+    },
+    {
+      "titel": "Anthropic (2026): Donating Agent Skills to the Agentic AI Foundation",
+      "url": "https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation",
+      "abgerufen": "2026-12-31"
     }
   ],
   "faq": [
@@ -213,7 +224,7 @@ Beides ergänzt sich. Ein [KI-Agent](/glossar/ki-agent/) nutzt Tool Calling, um 
 
 Anthropic hat MCP am 25. November 2024 als offenen Standard vorgestellt, zusammen mit Spezifikation, SDKs und fertigen Servern unter anderem für Google Drive, Slack, GitHub und Postgres (Anthropic, 2024). Ziel war, einzelne Integrationen pro Datenquelle durch ein gemeinsames Protokoll zu ersetzen.
 
-Am 9. Dezember 2025 hat Anthropic MCP an die Agentic AI Foundation übergeben, einen Directed Fund unter dem Dach der Linux Foundation, den Anthropic, Block und OpenAI gemeinsam gegründet haben (Anthropic, 2025). Das Governance-Modell von MCP bleibt laut Anthropic dabei unverändert.
+Am 9. Dezember 2025 hat Anthropic MCP an die Agentic AI Foundation übergeben, einen Directed Fund unter dem Dach der Linux Foundation, den Anthropic, Block und OpenAI gemeinsam gegründet haben (Anthropic, 2025). Das Governance-Modell von MCP bleibt laut Anthropic dabei unverändert. 2026 kamen dort zwei verwandte Standards hinzu: im August das Agentenprotokoll [A2A](/glossar/a2a-agent2agent/), im Oktober die [Agent Skills](/glossar/agent-skills/) (A2A-Blog, 2026; Anthropic, 2026). Versteckte Anweisungen in Werkzeugbeschreibungen behandelt der Eintrag [Tool Poisoning](/glossar/tool-poisoning/).
 
 Zum Zeitpunkt der Übergabe nannte Anthropic mehr als 10.000 aktive öffentliche MCP-Server und Unterstützung in ChatGPT, Cursor, Gemini, Microsoft Copilot und Visual Studio Code (Anthropic, 2025). Die Spezifikation erscheint in datierten Versionen; Stand Dezember 2026 ist die [Fassung 2026-07-28](/blog/mcp-2026-07-28-zustandslose-spezifikation/) aktuell.
 

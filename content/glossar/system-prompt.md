@@ -39,7 +39,8 @@
     "ki-agent",
     "kontextfenster",
     "tool-calling",
-    "structured-output"
+    "structured-output",
+    "kontext-engineering"
   ],
   "verwandteArtikel": [
     "ki-agenten-sicherheit-tuev-bsi-studie",

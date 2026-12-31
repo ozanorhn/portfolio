@@ -39,7 +39,8 @@
     "ki-crawler",
     "ai-overviews",
     "ki-suche",
-    "llms-txt"
+    "llms-txt",
+    "grounding"
   ],
   "verwandteArtikel": [
     "ki-sichtbarkeit-messen-metriken-ga4-prompt-tracking",
@@ -133,7 +134,7 @@ Es gibt zwei Datenquellen: eigene oder fremde Abfragen von KI-Systemen und die B
 
 **Anbieter-Indizes.** Einige Tools arbeiten mit großen, vom Anbieter gepflegten Fragensammlungen. Ahrefs leitet die Fragen für Brand Radar aus seiner Keyword-Datenbank und aus „Ähnliche Fragen“ bei Google ab und erfasst ChatGPT, Perplexity, Gemini, Microsoft Copilot sowie die KI-Übersichten und den KI-Modus von Google (Ahrefs, Stand Februar 2026). SISTRIX führt einen AI Visibility Index für Antworten aus KI-Chatbots und KI-Funktionen der Google-Suche (SISTRIX, Stand Oktober 2026).
 
-**Berichte der Suchmaschinen.** Google hat im Juni 2026 eigene Berichte zu generativen KI-Funktionen in der Search Console vorgestellt und sie laut eigener Angabe seit dem 31. August 2026 für alle Websites freigeschaltet (Google Search Central, Stand Oktober 2026). Sie zeigen Impressionen in KI-Übersichten, im [KI-Modus](/glossar/google-ki-modus/) und in KI-Funktionen von Discover, aufgeschlüsselt nach Seiten, Ländern, Geräten und Zeitraum. Bing Webmaster Tools bietet seit Februar 2026 den Bereich AI Performance in einer öffentlichen Vorschau, mit Zitaten in Microsoft Copilot und KI-Zusammenfassungen in Bing sowie sogenannten Grounding Queries (Bing Webmaster Blog, Stand Oktober 2026).
+**Berichte der Suchmaschinen.** Google hat im Juni 2026 eigene Berichte zu generativen KI-Funktionen in der Search Console vorgestellt und sie laut eigener Angabe seit dem 31. August 2026 für alle Websites freigeschaltet (Google Search Central, Stand Oktober 2026). Sie zeigen Impressionen in KI-Übersichten, im [KI-Modus](/glossar/google-ki-modus/) und in KI-Funktionen von Discover, aufgeschlüsselt nach Seiten, Ländern, Geräten und Zeitraum. Bing Webmaster Tools bietet seit Februar 2026 den Bereich AI Performance in einer öffentlichen Vorschau, mit Zitaten in Microsoft Copilot und KI-Zusammenfassungen in Bing sowie sogenannten [Grounding](/glossar/grounding/) Queries (Bing Webmaster Blog, Stand Oktober 2026).
 
 ## Was ist der Unterschied zwischen KI-Sichtbarkeit und klassischer SEO-Sichtbarkeit?
 

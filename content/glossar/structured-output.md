@@ -30,7 +30,8 @@
     "tool-calling",
     "prompt-engineering",
     "ki-agent",
-    "n8n"
+    "n8n",
+    "llm-evaluation"
   ],
   "verwandteArtikel": [
     "n8n-agents-vs-ai-agent-node",

@@ -48,7 +48,8 @@
     "ki-suche",
     "geo-generative-engine-optimization",
     "ki-sichtbarkeit",
-    "strukturierte-daten"
+    "strukturierte-daten",
+    "grounding"
   ],
   "verwandteArtikel": [],
   "verwandteProjekte": [
@@ -175,6 +176,6 @@ Beide Aussagen können zugleich zutreffen: Weniger Klicks pro Suche bei Anfragen
 
 Laut Google gibt es keine zusätzlichen Anforderungen und keine besonderen Optimierungen für die Übersichten mit KI (Google Search Central, Stand: Oktober 2026). Eine Seite kommt als Link in Frage, wenn sie indexiert ist und mit Snippet erscheinen darf. Neue maschinenlesbare Dateien wie eine [llms.txt](/glossar/llms-txt/) oder spezielles Schema-Markup sind dafür nicht nötig.
 
-Zur Steuerung dienen die bekannten Mittel: `nosnippet`, `data-nosnippet` und `max-snippet` begrenzen, was aus einer Seite angezeigt wird, `noindex` schließt sie aus der Suche aus (Google Search Central, Stand: Oktober 2026). Der robots.txt-Token Google-Extended steuert laut Google nicht die Google-Suche, sondern Training und Grounding in anderen Google-Systemen.
+Zur Steuerung dienen die bekannten Mittel: `nosnippet`, `data-nosnippet` und `max-snippet` begrenzen, was aus einer Seite angezeigt wird, `noindex` schließt sie aus der Suche aus (Google Search Central, Stand: Oktober 2026). Der robots.txt-Token Google-Extended steuert laut Google nicht die Google-Suche, sondern Training und [Grounding](/glossar/grounding/) in anderen Google-Systemen.
 
 Wie Inhalte für KI-Antworten zitierfähig werden, behandelt der Eintrag zu [GEO (Generative Engine Optimization)](/glossar/geo-generative-engine-optimization/). Messen lässt sich die Sichtbarkeit seit 2026 im Search-Console-Bericht für generative KI-Funktionen, allerdings nur als Impressionen ohne Klicks (Google Search Central, Stand: Oktober 2026).

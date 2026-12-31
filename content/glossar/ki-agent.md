@@ -117,7 +117,7 @@ Ein KI-Agent besteht aus wenigen Teilen. Jeder davon beeinflusst, wie zuverläss
 
 **Werkzeuge:** Funktionen, die der Agent aufrufen darf, etwa eine Suche, eine Datenbankabfrage oder eine API. Name und Beschreibung eines Werkzeugs entscheiden mit darüber, ob das Modell es richtig einsetzt.
 
-**Gedächtnis:** Ein Sitzungsgedächtnis hält den Verlauf eines Gesprächs. Ein Langzeitgedächtnis speichert Informationen über mehrere Sitzungen hinweg. Im Hermes-Projekt sind beide bewusst getrennt.
+**Gedächtnis:** Ein Sitzungsgedächtnis hält den Verlauf eines Gesprächs. Ein Langzeitgedächtnis speichert Informationen über mehrere Sitzungen hinweg. Im Hermes-Projekt sind beide bewusst getrennt. Aufbau und Risiken beschreibt der Eintrag [Agenten-Gedächtnis](/glossar/agenten-gedaechtnis/).
 
 **Abbruchbedingungen:** Ein Agent braucht eine Grenze, damit er nicht endlos weiterläuft. Anthropic empfiehlt dafür etwa eine maximale Zahl an Durchläufen (Anthropic, 2024). Der Tools Agent in n8n begrenzt die Durchläufe über die Option „Max Iterations“, deren Standardwert bei 10 liegt (n8n Docs, Stand: Oktober 2026).
 

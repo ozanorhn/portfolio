@@ -47,7 +47,8 @@
     "zero-click-suche",
     "geo-generative-engine-optimization",
     "ki-sichtbarkeit",
-    "suchintention"
+    "suchintention",
+    "grounding"
   ],
   "verwandteArtikel": [],
   "verwandteProjekte": [

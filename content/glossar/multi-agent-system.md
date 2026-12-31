@@ -38,7 +38,8 @@
     "mcp-model-context-protocol",
     "kontextfenster",
     "human-in-the-loop",
-    "token"
+    "token",
+    "a2a-agent2agent"
   ],
   "verwandteArtikel": [
     "agentic-rag-mcp-architektur",

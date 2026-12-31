@@ -107,7 +107,7 @@ OpenAI definiert Halluzinationen als plausible, aber falsche Aussagen, die Sprac
 
 Ein [LLM](/glossar/llm/) lernt im Vortraining, das nächste Wort in großen Textmengen vorherzusagen. Dabei sieht es nur Beispiele flüssiger Sprache, keine Kennzeichnung, welche Aussagen wahr oder falsch sind. Regelmäßige Muster wie Rechtschreibung lernt es mit wachsender Größe zuverlässig, seltene Einzelfakten wie ein bestimmter Geburtstag lassen sich aus Mustern dagegen nicht ableiten (OpenAI, 2025).
 
-Hinzu kommt die Bewertung. OpenAI argumentiert, dass übliche Benchmarks nur die Trefferquote messen. Ein Modell, das bei Unsicherheit rät, erzielt dort mehr Punkte als eines, das „Ich weiß es nicht“ sagt, ähnlich wie bei einem Multiple-Choice-Test ohne Abzug für falsche Antworten (OpenAI, 2025). Die Folge sind Modelle, die eher selbstbewusst raten als Unsicherheit zuzugeben.
+Hinzu kommt die Bewertung. OpenAI argumentiert, dass übliche [Benchmarks](/glossar/ki-benchmark/) nur die Trefferquote messen. Ein Modell, das bei Unsicherheit rät, erzielt dort mehr Punkte als eines, das „Ich weiß es nicht“ sagt, ähnlich wie bei einem Multiple-Choice-Test ohne Abzug für falsche Antworten (OpenAI, 2025). Die Folge sind Modelle, die eher selbstbewusst raten als Unsicherheit zuzugeben.
 
 Huang et al. ordnen die Ursachen in drei Bereiche: Daten, etwa fehlerhafte oder veraltete Trainingsdaten und seltenes Spezialwissen; Training, etwa Feinabstimmung, die Modelle zu gefälligen Antworten verleitet; und Inferenz, also die Art, wie Text beim Erzeugen ausgewählt wird (Huang et al., Survey on Hallucination). Auch die Wissensgrenze spielt eine Rolle: Nach dem Training wird das interne Wissen eines Modells nicht mehr aktualisiert.
 
@@ -136,7 +136,7 @@ Keine einzelne Maßnahme beseitigt Halluzinationen. Anthropic betont, dass die e
 | [Guardrails](/glossar/guardrails/) | prüfen Regeln nach der Antwort | nur so gut wie die Regeln |
 | [Human-in-the-Loop](/glossar/human-in-the-loop/) | Mensch gibt folgenreiche Ergebnisse frei | kostet Zeit pro Fall |
 
-Google beschreibt Grounding als Fähigkeit, die Ausgabe eines Modells mit überprüfbaren Informationsquellen zu verbinden. Das binde die Antworten an diese Daten, verringere die Wahrscheinlichkeit erfundener Inhalte und mache Antworten über Quellenlinks nachvollziehbar (Google Cloud, Grounding overview). RAG ist eine Form davon: Das Modell erhält zu jeder Frage Abschnitte aus einer geprüften Wissensbasis.
+Google beschreibt [Grounding](/glossar/grounding/) als Fähigkeit, die Ausgabe eines Modells mit überprüfbaren Informationsquellen zu verbinden. Das binde die Antworten an diese Daten, verringere die Wahrscheinlichkeit erfundener Inhalte und mache Antworten über Quellenlinks nachvollziehbar (Google Cloud, Grounding overview). RAG ist eine Form davon: Das Modell erhält zu jeder Frage Abschnitte aus einer geprüften Wissensbasis.
 
 Anthropic nennt konkrete Prompt-Techniken: dem Modell ausdrücklich erlauben, Unsicherheit zuzugeben; bei langen Dokumenten über 20.000 Tokens zuerst wörtliche Zitate herausziehen lassen und erst dann die Aufgabe bearbeiten; zu jeder Aussage ein belegendes Zitat verlangen und Aussagen ohne Beleg zurückziehen lassen; das Modell anweisen, nur die bereitgestellten Dokumente zu verwenden (Anthropic, Reduce hallucinations). Als fortgeschrittene Technik empfiehlt Anthropic, denselben Prompt mehrfach auszuführen und die Antworten zu vergleichen, weil Abweichungen auf Halluzinationen hindeuten können (Anthropic, Reduce hallucinations).
 

@@ -36,7 +36,10 @@
     "kontextfenster",
     "prompt-engineering",
     "ki-halluzination",
-    "lokales-llm"
+    "lokales-llm",
+    "fine-tuning",
+    "ki-benchmark",
+    "llm-evaluation"
   ],
   "verwandteArtikel": [
     "zero-data-retention-ki-prompt-leaks",
@@ -95,7 +98,7 @@ Der Workflow entfernt zuerst Skripte, Styles und Markup, damit nur der Text ins 
 
 Ein bekannter Meilenstein ist GPT-3, das seine Entwickler als autoregressives Sprachmodell mit 175 Milliarden Parametern beschreiben, zehnmal mehr als jedes frühere nicht sparse Sprachmodell (Brown et al., 2020). Autoregressiv heißt: Das Modell erzeugt Text Stück für Stück und nutzt dabei jeweils alles, was es bisher erzeugt hat.
 
-Größe allein macht ein Modell aber nicht nützlicher. In einer Studie von Ouyang et al. bevorzugten menschliche Bewerter die Antworten eines nachtrainierten Modells mit 1,3 Milliarden Parametern gegenüber denen von GPT-3 mit 175 Milliarden Parametern (Ouyang et al., 2022). Training und Abstimmung zählen also ebenso wie die Modellgröße.
+Größe allein macht ein Modell aber nicht nützlicher. In einer Studie von Ouyang et al. bevorzugten menschliche Bewerter die Antworten eines [nachtrainierten](/glossar/fine-tuning/) Modells mit 1,3 Milliarden Parametern gegenüber denen von GPT-3 mit 175 Milliarden Parametern (Ouyang et al., 2022). Training und Abstimmung zählen also ebenso wie die Modellgröße.
 
 ## Was ist die Transformer-Architektur?
 

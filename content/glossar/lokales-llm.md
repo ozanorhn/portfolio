@@ -35,7 +35,9 @@
   "verwandteBegriffe": [
     "llm",
     "token",
-    "fine-tuning"
+    "fine-tuning",
+    "quantisierung",
+    "ki-benchmark"
   ],
   "verwandteArtikel": [
     "zero-data-retention-ki-prompt-leaks",
@@ -129,7 +131,7 @@ Open-Weight ist nicht automatisch Open Source. Oft sind nur die Gewichte frei, n
 
 ## Was ist Quantisierung bei lokalen LLMs?
 
-Quantisierung speichert die Gewichte eines Modells mit geringerer Genauigkeit. Hugging Face beschreibt sie als Verfahren, das den Speicherbedarf beim Laden und Nutzen eines Modells senkt und dabei möglichst viel Genauigkeit erhalten soll (Hugging Face, Quantization Overview).
+[Quantisierung](/glossar/quantisierung/) speichert die Gewichte eines Modells mit geringerer Genauigkeit. Hugging Face beschreibt sie als Verfahren, das den Speicherbedarf beim Laden und Nutzen eines Modells senkt und dabei möglichst viel Genauigkeit erhalten soll (Hugging Face, Quantization Overview).
 
 Statt mit 32-Bit-Gleitkommazahlen werden die Gewichte dann etwa mit 16 Bit oder als Ganzzahlen mit 8 oder 4 Bit gespeichert (Hugging Face, Quantization Overview). Dadurch passt ein Modell auf Hardware, die für die volle Genauigkeit zu klein wäre.
 

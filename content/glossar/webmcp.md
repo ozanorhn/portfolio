@@ -45,7 +45,8 @@
     "prompt-injection",
     "human-in-the-loop",
     "structured-output",
-    "llms-txt"
+    "llms-txt",
+    "tool-poisoning"
   ],
   "verwandteArtikel": [
     "mcp-server-mit-n8n-erstellen"
