@@ -1,4 +1,6 @@
-import { Component, ChangeDetectionStrategy, computed, effect, inject, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, input, signal, viewChild,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { KopfComponent } from '../../ui/kopf';
@@ -38,6 +40,7 @@ function projektTitel(titel: string): string {
     CaseStudyNavComponent, LucideAngularModule, SystemVisualComponent, AblaufAusklappenComponent, MesswerteComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '(window:scroll)': 'lesen()' },
   templateUrl: './projekt.html',
   styleUrl: './projekt.scss',
 })
@@ -51,6 +54,18 @@ export class ProjektComponent {
   readonly reifeTitel = REIFE_TITEL;
   readonly site = SITE;
   readonly slug = input<string>('');
+  private readonly korpus = viewChild<ElementRef<HTMLElement>>('korpus');
+  /** Wie weit der Text gelesen ist, von 0 bis 1; stellt die kleine Systemszene neben dem Text. */
+  readonly lesestand = signal(0);
+
+  lesen(): void {
+    const el = this.korpus()?.nativeElement;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const anteil = (window.innerHeight / 2 - r.top) / r.height;
+    // In Hundertsteln, damit nicht jedes Scroll-Ereignis die Szene neu stellt
+    this.lesestand.set(Math.round(Math.min(Math.max(anteil, 0), 0.96) * 100) / 100);
+  }
 
   /** Abstrahiertes Beispiel eines Toolaufrufs über MCP. */
   readonly beispielAufruf: ToolAufruf = {

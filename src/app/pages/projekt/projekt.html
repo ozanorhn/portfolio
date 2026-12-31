@@ -77,9 +77,15 @@
     <div class="korpus grid">
       <div class="korpus__nav">
         <app-case-study-nav [abschnitte]="nav()" />
+        <!-- Dieselbe Szene wie oben, klein und ohne Beschriftung: sie läuft mit dem Lesen weiter -->
+        @if (w.visual) {
+          <div class="korpus__szene" aria-hidden="true">
+            <app-system-visual [motiv]="w.visual" [alt]="''" [stand]="lesestand()" />
+          </div>
+        }
       </div>
 
-      <div class="korpus__inhalt">
+      <div class="korpus__inhalt" #korpus>
         @if (w.ausgangspunkt.length) {
           <section id="ausgangspunkt" class="teil" aria-labelledby="t-ausgang">
             <h2 id="t-ausgang" class="untertitel teil__titel">Ausgangspunkt</h2>

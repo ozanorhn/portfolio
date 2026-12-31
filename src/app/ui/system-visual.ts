@@ -14,18 +14,25 @@ export type Motiv =
  * Bewegung: ein Umlauf je Szene. Ein Impuls läuft die Strecke ab, die Stationen reagieren in
  * der Reihenfolge des Ablaufs; bei reduzierter Bewegung steht das fertige Bild.
  * Der Umlauf beginnt, wenn die Szene ins Bild kommt, und ruht außerhalb davon.
+ * Mit `stand` läuft nichts von selbst: der Wert stellt die Szene auf eine Stelle des Umlaufs.
  */
 @Component({
   selector: 'app-system-visual',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[class.ruht]': 'ruht()' },
+  host: {
+    '[class.ruht]': 'ruht()',
+    '[class.gefuehrt]': 'stand() !== null',
+    '[style.--stand]': 'stand()',
+  },
   templateUrl: './system-visual.html',
   styleUrl: './system-visual.scss',
 })
 export class SystemVisualComponent implements AfterViewInit, OnDestroy {
   readonly motiv = input.required<Motiv>();
   readonly alt = input.required<string>();
+  /** Stelle im Umlauf von 0 bis 1, etwa aus dem Lesefortschritt; ohne Wert läuft die Szene selbst. */
+  readonly stand = input<number | null>(null);
   /** Außerhalb des Bildes ruht die Szene; ohne IntersectionObserver läuft sie durchgehend. */
   readonly ruht = signal(false);
 
@@ -34,6 +41,7 @@ export class SystemVisualComponent implements AfterViewInit, OnDestroy {
   private beobachter: IntersectionObserver | undefined;
 
   ngAfterViewInit(): void {
+    if (this.stand() !== null) return;
     if (!isPlatformBrowser(this.platform) || typeof IntersectionObserver === 'undefined') return;
     this.beobachter = new IntersectionObserver(
       ([eintrag]) => this.ruht.set(!eintrag.isIntersecting),

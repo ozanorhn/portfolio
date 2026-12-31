@@ -219,6 +219,11 @@
 }
 /* Außerhalb des Bildes ruht die Szene im Ausgangszustand; beim Eintritt beginnt der Umlauf von vorn */
 :host(.ruht) .sv * { animation: none !important; }
+/* Geführt: der Umlauf steht und wird über --stand an eine Stelle gesetzt */
+:host(.gefuehrt) .sv * {
+  animation-play-state: paused !important;
+  animation-delay: calc(var(--p, 0) * var(--s) - var(--stand, 0) * var(--u)) !important;
+}
 /* Ohne Bewegung steht das fertige Bild: alle Stationen an, keine Impulse */
 @media (prefers-reduced-motion: reduce) {
   .imp, .re, .an, .stoss, .saeule, .ring, .scan, .schranke, .welle, .stoer, .kurve {

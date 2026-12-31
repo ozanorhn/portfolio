@@ -40,6 +40,12 @@
 .korpus { align-items: start; }
 .korpus__nav { grid-column: 1 / 4; position: sticky; top: $s6; }
 .korpus__inhalt { grid-column: 4 / 13; }
+.korpus__szene { margin-top: $s5; padding-top: $s4; border-top: $strich-regel solid $linie; }
+/* In dieser Größe wäre die Beschriftung nicht lesbar; sie steht in der Szene oben */
+.korpus__szene ::ng-deep text { display: none; }
+@media (max-width: $bp-m), (max-height: 680px) {
+  .korpus__szene { display: none; }
+}
 
 .teil { padding-top: clamp(48px, 5.5vw, 88px); scroll-margin-top: $s5; }
 .teil:first-child { padding-top: 0; }
