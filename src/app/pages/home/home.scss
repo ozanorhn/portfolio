@@ -168,7 +168,15 @@
   border-color: $tusche;
   transition: border-color 140ms linear;
 }
+.messkarte { position: relative; }
 .messkarte:hover { border-color: $akzent; }
+/* Die ganze Karte führt zur Fallstudie; der Link zur Ergebnisseite liegt darüber. */
+.messkarte__haupt::after { content: ''; position: absolute; inset: 0; }
+.messkarte__wege {
+  grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: $s2 $s5;
+  padding-top: $s3; border-top: $strich-regel solid $linie;
+}
+.messkarte__extern { position: relative; z-index: 1; }
 .messkarte__kopf { display: grid; gap: $s2; }
 .messkarte__titel {
   font-family: $display; font-weight: 650; font-size: clamp(23px, 2.3vw, 32px);
@@ -302,9 +310,21 @@
   .auftakt__fuss { grid-template-columns: minmax(0, 1fr); align-items: start; }
   .auftakt__bild { max-width: 112px; }
   .ablauf__raster, .werk__fuss { grid-template-columns: minmax(0, 1fr); }
-  .ablauf__buehne { position: static; margin-bottom: $s6; }
-  .kette__glied { grid-template-columns: 3ch minmax(0, 1fr); }
-  .kette__was { grid-column: 2; }
+  /* Schmal: Die Kette wird zur Leiste, die oben stehen bleibt, sonst läuft sie aus dem Bild,
+     während die Grundsätze ihre Stationen markieren. Die Stichworte je Station entfallen hier. */
+  .ablauf__buehne {
+    top: 0; z-index: 2; margin-bottom: $s6; padding-block: 14px 12px;
+    background: $papier-tief; border-bottom: $strich-regel solid $linie;
+  }
+  .kette { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .kette::before, .kette::after {
+    left: 5px; right: calc(100% / 6 - 7px); top: 5px; bottom: auto; width: auto; height: $strich-stark;
+  }
+  .kette::after { transform-origin: left; transform: scaleX(var(--stand, 0)); }
+  .kette__glied { display: block; padding: 22px 0 0; border-bottom: 0; }
+  .kette__glied::before { top: 0; margin-top: 0; }
+  .kette__nr, .kette__was { display: none; }
+  .kette__name { display: block; font-size: clamp(10.5px, 3vw, 13px); letter-spacing: -0.01em; }
   .werk__kopf { grid-template-columns: minmax(0, 1fr); }
   .werk__stand { justify-items: start; padding-bottom: 0; }
   .werk__daten { grid-row: auto; }

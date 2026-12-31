@@ -9,7 +9,7 @@ import { KopfComponent } from '../../ui/kopf';
 import { FussComponent } from '../../ui/fuss';
 import { TafelComponent } from '../../ui/tafel';
 import { SystemVisualComponent } from '../../ui/system-visual';
-import { LucideAngularModule, Mail, Github, Linkedin, MapPin, ArrowRight } from 'lucide-angular';
+import { LucideAngularModule, Mail, Github, Linkedin, MapPin, ArrowRight, ExternalLink } from 'lucide-angular';
 import { SeoService } from '../../core/seo.service';
 import { PORTRAET_ALT, SITE, person, seiteUrl } from '../../core/site';
 import { REIFE_TITEL, WORKS, type Work } from '../../data/works';
@@ -74,6 +74,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   readonly IconLinkedin = Linkedin;
   readonly IconOrt = MapPin;
   readonly IconPfeil = ArrowRight;
+  readonly IconExtern = ExternalLink;
   readonly ausgewaehlt = this.belege(HOME_SYSTEME);
   readonly anzahl = WORKS.length;
   /** Fallstudien mit Messwerten; leer, solange keine Messung eingetragen ist. */

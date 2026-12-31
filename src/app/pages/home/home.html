@@ -89,9 +89,9 @@
         <p class="block__notiz">Fallstudien mit Messwerten, je mit Stichprobe und Stand.</p>
       </header>
       @for (w of gemessen; track w.slug) {
-        <a class="messkarte messflaeche" [routerLink]="['/projekte', w.slug]">
+        <article class="messkarte messflaeche">
           <span class="messkarte__kopf">
-            <span class="messkarte__titel">{{ w.titel }}</span>
+            <h3 class="messkarte__titel"><a class="messkarte__haupt" [routerLink]="['/projekte', w.slug]">{{ w.titel }}</a></h3>
             <span class="messkarte__frage">{{ w.messung!.frage }}</span>
             <span class="eintrag">{{ w.messung!.stichprobe }} · Stand {{ w.messung!.stand }}</span>
           </span>
@@ -103,7 +103,15 @@
               </span>
             }
           </span>
-        </a>
+          <p class="messkarte__wege">
+            <span class="aktion" aria-hidden="true">Fallstudie lesen<lucide-icon [img]="IconPfeil" [size]="17" [strokeWidth]="1.8" /></span>
+            @for (l of w.messung!.links ?? []; track l.href) {
+              <a class="aktion messkarte__extern" [href]="l.href" target="_blank" rel="noopener noreferrer">
+                {{ l.label }}<lucide-icon [img]="IconExtern" [size]="14" [strokeWidth]="2" />
+              </a>
+            }
+          </p>
+        </article>
       }
     </section>
   }
