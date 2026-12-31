@@ -15,7 +15,9 @@ Code: `src/app/core/analytics.service.ts` (Service und Klick-Listener),
 |---|---|---|
 | `contact_email_click` | Klick auf einen `mailto:`-Link zu `contact@ozan-orhan.com` | `link_location` |
 | `linkedin_profile_click` | Klick auf einen Link zum eigenen LinkedIn-Profil | `link_location` |
+| `github_click` | Klick auf das eigene GitHub-Profil oder ein eigenes Repository | `link_location` |
 | `portfolio_project_view` | Aufruf einer Fallstudie `/projekte/<slug>/` (direkt oder per Navigation) | `project_slug`, `project_name`, `project_category` |
+| `project_result_click` | Klick auf die Ergebnisseite einer Messung (Subdomain der Hauptdomain) | `result_host`, `link_location` |
 
 **`link_location`**, der Bereich des Links:
 

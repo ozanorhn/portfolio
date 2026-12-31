@@ -1,4 +1,4 @@
-import { ergebnisHost } from './analytics.service';
+import { ergebnisHost, istEigenesGithub } from './analytics.service';
 
 describe('ergebnisHost', () => {
   it('erkennt eine Ergebnisseite auf einer eigenen Subdomain', () => {
@@ -12,5 +12,19 @@ describe('ergebnisHost', () => {
     expect(ergebnisHost('https://example.com/?x=belegprobe.ozan-orhan.com')).toBeNull();
     expect(ergebnisHost('https://ozan-orhan.com.example.org')).toBeNull();
     expect(ergebnisHost('/projekte')).toBeNull();
+  });
+});
+
+describe('istEigenesGithub', () => {
+  it('erkennt Profil und eigene Repositories', () => {
+    expect(istEigenesGithub('https://github.com/ozanorhn')).toBeTrue();
+    expect(istEigenesGithub('https://github.com/ozanorhn/')).toBeTrue();
+    expect(istEigenesGithub('https://github.com/ozanorhn/portfolio#readme')).toBeTrue();
+  });
+
+  it('zählt fremde Konten nicht, auch nicht mit gleichem Namensanfang', () => {
+    expect(istEigenesGithub('https://github.com/ozanorhn-anders/repo')).toBeFalse();
+    expect(istEigenesGithub('https://github.com/angular/angular')).toBeFalse();
+    expect(istEigenesGithub('/projekte')).toBeFalse();
   });
 });

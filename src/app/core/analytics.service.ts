@@ -7,6 +7,8 @@ import { SITE } from './site';
 export interface AnalyticsEreignisse {
   contact_email_click: { link_location: string };
   linkedin_profile_click: { link_location: string };
+  /** Klick auf das eigene GitHub-Profil oder ein eigenes Repository. */
+  github_click: { link_location: string };
   portfolio_project_view: { project_slug: string; project_name: string; project_category: string };
   /** Klick auf die Ergebnisseite einer Messung, z. B. belegprobe.ozan-orhan.com. */
   project_result_click: { result_host: string; link_location: string };
@@ -59,9 +61,20 @@ export class AnalyticsService {
       this.senden('linkedin_profile_click', { link_location: ort(link) });
       return;
     }
+    if (istEigenesGithub(href)) {
+      this.senden('github_click', { link_location: ort(link) });
+      return;
+    }
     const host = ergebnisHost(href);
     if (host) this.senden('project_result_click', { result_host: host, link_location: ort(link) });
   }
+}
+
+/** Eigenes GitHub-Profil oder ein Repository darunter; fremde Konten mit gleichem Namensanfang zählen nicht. */
+export function istEigenesGithub(href: string): boolean {
+  const profil = ohneSchraegstrich(SITE.github).toLowerCase();
+  const ziel = ohneSchraegstrich(href.split(/[?#]/)[0]).toLowerCase();
+  return ziel === profil || ziel.startsWith(`${profil}/`);
 }
 
 /** Host einer eigenen Ergebnisseite (Subdomain der Hauptdomain), sonst null. */
