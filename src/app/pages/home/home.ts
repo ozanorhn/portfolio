@@ -1,6 +1,6 @@
 import {
   AfterViewInit, Component, ChangeDetectionStrategy, ElementRef, OnDestroy, OnInit, PLATFORM_ID,
-  computed, inject, signal, viewChildren,
+  computed, inject, signal, viewChild, viewChildren,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -9,6 +9,8 @@ import { KopfComponent } from '../../ui/kopf';
 import { FussComponent } from '../../ui/fuss';
 import { TafelComponent } from '../../ui/tafel';
 import { SystemVisualComponent } from '../../ui/system-visual';
+import { LeitungComponent } from '../../ui/leitung';
+import { LaufbandComponent } from '../../ui/laufband';
 import { LucideAngularModule, Mail, Github, Linkedin, MapPin, ArrowRight } from 'lucide-angular';
 import { SeoService } from '../../core/seo.service';
 import { PORTRAET_ALT, SITE, person, seiteUrl } from '../../core/site';
@@ -54,6 +56,7 @@ const HOME_ARTIKEL = [
   standalone: true,
   imports: [
     RouterLink, KopfComponent, FussComponent, LucideAngularModule, TafelComponent, SystemVisualComponent,
+    LeitungComponent, LaufbandComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home.html',
@@ -62,7 +65,10 @@ const HOME_ARTIKEL = [
 export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   private readonly platform = inject(PLATFORM_ID);
   private readonly schrittEls = viewChildren<ElementRef<HTMLElement>>('schrittEl');
+  private readonly auftakt = viewChild<ElementRef<HTMLElement>>('auftakt');
   private beobachter: IntersectionObserver | undefined;
+  /** Die Schwerpunkte in Kurzform für das Laufband; ausgeschrieben stehen sie im Abschnitt darunter. */
+  readonly bandworte = ['Agenten', 'MCP', 'RAG', 'Agentic Coding', 'Automatisierung', 'Self-Hosting'];
   /** Index des Grundsatzes, der gerade in der Bildmitte steht; schaltet die Glieder des stehenden Ablaufs. */
   readonly schritt = signal(0);
   readonly kette = KETTE;
@@ -126,9 +132,25 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
       { rootMargin: '-45% 0px -45% 0px', threshold: 0 },
     );
     for (const s of this.schrittEls()) this.beobachter.observe(s.nativeElement);
+
+    // Das Punktraster im Auftakt hellt sich unter dem Zeiger auf. Nur mit Maus und ohne reduzierte Bewegung.
+    const flaeche = this.auftakt()?.nativeElement;
+    if (flaeche && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+      flaeche.addEventListener('pointermove', this.zeigerFolgen, { passive: true });
+    }
   }
 
-  ngOnDestroy(): void { this.beobachter?.disconnect(); }
+  private readonly zeigerFolgen = (e: PointerEvent): void => {
+    const el = e.currentTarget as HTMLElement;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    el.style.setProperty('--my', `${e.clientY - r.top}px`);
+  };
+
+  ngOnDestroy(): void {
+    this.beobachter?.disconnect();
+    this.auftakt()?.nativeElement.removeEventListener('pointermove', this.zeigerFolgen);
+  }
 
   ngOnInit(): void {
     this.seo.set({

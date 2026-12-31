@@ -1,9 +1,24 @@
 @use 'styles/tokens' as *;
 
+@property --strich { syntax: '<number>'; inherits: true; initial-value: 1; }
+
 // Startseite: je Block eine Aufgabe. Wer scannt, findet Rolle, Projekte und Kontakt in Sekunden.
 
 /* ─── Erstes Bild: die Aussage über die volle Breite ───────────────── */
-.auftakt { padding-block: clamp(40px, 6vw, 96px) clamp(48px, 6vw, 96px); }
+.auftakt { position: relative; isolation: isolate; padding-block: clamp(40px, 6vw, 96px) clamp(48px, 6vw, 96px); }
+/* Punktraster: ruhig im Grund, unter dem Zeiger heller. Der Text steht davor. */
+.auftakt__raster, .auftakt__raster::after {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(circle, var(--linie) 1.1px, transparent 1.6px);
+  background-size: 26px 26px;
+}
+.auftakt__raster { mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%); }
+.auftakt__raster::after {
+  content: ''; z-index: 0;
+  background-image: radial-gradient(circle, var(--petrol) 1.3px, transparent 1.8px);
+  mask-image: radial-gradient(260px circle at var(--mx, -400px) var(--my, -400px), #000 0%, transparent 100%);
+}
+.auftakt__leitung { display: block; margin-top: clamp(36px, 5vw, 80px); }
 .auftakt .wrap { container-type: inline-size; }
 .auftakt__these { display: grid; gap: clamp(20px, 2.4vw, 36px); font-weight: inherit; }
 .auftakt__rolle {
@@ -25,12 +40,15 @@
   .auftakt__zeile { animation: aufsteigen 900ms $aus both; animation-delay: calc(var(--i, 0) * 90ms); }
   .auftakt__zeile:nth-child(2) { --i: 1; }
   .auftakt__zeile:nth-child(3) { --i: 2; }
-  .auftakt__fuss { animation: einblenden 700ms 380ms $aus both; }
+  .auftakt__leitung { animation: einblenden 700ms 320ms $aus both; }
+  .auftakt__fuss { animation: einblenden 700ms 460ms $aus both; }
+  .auftakt__bild { animation: bildauf 1100ms 520ms $aus both; }
 }
 @keyframes aufsteigen {
   from { opacity: 0; transform: translateY(0.35em); clip-path: inset(0 0 100% 0); }
   to   { opacity: 1; transform: none; clip-path: inset(-0.1em 0 -0.2em 0); }
 }
+@keyframes bildauf { from { clip-path: inset(100% 0 0 0); transform: scale(1.12); } to { clip-path: inset(0); transform: none; } }
 @keyframes einblenden { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
 .auftakt__fuss {
@@ -38,14 +56,11 @@
   grid-template-columns: minmax(0, 2fr) minmax(0, 6fr) minmax(0, 4fr);
   gap: $s5 clamp(24px, 4vw, 72px);
   align-items: end;
-  margin-top: clamp(32px, 4.5vw, 72px);
-  padding-top: clamp(20px, 2.4vw, 32px);
-  border-top: $strich-regel solid $linie;
+  margin-top: clamp(28px, 3.6vw, 56px);
 }
 .auftakt__bild {
   width: 100%; max-width: 220px; height: auto; aspect-ratio: 4 / 5;
-  object-fit: cover; object-position: 50% 16%;
-  filter: grayscale(1) contrast(1.05);
+  object-fit: cover; object-position: 50% 30%;
   background: $papier-tief;
 }
 .auftakt__lede { font-size: clamp(17px, 1.35vw, 20px); line-height: 1.55; color: $tusche; max-width: 54ch; }
@@ -118,6 +133,26 @@
   line-height: 1.1; letter-spacing: -0.025em;
 }
 .kette__was { font-size: 14.5px; line-height: 1.4; }
+/* Ein Impuls läuft die Leitung hinab bis zum aktiven Glied */
+.kette__puls {
+  position: absolute; left: 2px; top: 22px; z-index: 2; width: 8px; height: 8px; border-radius: 50%;
+  background: $papier; opacity: 0; pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kette__puls { animation: hinab 2.6s cubic-bezier(0.5, 0, 0.3, 1) infinite; }
+  .kette__glied.ist-an::after {
+    content: ''; position: absolute; left: 0; top: 50%; width: 12px; height: 12px; margin-top: -6px;
+    border-radius: inherit; box-shadow: 0 0 0 $strich-regel $petrol;
+    animation: ring 1.9s ease-out infinite;
+  }
+}
+@keyframes hinab {
+  0%   { top: 22px; opacity: 0; }
+  12%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { top: calc(18px + (100% - 44px) * var(--stand, 0)); opacity: 0; }
+}
+@keyframes ring { from { transform: scale(1); opacity: 0.9; } to { transform: scale(3.4); opacity: 0; } }
 .kette__glied.ist-an { color: $tusche; }
 .kette__glied.ist-an::before { background: $petrol; box-shadow: inset 0 0 0 $strich-stark $petrol; transform: scale(1.25); }
 .kette__glied.ist-an .kette__nr { color: $petrol; }
@@ -125,9 +160,16 @@
 .schritt { padding-block: clamp(48px, 12vh, 128px); border-bottom: $strich-regel solid $linie; }
 .schritt:first-child { padding-top: 0; }
 .schritt:last-child { border-bottom: 0; padding-bottom: clamp(24px, 10vh, 96px); }
-.schritt__nr { font-family: $mono; font-size: 13.5px; color: $petrol; }
+.schritt__nr {
+  display: block;
+  font-family: $display; font-weight: 650; font-size: clamp(72px, 11vw, 176px);
+  line-height: 0.8; letter-spacing: -0.05em; font-variant-numeric: tabular-nums;
+  color: $papier-tief; -webkit-text-stroke: 3px $tusche-2; paint-order: stroke fill;
+  transition: -webkit-text-stroke-color 420ms linear, color 420ms linear;
+}
+.schritt.ist-aktiv .schritt__nr { -webkit-text-stroke-color: $petrol; }
 .schritt__titel {
-  margin-top: $s3;
+  margin-top: $s5;
   font-family: $display; font-weight: 650;
   font-size: clamp(28px, 3.6vw, 54px); line-height: 1.02; letter-spacing: -0.032em; text-wrap: balance;
 }
@@ -174,13 +216,39 @@
 .werk__daten dd.eintrag { padding-top: 2px; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .werk__bild { animation: aufziehen linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
+    .werk__bild { animation: aufziehen linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+    .werk__titel, .kapitel__titel, .block__kopf .untertitel, .profil > .untertitel {
+      animation: heben linear both; animation-timeline: view(); animation-range: entry 0% cover 22%;
+    }
+    .werk__nr { animation: strecken linear both; animation-timeline: view(); animation-range: entry 0% cover 26%; }
+    .feld, .technik__zeile, .artikelliste > li {
+      animation: heben linear both; animation-timeline: view(); animation-range: entry 0% entry 90%;
+    }
+    .kontakt__titel span { display: inline-block; animation: kippen linear both; animation-timeline: view(); animation-range: entry 10% cover 36%; }
+    .kontakt__titel span + span { animation-range: entry 22% cover 44%; }
+    .fortschritt { animation: fuellen linear both; animation-timeline: scroll(root); }
   }
 }
 @keyframes aufziehen {
-  from { clip-path: inset(0 0 60% 0); opacity: 0.2; transform: translateY(32px); }
-  to   { clip-path: inset(0 0 0 0); opacity: 1; transform: none; }
+  from { clip-path: inset(8% 6% 46% 6%); opacity: 0.15; transform: translateY(48px) scale(0.96); }
+  to   { clip-path: inset(0); opacity: 1; transform: none; }
 }
+@keyframes heben { from { opacity: 0; transform: translateY(0.5em); } to { opacity: 1; transform: none; } }
+@keyframes kippen { from { opacity: 0; transform: translateY(0.6em) rotate(4deg); } to { opacity: 1; transform: none; } }
+@keyframes fuellen { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* Die Projektnummer zieht einen Strich hinter sich auf */
+@keyframes strecken { from { --strich: 0; } to { --strich: 1; } }
+.werk__nr { display: flex; align-items: center; gap: 14px; }
+.werk__nr::after { content: ''; flex: 1; height: $strich-regel; background: $petrol; transform-origin: left; transform: scaleX(var(--strich, 1)); }
+.werk__bild { transition: border-color 220ms linear; }
+.werk:hover .werk__bild { border-color: $petrol; }
+
+/* Lesefortschritt: eine dünne Linie am oberen Rand, nur wo Scroll-Zeitleisten laufen */
+.fortschritt {
+  position: fixed; inset: 0 0 auto 0; z-index: 60; height: 2px;
+  background: $petrol; transform-origin: left; transform: scaleX(0);
+}
+.zwischenband { display: block; margin-top: clamp(24px, 4vw, 64px); }
 
 /* ─── Blöcke ──────────────────────────────────────────────────────── */
 .block { padding-block: clamp(72px, 9vw, 136px) 0; }

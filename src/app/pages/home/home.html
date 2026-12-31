@@ -1,8 +1,11 @@
 <app-kopf />
 
+<div class="fortschritt" aria-hidden="true"></div>
+
 <main id="inhalt">
   <!-- Erstes Bild: die Aussage trägt die ganze Breite. Darunter Person, Einordnung und zwei Zahlen. -->
-  <section class="auftakt" aria-labelledby="auftakt-titel" data-tracking-ort="hero">
+  <section class="auftakt" #auftakt aria-labelledby="auftakt-titel" data-tracking-ort="hero">
+    <div class="auftakt__raster" aria-hidden="true"></div>
     <div class="wrap">
       <h1 id="auftakt-titel" class="auftakt__these">
         <span class="auftakt__rolle">{{ site.name }} · {{ site.rolleAutomation }} aus Hannover</span>
@@ -13,12 +16,14 @@
         </span>
       </h1>
 
+      <app-leitung class="auftakt__leitung" [stationen]="kette" />
+
       <div class="auftakt__fuss">
         <img
           class="auftakt__bild"
           src="assets/img/ozan.webp"
           [alt]="portraetAlt"
-          width="500" height="500" fetchpriority="high" decoding="async"
+          width="640" height="640" fetchpriority="high" decoding="async"
         />
         <div class="auftakt__text">
           <p class="auftakt__lede">
@@ -59,6 +64,7 @@
       <div class="ablauf__raster">
         <div class="ablauf__buehne" aria-hidden="true">
           <ol class="kette" [style.--stand]="stand()">
+            <li class="kette__puls" role="presentation"></li>
             @for (k of kette; track k.name; let i = $index) {
               <li class="kette__glied" [class.ist-an]="an(i)" [class.ist-mensch]="k.mensch">
                 <span class="kette__nr">{{ nr(i) }}</span>
@@ -158,6 +164,8 @@
       }
     </ol>
   </section>
+
+  <app-laufband class="zwischenband" [worte]="bandworte" />
 
   <section class="block wrap" id="schwerpunkte" aria-labelledby="schwerpunkte-titel">
     <header class="block__kopf">
@@ -262,7 +270,7 @@
 
   <section class="kontakt" id="kontakt" aria-labelledby="kontakt-titel">
     <div class="wrap">
-      <h2 id="kontakt-titel" class="kontakt__titel">Lass uns sprechen.</h2>
+      <h2 id="kontakt-titel" class="kontakt__titel"><span>Lass uns</span> <span>sprechen.</span></h2>
       <p class="kontakt__zeile">
         Für Recruiter, Hiring Manager und technische Teams: Gespräche über Rollen im AI
         Engineering und AI Automation Engineering sowie fachlicher Austausch zu Agenten, RAG,
