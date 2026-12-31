@@ -1066,6 +1066,8 @@ const REIHENFOLGE = [
   'pocket-ai-agent',
   'leistungsnachweis-automation',
   'ki-rechnungspruefung',
+  'belegprobe-ki-rechnungseingang-messen',
+  'auftragsagent-ki-agent-erp-fehlaktionen',
   'ki-agenten-release-check',
   'recruiting-jobs-sync',
   'conversational-ai-meeting-assistant',
