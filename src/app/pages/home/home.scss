@@ -228,7 +228,6 @@
 .werdegang__zeit { font-family: $mono; font-size: 13.5px; line-height: 1.75; color: $tusche-2; font-variant-numeric: tabular-nums; }
 .werdegang__rolle { font-size: 17.5px; font-weight: 600; line-height: 1.35; }
 .werdegang__ort { margin-top: 2px; font-size: 15px; color: $tusche-2; }
-.werdegang__text { margin-top: $s2; max-width: 60ch; font-size: 16px; line-height: 1.6; color: $tusche-2; }
 
 .technik__zeile {
   display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: $s2 $s5;
