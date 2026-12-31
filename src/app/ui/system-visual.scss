@@ -217,6 +217,8 @@
   32%, 82% { stroke-dashoffset: 0; opacity: 1; }
   92%, 100% { stroke-dashoffset: 0; opacity: 0; }
 }
+/* Außerhalb des Bildes ruht die Szene im Ausgangszustand; beim Eintritt beginnt der Umlauf von vorn */
+:host(.ruht) .sv * { animation: none !important; }
 /* Ohne Bewegung steht das fertige Bild: alle Stationen an, keine Impulse */
 @media (prefers-reduced-motion: reduce) {
   .imp, .re, .an, .stoss, .saeule, .ring, .scan, .schranke, .welle, .stoer, .kurve {

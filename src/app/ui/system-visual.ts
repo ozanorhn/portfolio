@@ -1,4 +1,8 @@
-import { Component, ChangeDetectionStrategy, input } from '@angular/core';
+import {
+  AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, PLATFORM_ID,
+  inject, input, signal,
+} from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 
 export type Motiv =
   'seo-agent' | 'aca' | 'mcp' | 'rechnung' | 'betrieb' | 'rag' | 'monitoring' | 'pocket';
@@ -9,17 +13,38 @@ export type Motiv =
  * ist ergänzend und trägt eine Kurzbeschreibung für Screenreader.
  * Bewegung: ein Umlauf je Szene. Ein Impuls läuft die Strecke ab, die Stationen reagieren in
  * der Reihenfolge des Ablaufs; bei reduzierter Bewegung steht das fertige Bild.
+ * Der Umlauf beginnt, wenn die Szene ins Bild kommt, und ruht außerhalb davon.
  */
 @Component({
   selector: 'app-system-visual',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[class.ruht]': 'ruht()' },
   templateUrl: './system-visual.html',
   styleUrl: './system-visual.scss',
 })
-export class SystemVisualComponent {
+export class SystemVisualComponent implements AfterViewInit, OnDestroy {
   readonly motiv = input.required<Motiv>();
   readonly alt = input.required<string>();
+  /** Außerhalb des Bildes ruht die Szene; ohne IntersectionObserver läuft sie durchgehend. */
+  readonly ruht = signal(false);
+
+  private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly platform = inject(PLATFORM_ID);
+  private beobachter: IntersectionObserver | undefined;
+
+  ngAfterViewInit(): void {
+    if (!isPlatformBrowser(this.platform) || typeof IntersectionObserver === 'undefined') return;
+    this.beobachter = new IntersectionObserver(
+      ([eintrag]) => this.ruht.set(!eintrag.isIntersecting),
+      { threshold: 0.25 },
+    );
+    this.beobachter.observe(this.el.nativeElement);
+  }
+
+  ngOnDestroy(): void {
+    this.beobachter?.disconnect();
+  }
 
   readonly floor = Math.floor;
   readonly dienste = ['N8N', 'DATENBANK', 'BACKUP', 'PROXY', 'WORKFLOW', 'MONITOR'];
