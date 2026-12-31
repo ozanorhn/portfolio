@@ -136,7 +136,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnInit(): void {
     this.seo.set({
-      titel: `${SITE.name} – ${SITE.rolle} & ${SITE.rolleAutomation}, Hannover`,
+      titel: `${SITE.name} – ${SITE.rolle} & KI-Entwickler aus Hannover`,
       beschreibung:
         'Ozan Orhan, AI Automation Engineer aus Hannover: KI-Agenten mit MCP, RAG-Wissenssysteme ' +
         'und KI-Automatisierung mit Python. Fallstudien mit Architektur und Stand.',
