@@ -2,62 +2,66 @@
 @use 'styles/fonts';
 
 /* ─── Farbwerte ───────────────────────────────────────────────────────
-   Hell ist der Standard. Dunkel spiegelt die Palette an den benannten
-   Gegenwerten, die das System für die Plattenflächen ohnehin führt. */
+   Graphit, gebrochenes Weiß und eine Akzentfarbe. Graphit ist der Standard,
+   Hell die Wahl über den Schalter im Kopf. */
 :root {
-  --papier:        #F4F6F3;
-  --papier-tief:   #E9EEEA;
-  --tusche:        #0F1418;
-  --tusche-2:      #4E5A60;
-  --linie:         #CDD6D0;
-  /* Tintenblau: alles, was eingetragen, verlinkt oder gemessen ist */
-  --petrol:        #1A3BD1;
-  --petrol-schwach: #A6B4EC;
-  --raster:        #DDE5DF;
-  --raster-fein:   #E9EEEA;
-  --signal:        #C2410C;
+  /* Hell: gebrochenes Weiß mit Graphit als Schrift */
+  --papier:        #EFECE5;
+  --papier-tief:   #E4E0D7;
+  --tusche:        #151617;
+  --tusche-2:      #55585A;
+  --linie:         #CFCBC1;
+  /* Die eine Akzentfarbe: Glut. Verlinkt, eingetragen, gemessen. */
+  --petrol:        #A8431A;
+  --petrol-schwach: #D9A68E;
+  --raster:        #E2DED5;
+  --raster-fein:   #E9E5DD;
+  --signal:        #A8431A;
 
-  --platte:        #0E141B;
-  --kreide:        #E6ECEF;
-  --kreide-2:      #8C9AA3;
-  --linie-platte:  #26323C;
-  --petrol-platte: #8FA5FF;
+  --platte:        #151617;
+  --kreide:        #EDEAE3;
+  --kreide-2:      #9B9C99;
+  --linie-platte:  #2E3033;
+  --petrol-platte: #EE8A5C;
 
-  /* Akzente für Systemvisuals: je System eine Farbe, gedämpft und druckfest */
-  --akz-petrol:    #0F7A6C;
-  --akz-indigo:    #1A3BD1;
-  --akz-bernstein: #B86A0B;
-  --akz-koralle:   #C2410C;
-  --akz-salbei:    #3F7D3A;
-  --akz-himmel:    #1C78A8;
-  --flaeche:       #FBFCFA;
+  /* Systemvisuals tragen dieselbe eine Akzentfarbe; die Namen bleiben für bestehende Komponenten */
+  --stand-ein: #2F6F62; --stand-test: #9A6410;
+  --akz-petrol:    var(--petrol);
+  --akz-indigo:    var(--petrol);
+  --akz-bernstein: var(--petrol);
+  --akz-koralle:   var(--petrol);
+  --akz-salbei:    var(--petrol);
+  --akz-himmel:    var(--petrol);
+  --flaeche:       #F6F4EE;
 
   color-scheme: light;
 }
 
+/* Graphit ist der Standard der Seite (index.html setzt das Attribut vor dem ersten Bild). */
 [data-theme='dunkel'] {
-  --papier:        #0B1016;
-  --papier-tief:   #121922;
-  --tusche:        #E6ECEF;
-  --tusche-2:      #93A1AA;
-  --linie:         #26323C;
-  --petrol:        #8FA5FF;
-  --petrol-schwach: #3B4A8C;
-  --raster:        #172029;
-  --raster-fein:   #111820;
-  --signal:        #FB8A4C;
+  --papier:        #111213;
+  --papier-tief:   #18191B;
+  --tusche:        #EDEAE3;
+  --tusche-2:      #A2A3A0;
+  --linie:         #2B2D30;
+  --petrol:        #EE8A5C;
+  --petrol-schwach: #7A4630;
+  --raster:        #1B1C1E;
+  --raster-fein:   #161718;
+  --signal:        #EE8A5C;
 
   /* Plattenflächen bleiben Flächen: eine Stufe heller als der Seitengrund */
-  --platte:        #131B24;
-  --linie-platte:  #2C3945;
+  --platte:        #1A1B1D;
+  --linie-platte:  #34373A;
+  --stand-ein: #6FBFA9; --stand-test: #E0B065;
 
-  --akz-petrol:    #5CC2A8;
-  --akz-indigo:    #8FA5FF;
-  --akz-bernstein: #E9A94A;
-  --akz-koralle:   #FB8A4C;
-  --akz-salbei:    #8CC27E;
-  --akz-himmel:    #6BB8E3;
-  --flaeche:       #0F151C;
+  --akz-petrol:    var(--petrol);
+  --akz-indigo:    var(--petrol);
+  --akz-bernstein: var(--petrol);
+  --akz-koralle:   var(--petrol);
+  --akz-salbei:    var(--petrol);
+  --akz-himmel:    var(--petrol);
+  --flaeche:       #161718;
 
   color-scheme: dark;
 }
@@ -90,8 +94,7 @@ body {
 }
 
 /* ─── Browserflächen, die sonst niemandem gehören ───────────────────── */
-::selection { background: $petrol; color: #fff; }
-[data-theme='dunkel'] ::selection { color: #0B1016; }
+::selection { background: $petrol; color: $papier; }
 :focus-visible {
   outline: 2px solid $petrol;
   outline-offset: 3px;
@@ -133,9 +136,9 @@ body {
 .titel {
   font-family: $display;
   font-weight: 650;
-  font-size: clamp(32px, 4.2vw, 60px);
-  line-height: 1.02;
-  letter-spacing: -0.028em;
+  font-size: clamp(34px, 5vw, 72px);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
   text-wrap: balance;
 }
 .untertitel {
@@ -178,9 +181,9 @@ body {
   content: ''; width: 7px; height: 7px; border-radius: 50%; flex: none;
   background: var(--r, $tusche-2);
 }
-.reife[data-reife='produktiv'] { --r: var(--akz-petrol); }
-.reife[data-reife='test'] { --r: var(--akz-bernstein); }
-.reife[data-reife='prototyp'] { --r: var(--akz-indigo); }
+.reife[data-reife='produktiv'] { --r: var(--stand-ein); }
+.reife[data-reife='test'] { --r: var(--stand-test); }
+.reife[data-reife='prototyp'] { --r: var(--petrol); }
 .reife[data-reife='pausiert']::before { background: transparent; box-shadow: inset 0 0 0 1.5px $tusche-2; }
 
 /* ─── Regeln statt Rahmen ───────────────────────────────────────────── */

@@ -8,12 +8,12 @@ const SCHLUESSEL = 'oo-theme';
 export class ThemeService {
   private readonly doc = inject(DOCUMENT);
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
-  readonly theme = signal<Theme>('hell');
+  readonly theme = signal<Theme>('dunkel');
 
   constructor() {
     if (!this.browser) return;
-    // Hell ist der Standard. Dunkel nur, wenn es hier ausdrücklich gewählt wurde.
-    this.setzen(this.lesen() ?? 'hell', false);
+    // Graphit ist der Standard. Hell nur, wenn es hier ausdrücklich gewählt wurde.
+    this.setzen(this.lesen() ?? 'dunkel', false);
   }
 
   wechseln(): void {

@@ -31,6 +31,18 @@ const HOME_SYSTEME = [
 /** Inhaltlicher Stand der Startseite; nur bei echten Textänderungen anpassen. */
 const STAND = '2026-10-26';
 
+/** Der Ablauf, den die Grundsätze beschreiben: vom Eingang bis zum Betrieb. */
+const KETTE: { name: string; was: string; mensch?: boolean }[] = [
+  { name: 'Eingang', was: 'Postfach, Board, Webhook' },
+  { name: 'Modell', was: 'liest, extrahiert, formuliert' },
+  { name: 'Code', was: 'prüft, rechnet, entscheidet' },
+  { name: 'Freigabe', was: 'Mensch: Passkey, Status, Formular', mensch: true },
+  { name: 'Aktion', was: 'schreibt, sendet, liefert aus' },
+  { name: 'Betrieb', was: 'Fehlerpfad, Hänger-Wache, Protokoll' },
+];
+/** Welche Glieder ein Grundsatz einschaltet, in der Reihenfolge von GRUNDSAETZE. */
+const GLIEDER_JE_SCHRITT = [[1, 2], [3], [5], [0, 1, 2, 3, 4, 5]];
+
 const HOME_ARTIKEL = [
   'mcp-server-mit-n8n-erstellen',
   'agentic-rag-mcp-architektur',
@@ -49,10 +61,11 @@ const HOME_ARTIKEL = [
 })
 export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   private readonly platform = inject(PLATFORM_ID);
-  private readonly stuecke = viewChildren<ElementRef<HTMLElement>>('stueck');
+  private readonly schrittEls = viewChildren<ElementRef<HTMLElement>>('schrittEl');
   private beobachter: IntersectionObserver | undefined;
-  /** Index des Projekts, das gerade in der Bildmitte steht; steuert die stehende Systemszene. */
-  readonly aktiv = signal(0);
+  /** Index des Grundsatzes, der gerade in der Bildmitte steht; schaltet die Glieder des stehenden Ablaufs. */
+  readonly schritt = signal(0);
+  readonly kette = KETTE;
   private readonly seo = inject(SeoService);
   readonly site = SITE;
   readonly IconMail = Mail;
@@ -83,6 +96,19 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     return slugs.map((s) => WORKS.find((w) => w.slug === s)).filter((w): w is Work => !!w);
   }
 
+  /** Ist das Glied des Ablaufs beim aktuellen Grundsatz eingeschaltet? */
+  an(glied: number): boolean {
+    return (GLIEDER_JE_SCHRITT[this.schritt()] ?? []).includes(glied);
+  }
+
+  /** Anteil der Leitung, der gefüllt ist: bis zum letzten eingeschalteten Glied. */
+  readonly stand = computed(() => Math.max(...(GLIEDER_JE_SCHRITT[this.schritt()] ?? [0])) / (KETTE.length - 1));
+
+  /** Zweistellige Ordnungszahl für Kapitel und Listen. */
+  nr(i: number): string {
+    return String(i + 1).padStart(2, '0');
+  }
+
   /** Kurze Herkunft für die Karte: eigenes Projekt oder anonymisierter Unternehmenskontext. */
   herkunft(w: Work): string {
     return w.herkunft === 'eigen' ? 'Eigenes Projekt' : 'Beruflich · anonymisiert';
@@ -90,16 +116,16 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     if (!isPlatformBrowser(this.platform) || typeof IntersectionObserver === 'undefined') return;
-    // Aktiv ist das Projekt, das den mittleren Streifen des Fensters schneidet.
+    // Aktiv ist der Grundsatz, der den mittleren Streifen des Fensters schneidet.
     this.beobachter = new IntersectionObserver(
       (eintraege) => {
         for (const e of eintraege) {
-          if (e.isIntersecting) this.aktiv.set(Number((e.target as HTMLElement).dataset['index']));
+          if (e.isIntersecting) this.schritt.set(Number((e.target as HTMLElement).dataset['index']));
         }
       },
       { rootMargin: '-45% 0px -45% 0px', threshold: 0 },
     );
-    for (const s of this.stuecke()) this.beobachter.observe(s.nativeElement);
+    for (const s of this.schrittEls()) this.beobachter.observe(s.nativeElement);
   }
 
   ngOnDestroy(): void { this.beobachter?.disconnect(); }

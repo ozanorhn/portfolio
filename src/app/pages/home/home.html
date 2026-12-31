@@ -1,50 +1,91 @@
 <app-kopf />
 
 <main id="inhalt">
-  <!-- Erstes Bild: Aussage links, Person und Kenndaten rechts. Recruiter sehen Gesicht, Rolle und Ort, ohne zu scrollen. -->
+  <!-- Erstes Bild: die Aussage trägt die ganze Breite. Darunter Person, Einordnung und zwei Zahlen. -->
   <section class="auftakt" aria-labelledby="auftakt-titel" data-tracking-ort="hero">
-    <div class="wrap auftakt__raster">
-      <div class="auftakt__text">
-        <h1 id="auftakt-titel" class="auftakt__these">
-          <span class="auftakt__aussage">Ich entwickle <span class="zusammen">KI-Agenten</span> und <span class="zusammen">KI-Automatisierung.</span></span>
-          <span class="auftakt__rolle">{{ site.name }}, {{ site.rolle }} aus Hannover</span>
-        </h1>
-        <p class="auftakt__lede">
-          Agenten, die über MCP mit Werkzeugen arbeiten, Wissenssysteme mit RAG und
-          Prozessautomatisierung mit Python und n8n. Ich binde sie an bestehende Systeme an,
-          setze Freigaben dort, wo ein Mensch entscheidet, und betreibe sie selbst gehostet.
-        </p>
-        <div class="auftakt__aktionen">
-          <a class="knopf" routerLink="/projekte" data-tracking="projekte-hero">
-            Projekte ansehen<lucide-icon [img]="IconPfeil" [size]="18" [strokeWidth]="1.8" />
-          </a>
-          <a class="knopf knopf--leise" [href]="'mailto:' + site.mail" data-tracking="kontakt-hero">
-            <lucide-icon [img]="IconMail" [size]="18" [strokeWidth]="1.8" />Kontakt
-          </a>
-          <a class="rundknopf" [href]="site.linkedin" target="_blank" rel="noopener noreferrer me" aria-label="LinkedIn-Profil von Ozan Orhan">
-            <lucide-icon [img]="IconLinkedin" [size]="20" [strokeWidth]="1.7" />
-          </a>
-          <a class="rundknopf" [href]="site.github" target="_blank" rel="noopener noreferrer me" aria-label="GitHub-Profil von Ozan Orhan">
-            <lucide-icon [img]="IconGithub" [size]="20" [strokeWidth]="1.7" />
-          </a>
-        </div>
-      </div>
+    <div class="wrap">
+      <h1 id="auftakt-titel" class="auftakt__these">
+        <span class="auftakt__rolle">{{ site.name }} · {{ site.rolleAutomation }} aus Hannover</span>
+        <span class="auftakt__aussage">
+          <span class="auftakt__zeile auftakt__zeile--leise">Ich entwickle</span>
+          <span class="auftakt__zeile">KI-Agenten und</span>
+          <span class="auftakt__zeile">KI-Automatisierung<span class="auftakt__punkt">.</span></span>
+        </span>
+      </h1>
 
-      <aside class="steckbrief" aria-label="Kurzprofil">
+      <div class="auftakt__fuss">
         <img
-          class="steckbrief__bild"
+          class="auftakt__bild"
           src="assets/img/ozan.webp"
           [alt]="portraetAlt"
           width="500" height="500" fetchpriority="high" decoding="async"
         />
-        <dl class="steckbrief__daten">
-          <div><dt>Rolle</dt><dd>{{ site.rolle }} · {{ site.rolleAutomation }}</dd></div>
-          <div><dt>Standort</dt><dd>Hannover, Deutschland</dd></div>
-          <div><dt>Schwerpunkt</dt><dd>Agenten, MCP, RAG, Automatisierung</dd></div>
-          <div><dt>Projekte</dt><dd>{{ anzahlKern }} Fallstudien, {{ anzahlImEinsatz }} davon im Einsatz</dd></div>
-          <div><dt>Sprachen</dt><dd>Deutsch · Englisch</dd></div>
+        <div class="auftakt__text">
+          <p class="auftakt__lede">
+            Agenten, die über MCP mit Werkzeugen arbeiten, Wissenssysteme mit RAG und
+            Prozessautomatisierung mit Python und n8n. Ich binde sie an bestehende Systeme an,
+            setze Freigaben dort, wo ein Mensch entscheidet, und betreibe sie selbst gehostet.
+          </p>
+          <div class="auftakt__aktionen">
+            <a class="knopf" routerLink="/projekte" data-tracking="projekte-hero">
+              Projekte ansehen<lucide-icon [img]="IconPfeil" [size]="18" [strokeWidth]="1.8" />
+            </a>
+            <a class="knopf knopf--leise" [href]="'mailto:' + site.mail" data-tracking="kontakt-hero">
+              <lucide-icon [img]="IconMail" [size]="18" [strokeWidth]="1.8" />Kontakt
+            </a>
+            <a class="rundknopf" [href]="site.linkedin" target="_blank" rel="noopener noreferrer me" aria-label="LinkedIn-Profil von Ozan Orhan">
+              <lucide-icon [img]="IconLinkedin" [size]="20" [strokeWidth]="1.7" />
+            </a>
+            <a class="rundknopf" [href]="site.github" target="_blank" rel="noopener noreferrer me" aria-label="GitHub-Profil von Ozan Orhan">
+              <lucide-icon [img]="IconGithub" [size]="20" [strokeWidth]="1.7" />
+            </a>
+          </div>
+        </div>
+        <dl class="auftakt__zahlen">
+          <div><dt>Fallstudien</dt><dd>{{ anzahlKern }}</dd></div>
+          <div><dt>davon im Einsatz</dt><dd>{{ anzahlImEinsatz }}</dd></div>
         </dl>
-      </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Arbeitsweise als Strecke: der Ablauf bleibt stehen, die Grundsätze laufen vorbei und schalten ihre Glieder ein -->
+  <section class="ablauf" id="arbeitsweise" aria-labelledby="arbeitsweise-titel">
+    <div class="wrap">
+      <header class="kapitel">
+        <p class="kapitel__marke">Arbeitsweise</p>
+        <h2 id="arbeitsweise-titel" class="kapitel__titel">Vier Grundsätze, nach denen ich jedes System baue.</h2>
+      </header>
+      <div class="ablauf__raster">
+        <div class="ablauf__buehne" aria-hidden="true">
+          <ol class="kette" [style.--stand]="stand()">
+            @for (k of kette; track k.name; let i = $index) {
+              <li class="kette__glied" [class.ist-an]="an(i)" [class.ist-mensch]="k.mensch">
+                <span class="kette__nr">{{ nr(i) }}</span>
+                <span class="kette__name">{{ k.name }}</span>
+                <span class="kette__was">{{ k.was }}</span>
+              </li>
+            }
+          </ol>
+        </div>
+        <ol class="schritte">
+          @for (g of grundsaetze; track g.titel; let i = $index) {
+            <li class="schritt" #schrittEl [attr.data-index]="i" [class.ist-aktiv]="schritt() === i">
+              <span class="schritt__nr">{{ nr(i) }}</span>
+              <h3 class="schritt__titel">{{ g.titel }}</h3>
+              <p class="schritt__text">{{ g.text }}</p>
+              @if (belege(g.projekte).length) {
+                <p class="schritt__belege">
+                  Zu sehen in
+                  @for (w of belege(g.projekte); track w.slug; let letzter = $last) {
+                    <a class="textlink" [routerLink]="['/projekte', w.slug]">{{ w.titel }}</a>{{ letzter ? '' : ', ' }}
+                  }
+                </p>
+              }
+            </li>
+          }
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -74,80 +115,48 @@
     </section>
   }
 
-  <section class="block wrap" id="systeme" aria-labelledby="systeme-titel">
-    <header class="block__kopf">
-      <h2 id="systeme-titel" class="untertitel">Ausgewählte Projekte</h2>
+  <section class="werke wrap" id="systeme" aria-labelledby="systeme-titel">
+    <header class="kapitel kapitel--zeile">
+      <div>
+        <p class="kapitel__marke">Ausgewählte Projekte</p>
+        <h2 id="systeme-titel" class="kapitel__titel">Vier Systeme mit Architektur, Beitrag und Stand.</h2>
+      </div>
       <a class="aktion" routerLink="/projekte">Alle {{ anzahl }} Projekte<lucide-icon [img]="IconPfeil" [size]="17" [strokeWidth]="1.8" /></a>
     </header>
-    <div class="werk">
-      <ol class="werk__liste">
-        @for (w of ausgewaehlt; track w.slug; let i = $index) {
-          <li class="stueck" #stueck [attr.data-index]="i" [class.ist-aktiv]="aktiv() === i">
-            <div class="stueck__bild messflaeche">
-              @if (w.plate?.kind === 'bild') {
-                <app-tafel [plate]="w.plate" />
-              } @else if (w.visual) {
-                <app-system-visual [motiv]="w.visual" [alt]="'Systemszene ' + w.titel" />
-              }
-            </div>
-            <h3 class="stueck__titel">
-              <a [routerLink]="['/projekte', w.slug]">{{ w.titel }}</a>
-            </h3>
-            <p class="stueck__lede">{{ w.lede }}</p>
-            <dl class="stueck__daten">
+    <ol class="werkliste">
+      @for (w of ausgewaehlt; track w.slug; let i = $index) {
+        <li class="werk">
+          <div class="werk__kopf">
+            <span class="werk__nr">{{ nr(i) }}</span>
+            <h3 class="werk__titel"><a [routerLink]="['/projekte', w.slug]">{{ w.titel }}</a></h3>
+            <p class="werk__stand">
+              <span class="reife" [attr.data-reife]="w.reife">{{ reifeTitel[w.reife] }}</span>
+              <span>{{ herkunft(w) }}</span>
+            </p>
+          </div>
+          <div class="werk__bild">
+            @if (w.plate?.kind === 'bild') {
+              <app-tafel [plate]="w.plate" />
+            } @else if (w.visual) {
+              <app-system-visual [motiv]="w.visual" [alt]="'Systemszene ' + w.titel" />
+            }
+          </div>
+          <div class="werk__fuss">
+            <p class="werk__lede">{{ w.lede }}</p>
+            <dl class="werk__daten">
               @if (w.karte; as k) {
                 <div><dt>Aufgabe</dt><dd>{{ k.problem }}</dd></div>
                 <div><dt>Mein Beitrag</dt><dd>{{ k.beitrag }}</dd></div>
               }
-              <div>
-                <dt>Stand</dt>
-                <dd><span class="reife" [attr.data-reife]="w.reife">{{ reifeTitel[w.reife] }}</span> · {{ herkunft(w) }}</dd>
-              </div>
               <div><dt>Stack</dt><dd class="eintrag">{{ w.stack.slice(0, 5).join(' · ') }}</dd></div>
             </dl>
             <a class="aktion" [routerLink]="['/projekte', w.slug]" [attr.aria-label]="'Fallstudie lesen: ' + w.titel">
               Fallstudie lesen<lucide-icon [img]="IconPfeil" [size]="17" [strokeWidth]="1.8" />
             </a>
-          </li>
-        }
-      </ol>
-
-      <!-- Breite Flächen: die Systemszene bleibt stehen und wechselt mit dem Projekt, das gerade gelesen wird -->
-      <div class="werk__buehne" aria-hidden="true">
-        <div class="werk__rahmen messflaeche">
-          @for (w of ausgewaehlt; track w.slug; let i = $index) {
-            @if (aktiv() === i) {
-              <div class="werk__szene">
-                @if (w.plate?.kind === 'bild') {
-                  <app-tafel [plate]="w.plate" />
-                } @else if (w.visual) {
-                  <app-system-visual [motiv]="w.visual" [alt]="''" />
-                }
-              </div>
-            }
-          }
-        </div>
-        <ol class="werk__marken">
-          @for (w of ausgewaehlt; track w.slug; let i = $index) {
-            <li [class.ist-aktiv]="aktiv() === i">{{ w.titel }}</li>
-          }
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="arbeitsweise" aria-labelledby="arbeitsweise-titel">
-    <div class="wrap">
-      <h2 id="arbeitsweise-titel" class="untertitel band__titel">Arbeitsweise</h2>
-      <dl class="grundsaetze">
-        @for (g of grundsaetze; track g.titel) {
-          <div class="grundsatz">
-            <dt class="grundsatz__titel">{{ g.titel }}</dt>
-            <dd class="grundsatz__text">{{ g.text }}</dd>
           </div>
-        }
-      </dl>
-    </div>
+        </li>
+      }
+    </ol>
   </section>
 
   <section class="block wrap" id="schwerpunkte" aria-labelledby="schwerpunkte-titel">

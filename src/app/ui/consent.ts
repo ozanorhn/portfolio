@@ -73,9 +73,9 @@ import { ConsentService } from '../core/consent.service';
         overflow-y: auto;
         margin: 0 auto;
         padding: 14px 18px;
-        border: 1px solid #cfd8d2;
-        background: #ffffff;
-        color: #0f1418;
+        border: 1px solid #cfcbc1;
+        background: #f6f4ee;
+        color: #151617;
         border-radius: 6px;
         box-shadow: 0 8px 32px rgba(0, 0, 0, 0.16);
       }
@@ -106,16 +106,16 @@ import { ConsentService } from '../core/consent.service';
       }
       a {
         text-decoration: underline;
-        color: #1a3bd1;
+        color: #a8431a;
       }
       a:focus-visible {
-        outline: 3px solid #1a3bd1;
+        outline: 3px solid #a8431a;
         outline-offset: 2px;
       }
       .details {
         margin-top: 10px;
         padding: 6px 12px;
-        border: 1px solid #cfd8d2;
+        border: 1px solid #cfcbc1;
       }
       .details p + p {
         margin-top: 6px;
@@ -128,21 +128,21 @@ import { ConsentService } from '../core/consent.service';
       button {
         min-height: 44px;
         padding: 8px 12px;
-        border: 1px solid #0f1418;
+        border: 1px solid #151617;
         border-radius: 4px;
         background: transparent;
-        color: #0f1418;
+        color: #151617;
         font: inherit;
         font-size: 13px;
         font-weight: 600;
         cursor: pointer;
       }
       button:focus-visible {
-        outline: 3px solid #1a3bd1;
+        outline: 3px solid #a8431a;
         outline-offset: 2px;
       }
       .zustimmen {
-        background: #0f1418;
+        background: #151617;
         color: white;
       }
       .details-btn {

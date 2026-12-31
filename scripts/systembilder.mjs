@@ -10,7 +10,7 @@ import { writeFileSync } from 'node:fs';
 import { SYSTEMBILDER } from './systembilder-daten.mjs';
 
 const F = {
-  platte: '#0E141B', kreide: '#E6ECEF', kreide2: '#8C9AA3', linie: '#26323C', petrol: '#7C96FF',
+  platte: '#151617', kreide: '#EDEAE3', kreide2: '#A2A3A0', linie: '#34373A', petrol: '#EE8A5C',
 };
 const MONO = `'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace`;
 const SANS = ''IBM Plex Sans', ui-sans-serif, system-ui, sans-serif';

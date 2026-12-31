@@ -2,90 +2,184 @@
 
 // Startseite: je Block eine Aufgabe. Wer scannt, findet Rolle, Projekte und Kontakt in Sekunden.
 
-/* ─── Erstes Bild ──────────────────────────────────────────────────── */
-.auftakt {
-  @include millimeter;
-  border-bottom: $strich-regel solid $linie;
-  /* Das Raster läuft nach links aus, damit der Text auf ruhigem Grund steht */
-  position: relative;
+/* ─── Erstes Bild: die Aussage über die volle Breite ───────────────── */
+.auftakt { padding-block: clamp(40px, 6vw, 96px) clamp(48px, 6vw, 96px); }
+.auftakt .wrap { container-type: inline-size; }
+.auftakt__these { display: grid; gap: clamp(20px, 2.4vw, 36px); font-weight: inherit; }
+.auftakt__rolle {
+  display: flex; align-items: center; gap: 12px;
+  font-family: $mono; font-size: clamp(13px, 1vw, 15px); line-height: 1.4; color: $tusche-2;
 }
-.auftakt::before {
-  content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(to right, var(--papier) 0%, var(--papier) 38%, transparent 78%);
-}
-.auftakt__raster {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 372px);
-  gap: clamp(32px, 6vw, 96px);
-  align-items: end;
-  padding-block: clamp(44px, 7vw, 104px) clamp(40px, 6vw, 88px);
-}
-/* Die Schriftgröße folgt der Spaltenbreite, damit „KI-Automatisierung“ nie unter den Steckbrief läuft */
-.auftakt__text { container-type: inline-size; }
-.auftakt__these { font-weight: inherit; }
+.auftakt__rolle::before { content: ''; width: 28px; height: $strich-stark; background: $petrol; flex: none; }
+/* Die längste Zeile misst rund 9,3 Geviert; die Größe folgt der Spaltenbreite. */
 .auftakt__aussage {
-  display: block; max-width: 13ch;
+  display: block;
   font-family: $display; font-weight: 650;
-  font-size: clamp(40px, 10.6cqi, 96px);
-  line-height: 0.96; letter-spacing: -0.035em;
+  font-size: clamp(34px, 10.3cqi, 168px);
+  line-height: 0.9; letter-spacing: -0.045em;
+}
+.auftakt__zeile { display: block; white-space: nowrap; }
+.auftakt__zeile--leise { color: $tusche-2; }
+.auftakt__punkt { color: $petrol; }
+@media (prefers-reduced-motion: no-preference) {
+  .auftakt__zeile { animation: aufsteigen 900ms $aus both; animation-delay: calc(var(--i, 0) * 90ms); }
+  .auftakt__zeile:nth-child(2) { --i: 1; }
+  .auftakt__zeile:nth-child(3) { --i: 2; }
+  .auftakt__fuss { animation: einblenden 700ms 380ms $aus both; }
+}
+@keyframes aufsteigen {
+  from { opacity: 0; transform: translateY(0.35em); clip-path: inset(0 0 100% 0); }
+  to   { opacity: 1; transform: none; clip-path: inset(-0.1em 0 -0.2em 0); }
+}
+@keyframes einblenden { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+.auftakt__fuss {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 6fr) minmax(0, 4fr);
+  gap: $s5 clamp(24px, 4vw, 72px);
+  align-items: end;
+  margin-top: clamp(32px, 4.5vw, 72px);
+  padding-top: clamp(20px, 2.4vw, 32px);
+  border-top: $strich-regel solid $linie;
+}
+.auftakt__bild {
+  width: 100%; max-width: 220px; height: auto; aspect-ratio: 4 / 5;
+  object-fit: cover; object-position: 50% 16%;
+  filter: grayscale(1) contrast(1.05);
+  background: $papier-tief;
+}
+.auftakt__lede { font-size: clamp(17px, 1.35vw, 20px); line-height: 1.55; color: $tusche; max-width: 54ch; }
+.auftakt__aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: $s3; margin-top: clamp(20px, 2.4vw, 32px); }
+.auftakt__zahlen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: $s5; }
+.auftakt__zahlen > div { display: flex; flex-direction: column-reverse; gap: $s2; }
+.auftakt__zahlen dd {
+  font-family: $display; font-weight: 650; font-size: clamp(52px, 6.4vw, 104px);
+  line-height: 0.86; letter-spacing: -0.045em; font-variant-numeric: tabular-nums;
+}
+.auftakt__zahlen dt { font-size: 14.5px; line-height: 1.35; color: $tusche-2; }
+
+/* ─── Kapitelkopf: kleine Marke, große Zeile ───────────────────────── */
+.kapitel { max-width: 22ch * 3; }
+.kapitel--zeile { max-width: none; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: $s4 $s6; }
+.kapitel__marke {
+  display: flex; align-items: center; gap: 12px;
+  font-family: $mono; font-size: 13.5px; line-height: 1.4; color: $tusche-2;
+}
+.kapitel__marke::before { content: ''; width: 28px; height: $strich-stark; background: $petrol; flex: none; }
+.kapitel__titel {
+  margin-top: $s4; max-width: 18ch;
+  font-family: $display; font-weight: 650;
+  font-size: clamp(34px, 5.4vw, 84px); line-height: 0.98; letter-spacing: -0.038em;
   text-wrap: balance;
 }
-/* Der Bindestrich in „KI-Automatisierung“ ist kein Trennpunkt */
-@media (min-width: $bp-s) { .zusammen { white-space: nowrap; } }
-.auftakt__rolle {
-  display: block;
-  margin-top: clamp(20px, 2.2vw, 32px);
-  font-family: $sans; font-size: clamp(18px, 1.5vw, 22px); font-weight: 600;
-  line-height: 1.3; letter-spacing: -0.005em;
-}
-.auftakt__lede {
-  margin-top: $s3;
-  font-size: clamp(17px, 1.3vw, 19.5px);
-  line-height: 1.55;
-  color: $tusche-2;
-  max-width: 56ch;
-}
-.auftakt__aktionen {
-  display: flex; flex-wrap: wrap; align-items: center; gap: $s3;
-  margin-top: clamp(28px, 3vw, 40px);
-}
 
-/* Steckbrief: ein ausgefülltes Blatt. Vordruck in Grau, Einträge in Tintenblau. */
-.steckbrief {
-  background: var(--flaeche);
-  border: $strich-regel solid $tusche;
-  box-shadow: 0 24px 48px -28px rgb(15 20 24 / 0.35);
-}
-.steckbrief__bild {
-  width: 100%; height: auto; aspect-ratio: 5 / 4;
-  object-fit: cover; object-position: 50% 18%;
+/* ─── Arbeitsweise: der Ablauf steht, die Grundsätze laufen ────────── */
+.ablauf {
+  padding-block: clamp(72px, 9vw, 144px);
   background: $papier-tief;
-  border-bottom: $strich-regel solid $tusche;
+  border-block: $strich-regel solid $linie;
 }
-.steckbrief__daten > div {
-  display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: $s3;
-  padding: 10px $s4;
-  font-size: 14.5px; line-height: 1.45;
+.ablauf__raster {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  column-gap: clamp(32px, 7vw, 128px); align-items: start;
+  margin-top: clamp(40px, 6vw, 96px);
 }
-.steckbrief__daten > div + div { border-top: $strich-regel solid $linie; }
-.steckbrief__daten dt { color: $tusche-2; }
-.steckbrief__daten dd { font-family: $mono; font-size: 13px; line-height: 1.6; color: $petrol; }
+.ablauf__buehne { position: sticky; top: clamp(24px, 16vh, 160px); }
+.kette { position: relative; display: grid; }
+/* Die Leitung: grau gelegt, in Akzentfarbe so weit gefüllt, wie die Strecke gelesen ist */
+.kette::before, .kette::after {
+  content: ''; position: absolute; left: 5px; top: 22px; bottom: 22px; width: $strich-stark;
+  background: $linie;
+}
+.kette::after {
+  background: $petrol; transform-origin: top; transform: scaleY(var(--stand, 0));
+  transition: transform 700ms $aus;
+}
+.kette__glied {
+  position: relative;
+  display: grid; grid-template-columns: 3ch minmax(0, 9rem) minmax(0, 1fr); gap: $s2 $s4; align-items: baseline;
+  padding: 14px 0 14px 36px;
+  border-bottom: $strich-regel solid $linie;
+  color: $tusche-2;
+  transition: color 320ms linear;
+}
+.kette__glied:last-child { border-bottom: 0; }
+.kette__glied::before {
+  content: ''; position: absolute; left: 0; top: 50%; z-index: 1;
+  width: 12px; height: 12px; margin-top: -6px; border-radius: 50%;
+  background: $papier-tief; box-shadow: inset 0 0 0 $strich-stark $tusche-2;
+  transition: background-color 320ms linear, box-shadow 320ms linear, transform 420ms $aus;
+}
+/* Die Freigabe ist die einzige Stelle, an der ein Mensch sitzt: eckig statt rund */
+.kette__glied.ist-mensch::before { border-radius: 2px; }
+.kette__nr { font-family: $mono; font-size: 12.5px; }
+.kette__name {
+  font-family: $display; font-weight: 650; font-size: clamp(21px, 2.1vw, 30px);
+  line-height: 1.1; letter-spacing: -0.025em;
+}
+.kette__was { font-size: 14.5px; line-height: 1.4; }
+.kette__glied.ist-an { color: $tusche; }
+.kette__glied.ist-an::before { background: $petrol; box-shadow: inset 0 0 0 $strich-stark $petrol; transform: scale(1.25); }
+.kette__glied.ist-an .kette__nr { color: $petrol; }
 
-/* Der eine gesetzte Moment: die Einträge werden nacheinander eingetragen */
-@media (prefers-reduced-motion: no-preference) {
-  .steckbrief__daten dd {
-    animation: eintragen 620ms $aus both;
-    animation-delay: calc(260ms + var(--i, 0) * 110ms);
-  }
-  .steckbrief__daten > div:nth-child(2) dd { --i: 1; }
-  .steckbrief__daten > div:nth-child(3) dd { --i: 2; }
-  .steckbrief__daten > div:nth-child(4) dd { --i: 3; }
-  .steckbrief__daten > div:nth-child(5) dd { --i: 4; }
+.schritt { padding-block: clamp(48px, 12vh, 128px); border-bottom: $strich-regel solid $linie; }
+.schritt:first-child { padding-top: 0; }
+.schritt:last-child { border-bottom: 0; padding-bottom: clamp(24px, 10vh, 96px); }
+.schritt__nr { font-family: $mono; font-size: 13.5px; color: $petrol; }
+.schritt__titel {
+  margin-top: $s3;
+  font-family: $display; font-weight: 650;
+  font-size: clamp(28px, 3.6vw, 54px); line-height: 1.02; letter-spacing: -0.032em; text-wrap: balance;
 }
-@keyframes eintragen {
-  from { clip-path: inset(0 100% 0 0); opacity: 0.4; }
-  to   { clip-path: inset(0 0 0 0); opacity: 1; }
+.schritt__text { margin-top: $s4; font-size: clamp(17px, 1.3vw, 19.5px); line-height: 1.55; color: $tusche-2; max-width: 46ch; }
+.schritt__belege { margin-top: $s4; font-size: 15px; line-height: 1.6; color: $tusche-2; }
+@media (prefers-reduced-motion: no-preference) and (min-width: $bp-m) {
+    .schritt { opacity: 0.5; transition: opacity 420ms linear; }
+  .schritt.ist-aktiv { opacity: 1; }
+}
+
+/* ─── Ausgewählte Projekte: je Projekt eine eigene Strecke ─────────── */
+.werke { padding-top: clamp(72px, 9vw, 144px); }
+.werkliste { margin-top: clamp(32px, 5vw, 72px); }
+.werk { padding-block: clamp(32px, 5vw, 72px) clamp(48px, 7vw, 112px); border-top: $strich-regel solid $linie; }
+.werk__kopf {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: $s3 $s6; align-items: end;
+}
+.werk__nr { grid-column: 1 / -1; font-family: $mono; font-size: 13.5px; color: $petrol; }
+.werk__titel {
+  font-family: $display; font-weight: 650;
+  font-size: clamp(32px, 6vw, 96px); line-height: 0.96; letter-spacing: -0.042em; text-wrap: balance;
+}
+.werk__titel a { transition: color 140ms linear; }
+.werk__titel a:hover { color: $petrol; }
+.werk__stand { display: grid; gap: 2px; justify-items: end; font-size: 14.5px; line-height: 1.4; color: $tusche-2; padding-bottom: 0.5em; }
+.werk__bild {
+  margin-top: clamp(24px, 3vw, 48px);
+  padding: clamp(12px, 3vw, 48px);
+  background: var(--flaeche); border: $strich-regel solid $linie;
+}
+.werk__fuss {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: $s4 clamp(24px, 5vw, 96px);
+  margin-top: clamp(24px, 3vw, 40px); align-items: start;
+}
+.werk__lede { font-size: clamp(19px, 1.8vw, 26px); line-height: 1.35; letter-spacing: -0.012em; text-wrap: pretty; }
+.werk__fuss .aktion { grid-column: 1; }
+.werk__daten { grid-row: span 2; border-top: $strich-regel solid $linie; }
+.werk__daten > div {
+  display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: $s4;
+  padding-block: 12px; border-bottom: $strich-regel solid $linie;
+  font-size: 15.5px; line-height: 1.5;
+}
+.werk__daten dt { color: $tusche-2; font-size: 14.5px; padding-top: 1px; }
+.werk__daten dd.eintrag { padding-top: 2px; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .werk__bild { animation: aufziehen linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
+  }
+}
+@keyframes aufziehen {
+  from { clip-path: inset(0 0 60% 0); opacity: 0.2; transform: translateY(32px); }
+  to   { clip-path: inset(0 0 0 0); opacity: 1; transform: none; }
 }
 
 /* ─── Blöcke ──────────────────────────────────────────────────────── */
@@ -94,6 +188,9 @@
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
   gap: $s2 $s5; padding-bottom: $s4;
   border-bottom: $strich-stark solid $tusche;
+}
+.block__kopf .untertitel, .profil > .untertitel {
+  font-size: clamp(30px, 4vw, 60px); line-height: 1; letter-spacing: -0.035em;
 }
 .block__notiz { color: $tusche-2; font-size: 16px; }
 .block__links { display: inline-flex; gap: $s5; }
@@ -120,95 +217,6 @@
   font-variant-numeric: tabular-nums;
 }
 .messkarte__label { display: block; margin-top: $s2; font-size: 14.5px; line-height: 1.4; color: $tusche-2; }
-
-/* ─── Ausgewählte Projekte: Text läuft, die Systemszene bleibt stehen ─ */
-.werk {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  column-gap: clamp(32px, 6vw, 104px);
-  align-items: start;
-}
-.stueck {
-  padding-block: clamp(40px, 6vw, 88px);
-  border-bottom: $strich-regel solid $linie;
-}
-.stueck:last-child { border-bottom: 0; padding-bottom: 0; }
-.stueck__bild { display: none; margin-bottom: $s5; padding: clamp(10px, 3vw, 20px); }
-.stueck__titel {
-  font-family: $display; font-weight: 650;
-  font-size: clamp(28px, 3.2vw, 46px);
-  line-height: 1.04; letter-spacing: -0.028em; text-wrap: balance;
-}
-.stueck__titel a { transition: color 140ms linear; }
-.stueck__titel a:hover { color: $petrol; }
-.stueck__lede { margin-top: $s4; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.5; max-width: 48ch; }
-.stueck__daten { margin-block: $s5 $s3; border-top: $strich-regel solid $linie; }
-.stueck__daten > div {
-  display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: $s4;
-  padding-block: 12px; border-bottom: $strich-regel solid $linie;
-  font-size: 15.5px; line-height: 1.5;
-}
-.stueck__daten dt { color: $tusche-2; font-size: 14.5px; padding-top: 1px; }
-.stueck__daten dd.eintrag { padding-top: 2px; }
-
-.werk__buehne {
-  position: sticky; top: clamp(24px, 12vh, 120px);
-  padding-top: clamp(40px, 6vw, 88px);
-}
-.werk__rahmen {
-  aspect-ratio: 16 / 11;
-  display: grid; place-items: center;
-  padding: clamp(16px, 2.4vw, 36px);
-  border-color: $tusche;
-}
-.werk__szene { width: 100%; }
-.werk__szene app-tafel { box-shadow: 0 0 0 1px var(--tusche); }
-@media (prefers-reduced-motion: no-preference) {
-  .werk__szene { animation: szene 520ms $aus both; }
-}
-@keyframes szene {
-  from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(10px); }
-  to   { opacity: 1; clip-path: inset(0 0 0 0); transform: none; }
-}
-.werk__marken {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: $s3;
-  margin-top: $s3;
-}
-.werk__marken li {
-  padding-top: $s2; border-top: $strich-stark solid $linie;
-  font-size: 13px; line-height: 1.35; color: $tusche-2;
-  transition: color 200ms linear, border-color 200ms linear;
-}
-.werk__marken li.ist-aktiv { color: $tusche; border-top-color: $petrol; font-weight: 500; }
-
-/* ─── Arbeitsweise: das dunkle Band, vier Grundsätze groß gesetzt ──── */
-.band {
-  margin-top: clamp(72px, 9vw, 136px);
-  padding-block: clamp(56px, 7vw, 112px);
-  background: #0E141B; color: #E6ECEF;
-  @include millimeter;
-  --raster: #17212B; --raster-fein: #121A22;
-}
-.band__titel { color: #8C9AA3; font-size: clamp(19px, 1.5vw, 22px); letter-spacing: -0.01em; }
-.grundsaetze {
-  margin-top: clamp(24px, 3vw, 40px);
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(36px, 5vw, 72px) clamp(32px, 6vw, 104px);
-}
-.grundsatz__titel {
-  font-family: $display; font-weight: 650;
-  font-size: clamp(26px, 3vw, 44px); line-height: 1.04; letter-spacing: -0.028em;
-  text-wrap: balance;
-}
-.grundsatz__text { margin: $s3 0 0; font-size: 17px; line-height: 1.55; color: #A9B6BE; max-width: 46ch; }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .grundsatz__titel {
-      animation: lesen linear both; animation-timeline: view(); animation-range: entry 15% cover 35%;
-    }
-  }
-}
-@keyframes lesen { from { color: #4B5A66; } to { color: #E6ECEF; } }
 
 /* ─── Schwerpunkte: Feld, Beschreibung, Beleg ─────────────────────── */
 .feld {
@@ -278,33 +286,33 @@
 .artikelliste__link:hover .artikelliste__pfeil { color: $petrol; }
 .artikelliste__link:hover .artikelliste__pfeil { transform: translateX(4px); }
 
-/* ─── Kontakt: der Abschluss in Tintenblau ────────────────────────── */
+/* ─── Kontakt: der Abschluss auf der Gegenfläche ──────────────────── */
 .kontakt {
   margin-top: clamp(72px, 9vw, 136px);
-  padding-block: clamp(56px, 8vw, 128px);
-  background: #1A3BD1; color: #fff;
+  padding-block: clamp(64px, 9vw, 144px);
+  background: $tusche; color: $papier;
 }
-.kontakt ::selection { background: #fff; color: #1A3BD1; }
-.kontakt :focus-visible { outline-color: #fff; }
+.kontakt ::selection { background: $papier; color: $tusche; }
+.kontakt :focus-visible { outline-color: $papier; }
 .kontakt__titel {
-  font-family: $display; font-weight: 650; font-size: clamp(44px, 7.4vw, 96px);
-  line-height: 0.96; letter-spacing: -0.035em;
+  font-family: $display; font-weight: 650; font-size: clamp(48px, 10.5vw, 176px);
+  line-height: 0.9; letter-spacing: -0.045em;
 }
-.kontakt__zeile { margin-top: $s5; color: #DCE3FF; font-size: 18px; line-height: 1.55; max-width: 56ch; }
+.kontakt__zeile { margin-top: $s5; font-size: 18px; line-height: 1.55; max-width: 56ch; opacity: 0.78; }
 .kontakt__mail { margin-top: clamp(24px, 3vw, 40px); }
 .kontakt__mail a {
   font-family: $display; font-weight: 600; font-size: clamp(22px, 3.2vw, 44px); letter-spacing: -0.02em;
   text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em;
-  text-decoration-color: rgb(255 255 255 / 0.45);
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
   transition: text-decoration-color 140ms linear;
   overflow-wrap: anywhere;
 }
-.kontakt__mail a:hover { text-decoration-color: #fff; }
-.kontakt__links { display: flex; flex-wrap: wrap; gap: 0 $s6; margin-top: $s4; color: #DCE3FF; font-size: 16px; }
+.kontakt__mail a:hover { text-decoration-color: currentColor; }
+.kontakt__links { display: flex; flex-wrap: wrap; gap: 0 $s6; margin-top: $s4; font-size: 16px; }
 /* Berührungsziele: 44 px hoch */
 .kontakt__links a, .kontakt__links li { display: inline-flex; align-items: center; gap: $s2; min-height: 44px; }
 .kontakt__links a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.3em; transition: color 140ms linear, text-decoration-color 140ms linear; }
-.kontakt__links a:hover { color: #fff; text-decoration-color: #fff; }
+.kontakt__links a:hover { text-decoration-color: currentColor; }
 
 @media (prefers-reduced-motion: reduce) {
   .artikelliste__link:hover .artikelliste__pfeil { transform: none; }
@@ -316,17 +324,15 @@
   .feld__titel { grid-column: 1 / -1; }
 }
 @media (max-width: $bp-m) {
-  .auftakt::before { background: linear-gradient(to bottom, var(--papier) 0%, var(--papier) 45%, transparent 100%); }
-  .auftakt__raster { grid-template-columns: minmax(0, 1fr); align-items: start; }
-  .steckbrief { display: grid; grid-template-columns: 132px minmax(0, 1fr); max-width: 560px; }
-  .steckbrief__bild { height: 100%; aspect-ratio: auto; border-bottom: 0; border-right: $strich-regel solid $tusche; }
-  .steckbrief__daten > div { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 8px $s3; }
-  .steckbrief__daten dt { font-size: 12.5px; }
-  .werk { grid-template-columns: minmax(0, 1fr); }
-  .werk__buehne { display: none; }
-  .stueck__bild { display: block; }
-  .stueck { padding-block: clamp(36px, 7vw, 56px); }
-  .grundsaetze, .profil, .messkarte { grid-template-columns: minmax(0, 1fr); }
+  .auftakt__fuss { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .auftakt__bild { max-width: 112px; }
+  .auftakt__zahlen { padding-top: $s5; border-top: $strich-regel solid $linie; }
+  .ablauf__raster, .werk__fuss { grid-template-columns: minmax(0, 1fr); }
+  .ablauf__buehne { display: none; }
+  .werk__kopf { grid-template-columns: minmax(0, 1fr); }
+  .werk__stand { justify-items: start; padding-bottom: 0; }
+  .werk__daten { grid-row: auto; }
+  .profil, .messkarte { grid-template-columns: minmax(0, 1fr); }
   .artikelliste__link { grid-template-columns: minmax(0, 1fr) 24px; }
   .artikelliste__kurz { grid-column: 1; }
   .artikelliste__pfeil { grid-column: 2; grid-row: 1; }
@@ -334,8 +340,7 @@
 }
 @media (max-width: $bp-s) {
   .feld { grid-template-columns: minmax(0, 1fr); }
-  .steckbrief { grid-template-columns: 104px minmax(0, 1fr); }
-  .steckbrief__daten > div:nth-child(n + 4) { display: none; }
-  .stueck__daten > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .auftakt__zeile { white-space: normal; }
+  .werk__daten > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .messkarte__zahlen { grid-template-columns: minmax(0, 1fr); }
 }
