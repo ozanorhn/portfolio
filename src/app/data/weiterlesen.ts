@@ -61,6 +61,10 @@ export const WEITERLESEN: Record<string, Weiterlesen> = {
     projekte: ['ai-visibility-monitoring-platform'],
     begriffe: ['llms-txt', 'geo-generative-engine-optimization', 'structured-output'],
   },
+  'auftragsagent-ki-agent-erp-fehlaktionen': {
+    projekte: ['belegprobe-ki-rechnungseingang-messen', 'ki-agenten-release-check'],
+    begriffe: ['ki-agent', 'human-in-the-loop', 'guardrails', 'lokales-llm'],
+  },
   'belegprobe-ki-rechnungseingang-messen': {
     projekte: ['ki-rechnungspruefung', 'ki-agenten-release-check'],
     begriffe: ['structured-output', 'human-in-the-loop', 'lokales-llm'],
