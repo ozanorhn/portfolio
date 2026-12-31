@@ -71,3 +71,26 @@ export async function routen() {
     { pfad: '/datenschutz', prio: '0.2', freq: 'yearly' },
   ];
 }
+
+/**
+ * Zurückgezogene Seiten. Der FTPS-Upload löscht nichts und lädt keine .htaccess hoch; die alte
+ * Datei bliebe sonst erreichbar und indexierbar. Der Build überschreibt sie mit einer Weiterleitung.
+ * ponytail: HTML-Weiterleitung statt 301, upgrade to Regel in der Server-.htaccess when der Deploy sie mitführt.
+ */
+export const STILLGELEGT = [{ pfad: '/projekte/agentic-commerce-audit', nach: '/projekte' }];
+
+export function weiterleitungsSeite(nach) {
+  const url = seiteUrl(nach);
+  return `<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Seite verschoben</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="${url}">
+<meta http-equiv="refresh" content="0; url=${url}">
+</head>
+<body><p>Diese Seite gibt es nicht mehr. Weiter zu <a href="${url}">${url}</a>.</p></body>
+</html>
+`;
+}

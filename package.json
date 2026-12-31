@@ -14,7 +14,7 @@
     "build:prod": "npm run build && npm run prerender",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "test:skripte": "node --test scripts/markdown.test.mjs"
+    "test:skripte": "node --test scripts/markdown.test.mjs scripts/routen.test.mjs"
   },
   "prettier": {
     "printWidth": 100,

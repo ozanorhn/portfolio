@@ -9,7 +9,7 @@ import { promisify } from 'node:util';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
-import { blogArtikel, routen } from './routen.mjs';
+import { blogArtikel, routen, STILLGELEGT, weiterleitungsSeite } from './routen.mjs';
 
 const run = promisify(execFile);
 const WURZEL = 'dist/portfolio/browser';
@@ -147,6 +147,20 @@ for (const { pfad } of await routen()) {
     console.error(`  ✘ ${pfad} — ${e.message}`);
     fehler++;
   }
+}
+
+// Zurückgezogene Seiten überschreiben, sonst liegt die alte Fassung weiter auf dem Server
+const aktiv = new Set((await routen()).map((r) => r.pfad));
+for (const { pfad, nach } of STILLGELEGT) {
+  if (aktiv.has(pfad)) {
+    console.error(`  ✘ ${pfad} — steht in STILLGELEGT und ist zugleich veröffentlicht`);
+    fehler++;
+    continue;
+  }
+  const ziel = join(WURZEL, pfad, 'index.html');
+  await mkdir(join(ziel, '..'), { recursive: true });
+  await writeFile(ziel, weiterleitungsSeite(nach), 'utf8');
+  console.log(`  ✔ ${pfad.padEnd(44)} Weiterleitung nach ${nach}`);
 }
 
 // OG-Bild je Artikel, sofern in Strapi kein eigenes Titelbild gepflegt ist
