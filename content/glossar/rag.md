@@ -36,7 +36,9 @@
     "chunking",
     "reranking",
     "ki-halluzination",
-    "fine-tuning"
+    "fine-tuning",
+    "grounding",
+    "llm-evaluation"
   ],
   "verwandteArtikel": [
     "company-brain-aufbauen-rag-architektur",

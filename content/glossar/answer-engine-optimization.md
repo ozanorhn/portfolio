@@ -41,7 +41,8 @@
     "ai-overviews",
     "zero-click-suche",
     "strukturierte-daten",
-    "suchintention"
+    "suchintention",
+    "grounding"
   ],
   "verwandteArtikel": [],
   "verwandteProjekte": [

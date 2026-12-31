@@ -39,7 +39,8 @@
     "geo-generative-engine-optimization",
     "ki-sichtbarkeit",
     "token",
-    "kontextfenster"
+    "kontextfenster",
+    "grounding"
   ],
   "verwandteArtikel": [],
   "verwandteProjekte": [

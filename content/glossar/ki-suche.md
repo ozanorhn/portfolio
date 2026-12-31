@@ -158,7 +158,7 @@ Die bekanntesten KI-Suchen unterscheiden sich vor allem darin, woher sie ihre Qu
 | Perplexity | eigene Websuche in Echtzeit | PerplexityBot | nummerierte Zitate |
 | Gemini-Apps und Gemini API | Google-Suchindex (Grounding) | Googlebot, gesteuert über den Token Google-Extended | Zitate mit Links (API) |
 
-Bei Gemini ist eine Besonderheit zu beachten: Mit dem robots.txt-Token Google-Extended können Website-Betreiber festlegen, ob ihre Inhalte für das Training von Gemini-Modellen und für das Grounding in den Gemini-Apps und in Vertex AI genutzt werden. Auf die Google-Suche wirkt sich dieser Token laut Google nicht aus (Google for Developers, Stand: Oktober 2026).
+Bei Gemini ist eine Besonderheit zu beachten: Mit dem robots.txt-Token Google-Extended können Website-Betreiber festlegen, ob ihre Inhalte für das Training von Gemini-Modellen und für das [Grounding](/glossar/grounding/) in den Gemini-Apps und in Vertex AI genutzt werden. Auf die Google-Suche wirkt sich dieser Token laut Google nicht aus (Google for Developers, Stand: Oktober 2026).
 
 **ChatGPT Search** startete am 31. Oktober 2024. OpenAI beschrieb das Suchmodell damals als feinabgestimmte Version von GPT-4o, die Drittanbieter für die Suche und Inhalte von Partnern nutzt (OpenAI, Oktober 2024). Seit dem 5. Februar 2025 ist die Suche ohne Anmeldung in allen Regionen verfügbar, in denen es ChatGPT gibt (OpenAI, Februar 2025). Laut OpenAI schreibt ChatGPT eine Frage in der Regel in eine oder mehrere gezielte Suchanfragen um und kann nach den ersten Ergebnissen weitere, genauere Anfragen senden (OpenAI Help Center, Stand: Oktober 2026).
 

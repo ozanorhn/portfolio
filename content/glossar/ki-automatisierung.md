@@ -34,7 +34,9 @@
     "ki-agent",
     "n8n",
     "rpa",
-    "workflow-automatisierung"
+    "workflow-automatisierung",
+    "llm-evaluation",
+    "llm-observability"
   ],
   "verwandteArtikel": [
     "n8n-agents-vs-ai-agent-node",

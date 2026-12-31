@@ -34,7 +34,11 @@
     "prompt-injection",
     "system-prompt",
     "human-in-the-loop",
-    "structured-output"
+    "structured-output",
+    "jailbreak",
+    "tool-poisoning",
+    "llm-evaluation",
+    "agent-harness"
   ],
   "verwandteArtikel": [
     "mcp-sicherheit-ki-agenten-tool-poisoning-schutz",
@@ -100,7 +104,7 @@ Guardrails unterscheiden sich vor allem darin, wie sie prüfen. Die meisten Anwe
 | Art | Wie sie prüft | Beispiel | Stärke | Schwäche |
 | --- | --- | --- | --- | --- |
 | Regelbasiert | Feste Muster, Listen, reguläre Ausdrücke | Keyword-Liste, Regex für IBAN, URL-Allowlist | Schnell, vorhersagbar, ohne Modellkosten | Erkennt nur, was vorher definiert wurde |
-| Modellbasiert | Ein zweites Modell bewertet den Text | Jailbreak-Erkennung, Themenprüfung | Erkennt auch neue Formulierungen | Langsamer, kostet Token, kann sich irren |
+| Modellbasiert | Ein zweites Modell bewertet den Text | [Jailbreak](/glossar/jailbreak/)-Erkennung, Themenprüfung | Erkennt auch neue Formulierungen | Langsamer, kostet Token, kann sich irren |
 | Strukturell | Ausgabe muss ein Schema erfüllen | JSON-Schema, Enum für erlaubte Werte | Erzwingt Format zuverlässig | Prüft nur Form, nicht Inhalt |
 | Rechtebasiert | Werkzeuge und Zugangsschlüssel begrenzen Aktionen | Nur lesender Datenbankzugang | Hält auch bei manipuliertem Modell | Muss für jedes Werkzeug geplant werden |
 | Menschlich | Ein Mensch gibt Aktionen frei | Freigabe vor dem Versand einer E-Mail | Fängt Fehler mit Außenwirkung ab | Kostet Zeit und Aufmerksamkeit |

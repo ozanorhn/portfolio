@@ -32,7 +32,9 @@
     "ki-agent",
     "mcp-model-context-protocol",
     "tool-calling",
-    "rag"
+    "rag",
+    "jailbreak",
+    "tool-poisoning"
   ],
   "verwandteArtikel": [
     "mcp-server-mit-n8n-erstellen",
@@ -101,11 +103,11 @@ Ein [Sprachmodell](/glossar/llm/) bekommt System Prompt, Nutzereingabe, Sucherge
 
 Forscher um Kai Greshake haben 2023 gezeigt, dass Anwendungen mit eingebautem Sprachmodell die Grenze zwischen Daten und Anweisungen verwischen und dass versteckte Anweisungen in abgerufenen Inhalten echte Systeme manipulieren können (Greshake et al., 2023). Das BSI stuft indirekte Prompt Injections deshalb als intrinsische Schwachstelle anwendungsintegrierter Sprachmodelle ein (BSI, 2023).
 
-Daraus folgt eine wichtige Einschätzung: Prompt Injection ist kein Programmierfehler, den ein Update behebt. OWASP schreibt, es sei unklar, ob es überhaupt narrensichere Methoden zur Vorbeugung gibt (OWASP, 2025). Auch Techniken wie [RAG](/glossar/rag/) oder Fine-Tuning beseitigen das Problem laut OWASP nicht vollständig.
+Daraus folgt eine wichtige Einschätzung: Prompt Injection ist kein Programmierfehler, den ein Update behebt. OWASP schreibt, es sei unklar, ob es überhaupt narrensichere Methoden zur Vorbeugung gibt (OWASP, 2025). Auch Techniken wie [RAG](/glossar/rag/) oder [Fine-Tuning](/glossar/fine-tuning/) beseitigen das Problem laut OWASP nicht vollständig.
 
 ## Prompt Injection vs. Jailbreak: Was ist der Unterschied?
 
-Beide Begriffe werden oft gleichbedeutend verwendet. OWASP beschreibt Jailbreaking als eine Form der Prompt Injection, bei der ein Angreifer das Modell dazu bringt, seine Sicherheitsregeln ganz zu ignorieren (OWASP, 2025). Prompt Injection ist also der Oberbegriff.
+Beide Begriffe werden oft gleichbedeutend verwendet. OWASP beschreibt [Jailbreaking](/glossar/jailbreak/) als eine Form der Prompt Injection, bei der ein Angreifer das Modell dazu bringt, seine Sicherheitsregeln ganz zu ignorieren (OWASP, 2025). Prompt Injection ist also der Oberbegriff.
 
 | Merkmal | Prompt Injection | Jailbreak |
 | --- | --- | --- |

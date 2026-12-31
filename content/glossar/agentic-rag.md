@@ -26,7 +26,9 @@
     "rag",
     "ki-agent",
     "mcp-model-context-protocol",
-    "tool-calling"
+    "tool-calling",
+    "kontext-engineering",
+    "llm-evaluation"
   ],
   "verwandteArtikel": [
     "agentic-rag-mcp-architektur"

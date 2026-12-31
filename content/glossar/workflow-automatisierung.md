@@ -26,7 +26,8 @@
     "webhook",
     "low-code",
     "ki-agent",
-    "ki-automatisierung"
+    "ki-automatisierung",
+    "llm-observability"
   ],
   "verwandteArtikel": [
     "mcp-server-mit-n8n-erstellen"

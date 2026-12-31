@@ -34,7 +34,9 @@
     "ki-agent",
     "prompt-injection",
     "n8n",
-    "tool-calling"
+    "tool-calling",
+    "agent-harness",
+    "llm-evaluation"
   ],
   "verwandteArtikel": [
     "mcp-server-mit-n8n-erstellen"
