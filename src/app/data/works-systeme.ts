@@ -632,4 +632,124 @@ export const SYSTEME: Work[] = [
     ],
     links: [{ label: 'Live-Demo öffnen', href: 'https://release-check.ozan-orhan.com' }],
   },
+  {
+    slug: 'belegprobe-ki-rechnungseingang-messen',
+    seoTitel: 'KI-Rechnungseingang messen: Fehlbuchungen statt Felder',
+    seoBeschreibung:
+      'Fallstudie mit Messwerten: 300 deutsche Belege, zwei lokale Modelle. Prüfregeln aus Code senken die Fehlbuchungen von 41 auf 5.',
+    nr: '',
+    titel: 'Belegprobe: Fehlbuchungen messen',
+    kicker: 'Evaluation · Dokumenten-KI · Prüfregeln',
+    lede:
+      'Eine Messung an 300 deutschen Belegen: Wie viele falsche Rechnungen bucht ein ' +
+      'KI-Rechnungseingang ohne Mensch, und was halten Prüfregeln aus Code davon auf?',
+    status: 'Öffentliche Messung mit synthetischen Belegen',
+    reife: 'prototyp',
+    aufgabenteilung: {
+      ki:
+        'Zwei lokale Modelle lesen jeden Beleg und liefern die Felder als JSON. Sie entscheiden nichts.',
+      software:
+        'Liest E-Rechnungen direkt aus der XML, prüft jede Lesung auf Pflichtangaben, Prüfziffern und Summen und entscheidet, ob gebucht oder angehalten wird.',
+      mensch:
+        'Legt Kernfelder, Prüfregeln und Freigaberegel fest und bekommt jeden angehaltenen Beleg mit Begründung.',
+    },
+    herkunft: 'eigen',
+    gruppe: 'weitere',
+    kontext: 'Eigenes Engineering-Projekt',
+    stack: ['Python', 'Ollama', 'pytest', 'GitHub Actions', 'ZUGFeRD / XRechnung', 'Docker Compose', 'Caddy'],
+    sprachen: ['Python'],
+    plate: {
+      kind: 'bild',
+      ref: 'assets/img/belegprobe.jpg',
+      alt:
+        'Kopf der Ergebnisseite der Belegprobe mit drei Kennzahlen: 41 von 300 Belegen falsch gebucht ohne Prüfung, ' +
+        '5 von 300 mit XML-Weiche und Rechenprüfung, 0 von 300 mit zweiter Lesung.',
+      ratio: '1300 / 838',
+    },
+    fluss: [
+      { label: 'Beleg', note: 'PDF oder Foto' },
+      { label: 'Weiche', note: 'XML vorhanden?' },
+      { label: 'Lesung', note: 'Code oder Modell' },
+      { label: 'Schranke', note: 'Pflicht, Rechnen' },
+      { label: 'Ausgang', note: 'buchen oder anhalten' },
+    ],
+    highlights: [
+      { label: 'Meine Rolle', wert: 'Eigenes Projekt, umgesetzt mit Claude Code' },
+      { label: 'Kern', wert: 'Fehlbuchungen von 41 auf 5 bei 300 Belegen' },
+      { label: 'Daten', wert: 'BelegBench v3-de, synthetisch, keine Kundendaten' },
+    ],
+    ausgangspunkt: [
+      'Modelle für Rechnungen werben mit Feldgenauigkeit: 98 Prozent der Felder richtig gelesen. ' +
+        'Für die Buchhaltung zählt etwas anderes. Welche Belege dürfen ohne Blick eines Menschen ' +
+        'ins System, und wie viele davon sind falsch? Diese Zahl habe ich nirgends gefunden, also ' +
+        'habe ich sie gemessen.',
+    ],
+    ueberblick: [],
+    beitrag: [
+      'Eigenes Projekt. Das Thema stammt aus einer Marktanalyse meines Portfolios, den Rahmen ' +
+        'habe ich gesetzt: nur lokale Modelle, öffentlich nachrechenbar, Betrieb auf dem eigenen ' +
+        'Server. Zählweise, Code, Tests und Ergebnisseite hat Claude Code in diesem Rahmen ' +
+        'weitgehend selbstständig erarbeitet. Ein zweiter, unabhängiger Agent hat die Zähllogik ' +
+        'gegengeprüft; seine Befunde sind eingearbeitet oder stehen als Grenzen auf der Ergebnisseite.',
+    ],
+    architektur: [
+      'Das Modell liest, der Code entscheidet. Hinter jeder Lesung steht eine Schranke mit vier ' +
+        'Stufen, jede enthält die vorige: keine Prüfung, Pflichtangaben nach § 14 UStG, ' +
+        'Rechenprüfung (IBAN-Prüfziffer, Summen, Steuersätze, Positionen) und eine zweite Lesung ' +
+        'durch ein anderes Modell. E-Rechnungen gehen am Modell vorbei: Ein Leser aus Code holt ' +
+        'die Werte direkt aus der eingebetteten XML.',
+      'Jede Modellantwort wird aufgezeichnet. Die Auswertung zählt daraus je Beleg einen von vier ' +
+        'Ausgängen: richtig gebucht, falsch gebucht, zu Recht angehalten, unnötig angehalten. Sie ' +
+        'läuft ohne Modell und ohne Grafikkarte, deshalb rechnet GitHub Actions die ' +
+        'veröffentlichten Zahlen bei jedem Push nach.',
+    ],
+    entscheidungen: [
+      {
+        titel: 'Gezählt werden Buchungen, keine Felder',
+        text:
+          'Ein Beleg gilt als falsch gebucht, wenn er ohne Mensch durchging und eines von elf ' +
+          'Kernfeldern nicht stimmt oder der Beleg gar nichts auslösen darf, etwa eine Mahnung. ' +
+          'Zu jedem Anteil steht ein 95-%-Intervall.',
+      },
+      {
+        titel: 'Die Schranke wird selbst geprüft',
+        text:
+          'In rund 2.300 richtige Belege baut ein Mutationstest typische Lesefehler ein. So ist ' +
+          'messbar, was die Regeln fangen (Zahlen fast immer) und was nicht (Rechnungsnummer, ' +
+          'Datum, Aussteller: nie).',
+      },
+      {
+        titel: 'Eine Freigaberegel in der CI',
+        text:
+          'Höchstens 2 Prozent Fehlbuchungen und mindestens 75 Prozent Durchlauf für die ' +
+          'empfohlene Bauweise. Wer Regeln oder Modell ändert und schlechter wird, bekommt einen ' +
+          'roten Lauf.',
+      },
+      {
+        titel: 'Nur lokale Modelle',
+        text:
+          'Belegant 4B und Gemma 4 e4b laufen über Ollama auf einem Mac. Kein Beleg verlässt den ' +
+          'Rechner. Ein Cloud-Modell als Vergleich fehlt deshalb.',
+      },
+    ],
+    ergebnis: [
+      'Das auf Belege trainierte Modell liest 97,9 Prozent der Felder richtig. Bucht es ' +
+        'ungeprüft, sind trotzdem 41 von 300 Buchungen falsch: 30 davon sind Mahnungen und ' +
+        'Lieferscheine. Mit XML-Weiche und Rechenprüfung bleiben 5 (1,7 Prozent, Bereich 0,7 bis ' +
+        '3,8), und 82 Prozent der Belege laufen ohne Mensch durch.',
+      'Die fünf übrigen Fehler sind viermal ein falsch gelesener Name und einmal eine falsche ' +
+        'Rechnungsnummer. Genau diese Felder fängt die Rechenprüfung laut Mutationstest nie. Eine ' +
+        'zweite Lesung drückt die Fehlbuchungen auf 0, hält mit dem schwachen zweiten Modell aber ' +
+        '81 Prozent der Belege an.',
+    ],
+    erkenntnisse: [
+      'Die Prüfung hinter dem Modell hat hier mehr bewegt als die Wahl des Modells. Die Zahlen ' +
+        'gelten für synthetische Belege, und das Spezialmodell wurde auf Daten desselben ' +
+        'Generators trainiert. Echte Eingangspost, ein Abgleich mit Lieferanten-Stammdaten und ' +
+        'ein stärkerer Gegenleser sind nicht gemessen.',
+    ],
+    links: [
+      { label: 'Ergebnisse und alle 300 Belege ansehen', href: 'https://belegprobe.ozan-orhan.com' },
+    ],
+  },
 ];
