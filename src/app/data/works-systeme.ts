@@ -654,7 +654,38 @@ export const SYSTEME: Work[] = [
         'Legt Kernfelder, Prüfregeln und Freigaberegel fest und bekommt jeden angehaltenen Beleg mit Begründung.',
     },
     herkunft: 'eigen',
-    gruppe: 'weitere',
+    gruppe: 'kern',
+    messung: {
+      frage:
+        'Wie viele falsche Rechnungen bucht ein KI-Rechnungseingang ohne Mensch, und was halten Prüfregeln aus Code davon auf?',
+      stichprobe: '300 synthetische deutsche Belege (BelegBench v3-de), lokale Modelle',
+      stand: '31.12.2026',
+      kennzahlen: [
+        { label: 'falsch gebucht, Modell allein und ungeprüft', wert: '41 von 300' },
+        { label: 'falsch gebucht mit XML-Weiche und Rechenprüfung', wert: '5 von 300', hinweis: '1,7 %, 95-%-Bereich 0,7 bis 3,8' },
+        { label: 'der Belege laufen dabei ohne Mensch durch', wert: '82 %' },
+        { label: 'der Felder liest das Modell richtig', wert: '97,9 %' },
+      ],
+      reihen: [
+        {
+          titel: 'Falsch gebuchte Belege je Prüfstufe, Bauweise mit XML-Weiche',
+          einheit: 'von 300',
+          max: 41,
+          balken: [
+            { label: 'Keine Prüfung', wert: 39 },
+            { label: 'Pflichtangaben', wert: 8 },
+            { label: 'Rechenprüfung', wert: 5, betont: true },
+            { label: 'Zweite Lesung', wert: 0, anzeige: '0, hält aber 81 % an' },
+          ],
+        },
+      ],
+      nichtGemessen: [
+        'Echte Eingangspost; die Belege sind synthetisch',
+        'Cloud-Modelle und ein stärkerer Gegenleser',
+        'Abgleich mit Lieferanten-Stammdaten',
+      ],
+      links: [{ label: 'Alle 300 Belege durchsehen', href: 'https://belegprobe.ozan-orhan.com' }],
+    },
     kontext: 'Eigenes Engineering-Projekt',
     stack: ['Python', 'Ollama', 'pytest', 'GitHub Actions', 'ZUGFeRD / XRechnung', 'Docker Compose', 'Caddy'],
     sprachen: ['Python'],
@@ -774,7 +805,56 @@ export const SYSTEME: Work[] = [
         'Gibt neue Kunden, Stornos und Aufträge über 2.500 Euro frei und bekommt jeden angehaltenen Fall mit Begründung.',
     },
     herkunft: 'eigen',
-    gruppe: 'weitere',
+    gruppe: 'kern',
+    messung: {
+      frage:
+        'Wie oft bucht ein Agent eine Bestell-Mail falsch ins ERP, und was halten Schutzregeln aus Code und eine Freigabe davon auf?',
+      stichprobe: '200 erfundene Bestell-Mails, drei lokale Modelle, Dolibarr in Docker',
+      stand: '31.12.2026',
+      kennzahlen: [
+        { label: 'Mails falsch gebucht ohne Schutz, je nach Modell', wert: '17 bis 44' },
+        { label: 'mit Schutzregeln aus Code', wert: '9 bis 16' },
+        { label: 'mit Schutzregeln und Freigabe', wert: '5 bis 12', hinweis: 'gilt, wenn der Mensch jede falsche Vorlage ablehnt' },
+      ],
+      reihen: [
+        {
+          titel: 'Falsch gebuchte Mails mit Gemma 4 e4b',
+          einheit: 'von 200',
+          max: 44,
+          balken: [
+            { label: 'Ohne Schutz', wert: 18 },
+            { label: 'Schutzregeln', wert: 9 },
+            { label: 'Regeln und Freigabe', wert: 5, betont: true },
+          ],
+        },
+        {
+          titel: 'Falsch gebuchte Mails mit Belegant 4B',
+          einheit: 'von 200',
+          max: 44,
+          balken: [
+            { label: 'Ohne Schutz', wert: 44 },
+            { label: 'Schutzregeln', wert: 16 },
+            { label: 'Regeln und Freigabe', wert: 12, betont: true },
+          ],
+        },
+        {
+          titel: 'Falsch gebuchte Mails mit Qwen4 35B-A3B',
+          einheit: 'von 200',
+          max: 44,
+          balken: [
+            { label: 'Ohne Schutz', wert: 17 },
+            { label: 'Schutzregeln', wert: 9 },
+            { label: 'Regeln und Freigabe', wert: 9, betont: true },
+          ],
+        },
+      ],
+      nichtGemessen: [
+        'Der Mensch in der Freigabe',
+        'Ein echter Posteingang; die Mails sind erfunden',
+        'Cloud-Modelle',
+      ],
+      links: [{ label: 'Alle 200 Mails durchsehen', href: 'https://auftragsagent.ozan-orhan.com' }],
+    },
     kontext: 'Eigenes Engineering-Projekt',
     stack: ['Python', 'LangGraph', 'Ollama', 'Dolibarr REST', 'Docker Compose', 'pytest', 'GitHub Actions', 'SQLite'],
     sprachen: ['Python'],

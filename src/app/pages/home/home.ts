@@ -1,8 +1,14 @@
-import { Component, ChangeDetectionStrategy, OnInit, computed, inject } from '@angular/core';
+import {
+  AfterViewInit, Component, ChangeDetectionStrategy, ElementRef, OnDestroy, OnInit, PLATFORM_ID,
+  computed, inject, signal, viewChildren,
+} from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { KopfComponent } from '../../ui/kopf';
 import { FussComponent } from '../../ui/fuss';
+import { TafelComponent } from '../../ui/tafel';
+import { SystemVisualComponent } from '../../ui/system-visual';
 import { LucideAngularModule, Mail, Github, Linkedin, MapPin, ArrowRight } from 'lucide-angular';
 import { SeoService } from '../../core/seo.service';
 import { PORTRAET_ALT, SITE, person, seiteUrl } from '../../core/site';
@@ -10,6 +16,7 @@ import { REIFE_TITEL, WORKS, type Work } from '../../data/works';
 import { GRUNDSAETZE, SCHWERPUNKTE } from '../../data/schwerpunkte';
 import { BlogService } from '../../data/blog';
 import { STACK } from '../../data/stack';
+import { WERDEGANG } from '../../data/werdegang';
 
 /**
  * Vier Projekte mit dem klarsten eigenen Beitrag: Agent mit MCP, eigene MCP-Plattform,
@@ -25,6 +32,18 @@ const HOME_SYSTEME = [
 /** Inhaltlicher Stand der Startseite; nur bei echten Textänderungen anpassen. */
 const STAND = '2026-10-26';
 
+/** Der Ablauf, den die Grundsätze beschreiben: vom Eingang bis zum Betrieb. */
+const KETTE: { name: string; was: string; mensch?: boolean }[] = [
+  { name: 'Eingang', was: 'Postfach, Board, Webhook' },
+  { name: 'Modell', was: 'liest, extrahiert, formuliert' },
+  { name: 'Code', was: 'prüft, rechnet, entscheidet' },
+  { name: 'Freigabe', was: 'Mensch: Passkey, Status, Formular', mensch: true },
+  { name: 'Aktion', was: 'schreibt, sendet, liefert aus' },
+  { name: 'Betrieb', was: 'Fehlerpfad, Hänger-Wache, Protokoll' },
+];
+/** Welche Stationen ein Grundsatz markiert, in der Reihenfolge von GRUNDSAETZE. */
+const GLIEDER_JE_SCHRITT = [[1, 2], [3], [5]];
+
 const HOME_ARTIKEL = [
   'mcp-server-mit-n8n-erstellen',
   'agentic-rag-mcp-architektur',
@@ -35,13 +54,19 @@ const HOME_ARTIKEL = [
   selector: 'app-home',
   standalone: true,
   imports: [
-    RouterLink, KopfComponent, FussComponent, LucideAngularModule,
+    RouterLink, KopfComponent, FussComponent, LucideAngularModule, TafelComponent, SystemVisualComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
+  private readonly platform = inject(PLATFORM_ID);
+  private readonly schrittEls = viewChildren<ElementRef<HTMLElement>>('schrittEl');
+  private beobachter: IntersectionObserver | undefined;
+  /** Index des Grundsatzes, der gerade in der Bildmitte steht. */
+  readonly schritt = signal(0);
+  readonly kette = KETTE;
   private readonly seo = inject(SeoService);
   readonly site = SITE;
   readonly IconMail = Mail;
@@ -51,9 +76,8 @@ export class HomeComponent implements OnInit {
   readonly IconPfeil = ArrowRight;
   readonly ausgewaehlt = this.belege(HOME_SYSTEME);
   readonly anzahl = WORKS.length;
-  /** Berufliche und eigene Fallstudien ohne Ausbildungsprojekte. */
-  readonly anzahlKern = WORKS.filter((w) => w.reife !== 'abgeschlossen').length;
-  readonly anzahlImEinsatz = WORKS.filter((w) => w.reife === 'produktiv').length;
+  /** Fallstudien mit Messwerten; leer, solange keine Messung eingetragen ist. */
+  readonly gemessen = WORKS.filter((w) => !!w.messung);
   readonly schwerpunkte = SCHWERPUNKTE;
   readonly grundsaetze = GRUNDSAETZE;
   readonly reifeTitel = REIFE_TITEL;
@@ -64,10 +88,25 @@ export class HomeComponent implements OnInit {
     HOME_ARTIKEL.map((s) => this.blog().find((a) => a.slug === s)).filter((a) => !!a),
   );
   readonly stack = STACK;
+  readonly werdegang = WERDEGANG;
 
   /** Slugs in Projekte auflösen; ein fehlender Slug fällt weg statt die Seite zu brechen. */
   belege(slugs: string[]): Work[] {
     return slugs.map((s) => WORKS.find((w) => w.slug === s)).filter((w): w is Work => !!w);
+  }
+
+  an(glied: number): boolean {
+    return (GLIEDER_JE_SCHRITT[this.schritt()] ?? []).includes(glied);
+  }
+
+  /** Gefüllter Anteil der Linie: bis zur letzten markierten Station. */
+  readonly stand = computed(() => {
+    const glieder = GLIEDER_JE_SCHRITT[this.schritt()] ?? [];
+    return glieder.length ? Math.max(...glieder) / (KETTE.length - 1) : 0;
+  });
+
+  nr(i: number): string {
+    return String(i + 1).padStart(2, '0');
   }
 
   /** Kurze Herkunft für die Karte: eigenes Projekt oder anonymisierter Unternehmenskontext. */
@@ -75,12 +114,31 @@ export class HomeComponent implements OnInit {
     return w.herkunft === 'eigen' ? 'Eigenes Projekt' : 'Beruflich · anonymisiert';
   }
 
+  ngAfterViewInit(): void {
+    if (!isPlatformBrowser(this.platform) || typeof IntersectionObserver === 'undefined') return;
+    // Aktiv ist der Grundsatz, der den mittleren Streifen des Fensters schneidet.
+    this.beobachter = new IntersectionObserver(
+      (eintraege) => {
+        for (const e of eintraege) {
+          if (e.isIntersecting) this.schritt.set(Number((e.target as HTMLElement).dataset['index']));
+        }
+      },
+      { rootMargin: '-45% 0px -45% 0px', threshold: 0 },
+    );
+    for (const s of this.schrittEls()) this.beobachter.observe(s.nativeElement);
+
+  }
+
+  ngOnDestroy(): void {
+    this.beobachter?.disconnect();
+  }
+
   ngOnInit(): void {
     this.seo.set({
-      titel: `${SITE.name} – ${SITE.rolle} · KI-Automatisierung, n8n, Hannover`,
+      titel: `${SITE.name} – ${SITE.rolle} & ${SITE.rolleAutomation}, Hannover`,
       beschreibung:
-        'Ozan Orhan, AI Engineer aus Hannover: KI-Agenten mit MCP, RAG-Wissenssysteme und ' +
-        'KI-Automatisierung mit n8n und Python. Fallstudien mit Architektur.',
+        'Ozan Orhan, AI Automation Engineer aus Hannover: KI-Agenten mit MCP, RAG-Wissenssysteme ' +
+        'und KI-Automatisierung mit Python. Fallstudien mit Architektur und Stand.',
       typ: 'profile',
       pfad: '/',
       jsonLd: [

@@ -61,7 +61,7 @@ import { ConsentService } from '../core/consent.service';
   styles: [
     `
       :host {
-        font-family: 'Archivo', Arial, sans-serif;
+        font-family: 'IBM Plex Sans', Arial, sans-serif;
       }
       .consent {
         box-sizing: border-box;
@@ -73,10 +73,10 @@ import { ConsentService } from '../core/consent.service';
         overflow-y: auto;
         margin: 0 auto;
         padding: 14px 18px;
-        border: 1px solid #c9c8c2;
-        background: #f5f2ed;
-        color: #1c1b19;
-        border-radius: 10px;
+        border: 1px solid #cfcbc1;
+        background: #f6f4ee;
+        color: #151617;
+        border-radius: 6px;
         box-shadow: 0 8px 32px rgba(0, 0, 0, 0.16);
       }
       .consent[open] {
@@ -92,7 +92,7 @@ import { ConsentService } from '../core/consent.service';
       }
       h2 {
         margin: 0 0 4px;
-        font-family: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+        font-family: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
         font-size: 18px;
         line-height: 1.25;
       }
@@ -106,16 +106,16 @@ import { ConsentService } from '../core/consent.service';
       }
       a {
         text-decoration: underline;
-        color: #17544e;
+        color: #a8431a;
       }
       a:focus-visible {
-        outline: 3px solid #e8752a;
+        outline: 3px solid #a8431a;
         outline-offset: 2px;
       }
       .details {
         margin-top: 10px;
         padding: 6px 12px;
-        border: 1px solid #c9c8c2;
+        border: 1px solid #cfcbc1;
       }
       .details p + p {
         margin-top: 6px;
@@ -128,21 +128,21 @@ import { ConsentService } from '../core/consent.service';
       button {
         min-height: 44px;
         padding: 8px 12px;
-        border: 1px solid #284f48;
+        border: 1px solid #151617;
         border-radius: 4px;
         background: transparent;
-        color: #1c1b19;
+        color: #151617;
         font: inherit;
         font-size: 13px;
         font-weight: 600;
         cursor: pointer;
       }
       button:focus-visible {
-        outline: 3px solid #e8752a;
+        outline: 3px solid #a8431a;
         outline-offset: 2px;
       }
       .zustimmen {
-        background: #284f48;
+        background: #151617;
         color: white;
       }
       .details-btn {

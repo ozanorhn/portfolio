@@ -7,12 +7,14 @@
     "blog": "node --env-file-if-exists=.env scripts/blog-daten.mjs",
     "glossar": "node scripts/glossar-daten.mjs",
     "seo": "node scripts/seo-dateien.mjs",
+    "systembilder": "node scripts/systembilder.mjs",
     "build": "npm run blog && npm run glossar && npm run seo && ng build",
     "prerender": "node scripts/prerender.mjs",
     "indexnow": "node scripts/indexnow.mjs",
     "build:prod": "npm run build && npm run prerender",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "test:skripte": "node --test scripts/markdown.test.mjs"
   },
   "prettier": {
     "printWidth": 100,

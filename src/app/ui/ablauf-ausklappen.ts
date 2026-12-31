@@ -45,20 +45,18 @@ import { Component, ChangeDetectionStrategy, input } from '@angular/core';
         cursor: pointer;
         list-style: none;
         font-family: $sans;
-        font-size: 13px;
+        font-size: 15.5px;
         font-weight: 600;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
         color: $tusche;
       }
       .ak__kopf::-webkit-details-marker {
         display: none;
       }
       .ak__kopf:hover .ak__titel {
-        color: $petrol;
+        color: $akzent;
       }
       .ak__kopf:focus-visible {
-        outline: 2px solid $petrol;
+        outline: 2px solid $akzent;
         outline-offset: 4px;
       }
       .ak__zeichen {

@@ -57,14 +57,14 @@ export interface ToolAufruf {
         margin-bottom: 2px;
       }
       .ti__block dd { margin: 0; }
-      .ti__name { color: $petrol-platte; }
+      .ti__name { color: $akzent-platte; }
       .ti__eingabe { border-collapse: collapse; }
       .ti__eingabe th {
         font-weight: 400; text-align: left; color: $kreide-2;
         padding: 0 $s5 0 0; white-space: nowrap;
       }
       .ti__eingabe td { padding: 0; }
-      .ti__status.ist-fertig { color: $petrol-platte; }
+      .ti__status.ist-fertig { color: $akzent-platte; }
     `,
   ],
 })

@@ -17,7 +17,7 @@ export const SITE = {
 export const BESCHREIBUNG =
   'Ozan Orhan ist AI Engineer aus Hannover. Er entwickelt KI-Anwendungen und agentische ' +
   'Systeme und integriert sie als AI Automation Engineer in bestehende Geschäftsprozesse, ' +
-  'mit Python, n8n, MCP und RAG.';
+  'mit Python, MCP, RAG und n8n.';
 
 /** Nur Themen, die eine Fallstudie oder der Tech-Stack auf der Website belegt. */
 export const KNOWS_ABOUT = [

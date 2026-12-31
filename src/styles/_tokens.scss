@@ -1,6 +1,5 @@
-// Werkverzeichnis — Designtokens.
+// Designtokens.
 // Farben laufen über CSS-Variablen, damit der Theme-Wechsel ohne Neubau greift.
-// Die SCSS-Namen bleiben, damit alle bestehenden Komponenten unverändert weiterlaufen.
 
 // ─── Papier (Seitengrund) ───────────────────────────────────────────────
 $papier:        var(--papier);
@@ -8,19 +7,21 @@ $papier-tief:   var(--papier-tief);
 $tusche:        var(--tusche);
 $tusche-2:      var(--tusche-2);
 $linie:         var(--linie);
-$petrol:        var(--petrol);
+$akzent:        var(--akzent);
 
 // ─── Platte (dunkle Flächen: Systembilder, Flüsse, Journale) ────────────
 $platte:        var(--platte);
 $kreide:        var(--kreide);
 $kreide-2:      var(--kreide-2);
 $linie-platte:  var(--linie-platte);
-$petrol-platte: var(--petrol-platte);
+$akzent-platte: var(--akzent-platte);
 
 // ─── Schrift ────────────────────────────────────────────────────────────
-$serif: 'Source Serif 4', 'Source Serif 4 Ersatz Georgia', 'Source Serif 4 Ersatz Times', Georgia, serif;
-$sans:  'Archivo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-$mono:  'Spline Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+// Drei Stimmen: Überschriften (Bricolage Grotesque), Lesetext und Oberfläche (IBM Plex Sans),
+// eingetragene Werte wie Stack, Status und Messgrößen (IBM Plex Mono).
+$display: 'Bricolage Grotesque', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+$sans:  'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+$mono:  'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
 // ─── Linienstärken — die Stärke trägt Bedeutung ─────────────────────────
 $strich-haar:  0.75px;
@@ -28,14 +29,27 @@ $strich-regel: 1px;
 $strich-stark: 2px;
 
 // ─── Raster ─────────────────────────────────────────────────────────────
-$max:    2000px;
-$gosse:  clamp(20px, 2.6vw, 44px);
+$max:    1360px;
+$gosse:  clamp(20px, 4vw, 56px);
 $bp-s:   560px;
 $bp-m:   900px;
 $bp-l:   1200px;
 
 // ─── Rhythmus ───────────────────────────────────────────────────────────
-$s1: 4px;   $s2: 8px;   $s3: 12px;  $s4: 16px;
-$s5: 24px;  $s6: 32px;  $s7: 48px;  $s8: 64px;
-$s9: 96px;  $s10: 128px;
+$s2: 8px;   $s3: 12px;  $s4: 16px;
+$s5: 24px;  $s6: 32px;  $s7: 48px;
 $band: clamp(72px, 9vw, 136px);
+
+// ─── Bewegung ───────────────────────────────────────────────────────────
+$aus: cubic-bezier(0.16, 1, 0.3, 1);
+
+// Millimeterpapier: feines und grobes Raster, für Flächen, auf denen etwas gezeigt oder gemessen wird.
+@mixin millimeter($fein: 8px, $grob: 40px) {
+  background-image:
+    linear-gradient(to right, var(--raster) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--raster) 1px, transparent 1px),
+    linear-gradient(to right, var(--raster-fein) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--raster-fein) 1px, transparent 1px);
+  background-size: $grob $grob, $grob $grob, $fein $fein, $fein $fein;
+  background-position: -1px -1px;
+}

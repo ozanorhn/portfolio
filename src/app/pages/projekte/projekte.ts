@@ -37,6 +37,7 @@ type AgentSubmitEvent = SubmitEvent & { agentInvoked?: boolean; respondWith?: (p
         </p>
       </header>
 
+      <div class="werkzeug">
       <div class="felder" role="group" aria-label="Nach Schwerpunkt filtern">
         <button type="button" class="feldknopf" [attr.aria-pressed]="!feld()" (click)="feld.set('')">Alle</button>
         @for (f of felder; track f.id) {
@@ -75,10 +76,11 @@ type AgentSubmitEvent = SubmitEvent & { agentInvoked?: boolean; respondWith?: (p
           {{ treffer().length }} von {{ projekte.length }} Projekten
         </p>
       </form>
+      </div>
 
       <section aria-label="Alle Projekte">
         @if (treffer().length) {
-          <app-projekt-liste [projekte]="treffer()" [vorschau]="true" />
+          <app-projekt-liste [projekte]="treffer()" />
         } @else {
           <p class="prosa">
             Kein Projekt zu dieser Auswahl. Versuch es mit MCP, Python, RAG oder n8n, oder
@@ -92,37 +94,43 @@ type AgentSubmitEvent = SubmitEvent & { agentInvoked?: boolean; respondWith?: (p
   styles: [
     `
       @use 'styles/tokens' as *;
-      .kopfblock { padding-block: clamp(28px, 4vw, 56px) clamp(20px, 2.6vw, 36px); }
-      .kopfblock__titel { grid-column: 1 / 7; }
-      .kopfblock__lede { grid-column: 8 / 13; align-self: end; color: $tusche-2; }
-      .felder { display: flex; flex-wrap: wrap; gap: $s2; margin-bottom: $s5; }
-      .feldknopf {
-        min-height: 40px; padding: 0 $s4; cursor: pointer;
-        font: 500 13px/1 $sans; letter-spacing: 0.02em; color: $tusche-2;
-        background: transparent; border: $strich-regel solid $linie; border-radius: 2px;
-        transition: color 120ms linear, border-color 120ms linear, background-color 120ms linear;
+      .kopfblock { padding-block: clamp(40px, 6vw, 96px) clamp(28px, 3.4vw, 48px); row-gap: $s4; align-items: end; }
+      .kopfblock__titel { grid-column: 1 / 8; }
+      .kopfblock__lede { grid-column: 8 / 13; color: $tusche-2; font-size: 17.5px; }
+      .werkzeug {
+        display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between;
+        gap: $s5 $s7; margin-bottom: clamp(40px, 5vw, 72px);
       }
-      .feldknopf:hover { color: $tusche; border-color: $tusche-2; }
+      .felder { display: flex; flex-wrap: wrap; gap: $s2; max-width: 52rem; }
+      .feldknopf {
+        min-height: 44px; padding: 0 $s4; cursor: pointer;
+        font: 500 15px/1.2 $sans; color: $tusche;
+        background: transparent; border: $strich-regel solid $linie; border-radius: 3px;
+        transition: color 140ms linear, border-color 140ms linear, background-color 140ms linear;
+      }
+      .feldknopf:hover { border-color: $tusche; }
       .feldknopf[aria-pressed='true'] { color: $papier; background: $tusche; border-color: $tusche; }
-      .feldknopf:focus-visible, .textknopf:focus-visible { outline: 2px solid $petrol; outline-offset: 2px; }
       .textknopf {
-        padding: 0; font: inherit; color: $petrol; background: none; border: 0; cursor: pointer;
+        padding: 0; font: inherit; color: $akzent; background: none; border: 0; cursor: pointer;
         text-decoration: underline; text-underline-offset: 0.22em;
       }
-      .suche { margin-bottom: clamp(20px, 2.6vw, 36px); max-width: 36rem; }
-      .suche__label { display: block; margin-bottom: $s2; }
-      .suche__zeile { display: flex; gap: $s3; align-items: stretch; }
+      .suche { flex: 1 1 18rem; max-width: 26rem; }
+      .suche__label { display: block; margin-bottom: 6px; }
+      .suche__zeile { display: flex; gap: $s2; align-items: stretch; }
       .suche input {
         flex: 1; min-width: 0; min-height: 44px; padding: 0 $s3;
-        font: inherit; font-size: 16px; color: $tusche; background: transparent;
-        border: $strich-haar solid $linie; border-radius: 4px;
+        font: inherit; font-size: 16px; color: $tusche; background: var(--flaeche);
+        border: $strich-regel solid $tusche-2; border-radius: 3px;
       }
-      .suche input:focus-visible { outline: 2px solid $petrol; outline-offset: 2px; }
-      .suche button { min-height: 44px; background: none; border: 0; cursor: pointer; }
-      .suche__info { margin-top: $s2; font-size: 12px; color: $tusche-2; }
+      .suche input::placeholder { color: $tusche-2; opacity: 1; }
+      .suche button {
+        min-height: 44px; padding-inline: $s4; cursor: pointer; text-decoration: none;
+        border: $strich-regel solid $tusche; border-radius: 3px; color: $tusche; background: none;
+      }
+      .suche button:hover { background: $tusche; color: $papier; }
+      .suche__info { margin-top: 6px; font-size: 13px; color: $tusche-2; }
       @media (max-width: $bp-m) {
         .kopfblock__titel, .kopfblock__lede { grid-column: 1 / -1; }
-        .kopfblock__lede { margin-top: $s4; }
       }
     `,
   ],

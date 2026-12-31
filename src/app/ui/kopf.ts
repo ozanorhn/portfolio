@@ -24,13 +24,13 @@ interface MenuPunkt {
     <header class="kopf">
       <div class="wrap kopf__zeile">
         <!-- Marke -->
-        <a routerLink="/" class="kopf__marke" [attr.aria-label]="'ozan.orhan – ' + site.name + ', Startseite'">
+        <a routerLink="/" class="kopf__marke" [attr.aria-label]="site.name + ', Startseite'">
           <!-- Bildmarke: hell im hellen Modus, Negativ im dunklen; der Name steht daneben -->
           <img class="kopf__zeichen kopf__zeichen--hell" src="assets/img/logo-hell.webp"
                width="50" height="28" alt="" aria-hidden="true" decoding="async" />
           <img class="kopf__zeichen kopf__zeichen--negativ" src="assets/img/logo-negativ.webp"
                width="49" height="28" alt="" aria-hidden="true" decoding="async" />
-          <span class="kopf__wort">ozan.orhan</span>
+          <span class="kopf__wort">{{ site.name }}</span>
         </a>
 
         <!-- Navigation ab mittleren Breiten -->
@@ -102,85 +102,81 @@ interface MenuPunkt {
           </div>
         </div>
       </div>
-      <hr class="regel-haar" />
     </header>
   `,
   styles: [
     `
       @use 'styles/tokens' as *;
 
+      .kopf { border-bottom: $strich-regel solid $linie; }
       .kopf__zeile {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: $s6;
-        padding-block: clamp(18px, 1.9vw, 28px);
+        padding-block: 14px;
       }
 
       /* ─── Marke ─────────────────────────────────────────────────── */
-      .kopf__marke { display: inline-flex; align-items: center; gap: $s3; flex: none; }
-      .kopf__zeichen { height: 28px; width: auto; flex: none; display: block; }
+      .kopf__marke { display: inline-flex; align-items: center; gap: 10px; flex: none; min-height: 44px; }
+      .kopf__zeichen { height: 24px; width: auto; flex: none; display: block; }
       .kopf__zeichen--negativ { display: none; }
       :host-context([data-theme='dunkel']) .kopf__zeichen--hell { display: none; }
       :host-context([data-theme='dunkel']) .kopf__zeichen--negativ { display: block; }
       .kopf__wort {
-        font-family: $mono;
-        font-size: 15.5px;
-        font-weight: 500;
-        letter-spacing: 0.01em;
+        font-family: $display;
+        font-size: 19px;
+        font-weight: 650;
+        letter-spacing: -0.015em;
         white-space: nowrap;
       }
 
       /* ─── Inline-Navigation ─────────────────────────────────────── */
       .kopf__nav {
         display: flex;
-        gap: clamp(20px, 2.6vw, 40px);
+        gap: clamp(4px, 1vw, 12px);
         margin-left: auto;
         font-family: $sans;
-        font-size: 12.5px;
+        font-size: 15.5px;
         font-weight: 500;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
         color: $tusche-2;
       }
       .kopf__nav a {
-        padding-block: 4px;
-        border-bottom: $strich-regel solid transparent;
-        transition: color 120ms linear, border-color 120ms linear;
+        display: inline-flex; align-items: center; min-height: 44px; padding-inline: 10px;
+        text-decoration: underline; text-decoration-color: transparent;
+        text-decoration-thickness: 2px; text-underline-offset: 0.5em;
+        transition: color 140ms linear, text-decoration-color 140ms linear;
       }
-      .kopf__nav a:hover { color: $tusche; border-bottom-color: $linie; }
-      .kopf__nav a.ist-aktiv { color: $petrol; border-bottom-color: $petrol; }
+      .kopf__nav a:hover { color: $tusche; }
+      .kopf__nav a.ist-aktiv { color: $tusche; text-decoration-color: $akzent; }
 
-      .kopf__rechts { display: flex; align-items: center; gap: $s4; flex: none; }
+      .kopf__rechts { display: flex; align-items: center; gap: $s2; flex: none; }
 
       .kopf__knopf {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 40px;
-        height: 40px;
+        width: 44px;
+        height: 44px;
         color: $tusche-2;
-        transition: color 120ms linear;
+        transition: color 140ms linear;
       }
-      .kopf__knopf:hover { color: $petrol; }
+      .kopf__knopf:hover { color: $akzent; }
 
-      /* ─── Kontakt als gerahmter Knopf, Radius bleibt bei 2px ────── */
       .kopf__cta {
         display: inline-flex;
         align-items: center;
-        height: 40px;
-        padding-inline: $s5;
-        border: $strich-regel solid $linie;
-        border-radius: 2px;
+        height: 44px;
+        padding-inline: 18px;
+        background: $tusche;
+        color: $papier;
+        border-radius: 3px;
         font-family: $sans;
-        font-size: 12.5px;
+        font-size: 15px;
         font-weight: 600;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: $tusche;
-        transition: border-color 120ms linear, color 120ms linear, background-color 120ms linear;
+        transition: background-color 140ms linear;
       }
-      .kopf__cta:hover { color: $petrol; border-color: $petrol; background: $papier-tief; }
+      .kopf__cta:hover { background: $akzent; }
 
       /* ─── Menü nur schmal ───────────────────────────────────────── */
       .kopf__menue { position: relative; display: none; }
@@ -190,32 +186,34 @@ interface MenuPunkt {
         top: calc(100% + #{$s3});
         right: 0;
         z-index: 60;
-        min-width: 14rem;
-        padding: $s4 0;
+        min-width: 15rem;
+        padding: $s3 0;
         background: $papier;
-        border: $strich-regel solid $linie;
+        border: $strich-regel solid $tusche;
+        border-radius: 3px;
+        box-shadow: 0 12px 32px -12px rgb(15 20 24 / 0.28);
       }
       .kopf__panel a {
         display: block;
         padding: $s3 $s5;
-        font-family: $sans;
-        font-size: 20px;
+        font-family: $display;
+        font-weight: 600;
+        font-size: 21px;
         line-height: 1.2;
-        letter-spacing: -0.01em;
+        letter-spacing: -0.015em;
         transition: color 120ms linear, background-color 120ms linear;
       }
-      .kopf__panel a:hover { color: $petrol; background: $papier-tief; }
-      .kopf__panel a.ist-aktiv { color: $petrol; }
+      .kopf__panel a:hover { color: $akzent; background: $papier-tief; }
+      .kopf__panel a.ist-aktiv { color: $akzent; }
       .kopf__panel .regel-haar { margin: $s3 $s5; }
       .kopf__panel-klein a {
         font-family: $sans;
-        font-size: 12.5px;
-        letter-spacing: 0.04em;
+        font-size: 14.5px;
         color: $tusche-2;
-        padding-block: 6px;
+        padding-block: 10px;
       }
 
-      @media (max-width: 720px) {
+      @media (max-width: 860px) {
         .kopf__nav { display: none; }
         .kopf__menue { display: block; }
       }

@@ -17,8 +17,8 @@ export const STACK: StackGruppe[] = [
     titel: 'AI-Systeme & Agenten',
     icon: Bot,
     eintraege: [
-      'AI Agents', 'Multi-Agent Workflows', 'Tool Calling', 'Structured Outputs',
-      'Human-in-the-loop', 'Prompt Engineering', 'Agent Skills',
+      'Tool Calling', 'Structured Outputs', 'Multi-Agent-Orchestrierung',
+      'Human-in-the-loop', 'Agent Skills',
     ],
   },
   {
@@ -42,8 +42,8 @@ export const STACK: StackGruppe[] = [
     eintraege: ['Angular', 'TypeScript', 'JavaScript', 'HTML', 'SCSS'],
   },
   {
-    titel: 'Production AI',
+    titel: 'Betrieb',
     icon: ShieldCheck,
-    eintraege: ['Error Handling', 'Fallbacks', 'Logging', 'Observability', 'Credential Management'],
+    eintraege: ['Docker Compose', 'Caddy', 'Cloudflare', 'Backups', 'Credential Store'],
   },
 ];

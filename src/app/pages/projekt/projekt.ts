@@ -1,6 +1,6 @@
-import { SystemVisualComponent } from '../../ui/system-visual';
-import { AblaufAusklappenComponent } from '../../ui/ablauf-ausklappen';
-import { Component, ChangeDetectionStrategy, computed, effect, inject, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, input, signal, viewChild,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { KopfComponent } from '../../ui/kopf';
@@ -11,13 +11,17 @@ import { AgentStateFlowComponent } from '../../ui/agent-state-flow';
 import { ToolInvocationComponent, type ToolAufruf } from '../../ui/tool-invocation';
 import { ApprovalExampleComponent } from '../../ui/approval-example';
 import { CaseStudyNavComponent } from '../../ui/case-study-nav';
-import { LucideAngularModule, ArrowUpRight } from 'lucide-angular';
+import { SystemVisualComponent } from '../../ui/system-visual';
+import { AblaufAusklappenComponent } from '../../ui/ablauf-ausklappen';
+import { LucideAngularModule, ArrowRight, ArrowUpRight } from 'lucide-angular';
+import { MesswerteComponent } from '../../ui/messwerte';
 import { SeoService } from '../../core/seo.service';
 import { AnalyticsService } from '../../core/analytics.service';
 import { SITE, seiteUrl } from '../../core/site';
 import { REIFE_TITEL, abschnitte, findWork, nachbar, type FlussStation } from '../../data/works';
 import { BlogService } from '../../data/blog';
 import { GlossarService } from '../../data/glossar';
+import { WEITERLESEN } from '../../data/weiterlesen';
 
 /** Google kürzt ab etwa 60 Zeichen; der Name kommt nur dazu, wenn er noch passt. */
 const TITEL_MAX = 60;
@@ -26,7 +30,6 @@ function projektTitel(titel: string): string {
   const mitName = `${titel} — ${SITE.name}`;
   return mitName.length <= TITEL_MAX ? mitName : titel;
 }
-import { WEITERLESEN } from '../../data/weiterlesen';
 
 @Component({
   selector: 'app-projekt',
@@ -34,9 +37,10 @@ import { WEITERLESEN } from '../../data/weiterlesen';
   imports: [
     RouterLink, KopfComponent, FussComponent, TafelComponent, SystemFlowComponent,
     AgentStateFlowComponent, ToolInvocationComponent, ApprovalExampleComponent,
-    CaseStudyNavComponent, LucideAngularModule, SystemVisualComponent, AblaufAusklappenComponent,
+    CaseStudyNavComponent, LucideAngularModule, SystemVisualComponent, AblaufAusklappenComponent, MesswerteComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '(window:scroll)': 'lesen()' },
   templateUrl: './projekt.html',
   styleUrl: './projekt.scss',
 })
@@ -46,9 +50,22 @@ export class ProjektComponent {
   /** Zuletzt gemeldete Fallstudie: ein Event pro Aufruf, auch wenn der effect erneut läuft. */
   private gemeldet: string | null = null;
   readonly IconExtern = ArrowUpRight;
+  readonly IconPfeil = ArrowRight;
   readonly reifeTitel = REIFE_TITEL;
   readonly site = SITE;
   readonly slug = input<string>('');
+  private readonly korpus = viewChild<ElementRef<HTMLElement>>('korpus');
+  /** Wie weit der Text gelesen ist, von 0 bis 1; stellt die kleine Systemszene neben dem Text. */
+  readonly lesestand = signal(0);
+
+  lesen(): void {
+    const el = this.korpus()?.nativeElement;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const anteil = (window.innerHeight / 2 - r.top) / r.height;
+    // In Hundertsteln, damit nicht jedes Scroll-Ereignis die Szene neu stellt
+    this.lesestand.set(Math.round(Math.min(Math.max(anteil, 0), 0.96) * 100) / 100);
+  }
 
   /** Abstrahiertes Beispiel eines Toolaufrufs über MCP. */
   readonly beispielAufruf: ToolAufruf = {

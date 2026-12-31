@@ -52,3 +52,10 @@ Thumbs.db
 .claude/
 .agents/
 .impeccable/
+
+# Interne Arbeitsdateien: bleiben lokal, gehören nicht ins öffentliche Repo
+/PRODUCT.md
+/.codex/
+/docs/*
+!/docs/strapi-automatischer-deploy.md
+!/docs/ki-verweise-auswerten.md

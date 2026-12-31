@@ -1,0 +1,26 @@
+name: Build und Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Skripte auf Syntax prüfen
+        run: for f in scripts/*.mjs; do node --check "$f"; done
+      - run: npm run test:skripte
+      - run: npx ng build
+      - run: npx ng test --watch=false --browsers=ChromeHeadless

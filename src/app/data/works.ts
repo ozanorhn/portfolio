@@ -31,6 +31,37 @@ export const REIFE_TITEL: Record<Reife, string> = {
   abgeschlossen: 'Abgeschlossen',
 };
 
+/** Ein Balken in einer Messreihe. */
+export interface Messbalken {
+  label: string;
+  wert: number;
+  /** Anzeige am Balken, z. B. „96,3 %“. Fehlt sie, steht der Wert mit der Einheit der Reihe. */
+  anzeige?: string;
+  /** Hebt die eigene Lösung gegenüber Vergleichswerten hervor. */
+  betont?: boolean;
+}
+
+/**
+ * Gemessene Ergebnisse einer Fallstudie. Nur eintragen, was ein Lauf tatsächlich ergeben hat:
+ * jede Zahl braucht Stichprobe und Stand. Ohne dieses Feld zeigt die Seite keinen Messblock.
+ */
+export interface Messung {
+  /** Die Frage, die der Lauf beantwortet, in einem Satz. */
+  frage: string;
+  /** Woran gemessen wurde, z. B. „300 Belege aus einem öffentlichen Testsatz“. */
+  stichprobe: string;
+  /** Datum des Laufs, z. B. „12.01.2027“. */
+  stand: string;
+  /** Höchstens vier Kennzahlen für den schnellen Blick. */
+  kennzahlen: { label: string; wert: string; hinweis?: string }[];
+  /** Balkenreihen, z. B. Trefferquote je Feldtyp oder je Bauweise. */
+  reihen?: { titel: string; einheit: string; max?: number; balken: Messbalken[] }[];
+  /** Was der Lauf nicht abdeckt. Steht sichtbar neben den Zahlen. */
+  nichtGemessen?: string[];
+  /** Live-Demo, Rohdaten, Auswertungsskript. */
+  links?: { label: string; href: string }[];
+}
+
 export interface Abschnitt {
   id: string;
   titel: string;
@@ -88,6 +119,8 @@ export interface Work {
   highlights?: { label: string; wert: string }[];
   /** Kurzfassung für die Startseiten-Karte: Problem und eigener Beitrag in je einem Satz. */
   karte?: { problem: string; beitrag: string };
+  /** Gemessene Ergebnisse mit Stichprobe und Stand; erscheint als eigener Block unter den Kenndaten. */
+  messung?: Messung;
   /** Demos, die nur auf bestimmten Projektseiten erscheinen */
   demo?: 'pocket' | 'grounding' | 'lnw';
   links?: { label: string; href: string }[];
@@ -1025,6 +1058,8 @@ const BASIS: Work[] = [
  * Ausbildungsprojekte. Die Nummer ergibt sich aus der Position.
  */
 const REIHENFOLGE = [
+  'belegprobe-ki-rechnungseingang-messen',
+  'auftragsagent-ki-agent-erp-fehlaktionen',
   'seo-agent-multi-agent-system',
   // 'agentic-commerce-audit', // vorübergehend unveröffentlicht
   'wissensbasis-rag-mcp',
@@ -1033,8 +1068,6 @@ const REIHENFOLGE = [
   'pocket-ai-agent',
   'leistungsnachweis-automation',
   'ki-rechnungspruefung',
-  'belegprobe-ki-rechnungseingang-messen',
-  'auftragsagent-ki-agent-erp-fehlaktionen',
   'ki-agenten-release-check',
   'recruiting-jobs-sync',
   'conversational-ai-meeting-assistant',
@@ -1078,6 +1111,7 @@ export function nachbar(slug: string): Work | undefined {
 /** Sichtbare Abschnitte einer Projektseite, aus den vorhandenen Feldern abgeleitet. */
 export function abschnitte(w: Work): Abschnitt[] {
   const a: Abschnitt[] = [];
+  if (w.messung) a.push({ id: 'messung', titel: 'Messwerte' });
   if (w.ausgangspunkt.length) a.push({ id: 'ausgangspunkt', titel: 'Ausgangspunkt' });
   if (w.ueberblick.length) a.push({ id: 'ueberblick', titel: 'Überblick' });
   if (w.beitrag?.length) a.push({ id: 'beitrag', titel: 'Mein Beitrag' });

@@ -1,98 +1,180 @@
 <app-kopf />
 
+<div class="fortschritt" aria-hidden="true"></div>
+
 <main id="inhalt">
-  <!-- Erstes Bild: Aussage links, Person und Kenndaten rechts. Recruiter sehen Gesicht, Rolle und Ort, ohne zu scrollen. -->
-  <section class="auftakt wrap" aria-labelledby="auftakt-titel" data-tracking-ort="hero">
-    <div class="auftakt__text">
+  <section class="auftakt" aria-labelledby="auftakt-titel" data-tracking-ort="hero">
+    <div class="wrap">
       <h1 id="auftakt-titel" class="auftakt__these">
-        <span class="auftakt__rolle">{{ site.rolle }} aus Hannover</span>
-        <span class="auftakt__aussage">Ich entwickle <span class="zusammen">KI-Agenten</span> und <span class="zusammen">KI-Automatisierung.</span></span>
+        <span class="auftakt__rolle">{{ site.name }} · {{ site.rolleAutomation }} aus Hannover</span>&ngsp;
+        <span class="auftakt__aussage">
+          <span class="auftakt__zeile auftakt__zeile--leise">Ich entwickle</span>&ngsp;
+          <span class="auftakt__zeile">KI-Agenten und</span>&ngsp;
+          <span class="auftakt__zeile">KI-Automatisierung<span class="auftakt__punkt">.</span></span>
+        </span>
       </h1>
-      <p class="auftakt__lede">
-        Agenten, die über MCP mit Werkzeugen arbeiten, Wissenssysteme mit RAG und
-        Prozessautomatisierung mit Python und n8n. Ich binde sie an bestehende Systeme an,
-        setze Freigaben dort, wo ein Mensch entscheidet, und betreibe sie selbst gehostet.
-      </p>
-      <div class="auftakt__aktionen">
-        <a class="knopf" routerLink="/projekte" data-tracking="projekte-hero">
-          Projekte ansehen<lucide-icon [img]="IconPfeil" [size]="16" [strokeWidth]="1.8" />
-        </a>
-        <a class="knopf knopf--leise" [href]="'mailto:' + site.mail" data-tracking="kontakt-hero">
-          <lucide-icon [img]="IconMail" [size]="16" [strokeWidth]="1.8" />Kontakt
-        </a>
-        <a class="rundknopf" [href]="site.linkedin" target="_blank" rel="noopener noreferrer me" aria-label="LinkedIn-Profil von Ozan Orhan">
-          <lucide-icon [img]="IconLinkedin" [size]="18" [strokeWidth]="1.7" />
-        </a>
-        <a class="rundknopf" [href]="site.github" target="_blank" rel="noopener noreferrer me" aria-label="GitHub-Profil von Ozan Orhan">
-          <lucide-icon [img]="IconGithub" [size]="18" [strokeWidth]="1.7" />
-        </a>
+
+      <div class="auftakt__fuss">
+        <img
+          class="auftakt__bild"
+          src="assets/img/ozan.webp"
+          [alt]="portraetAlt"
+          width="640" height="640" fetchpriority="high" decoding="async"
+        />
+        <div class="auftakt__text">
+          <p class="auftakt__lede">
+            Agenten, die über MCP mit Werkzeugen arbeiten, Wissenssysteme mit RAG und
+            Prozessautomatisierung mit Python und APIs. Ich binde sie an bestehende Systeme an,
+            setze Freigaben dort, wo ein Mensch entscheidet, und betreibe sie selbst gehostet.
+          </p>
+          <div class="auftakt__aktionen">
+            <a class="knopf" routerLink="/projekte" data-tracking="projekte-hero">
+              Projekte ansehen<lucide-icon [img]="IconPfeil" [size]="18" [strokeWidth]="1.8" />
+            </a>
+            <a class="knopf knopf--leise" [href]="'mailto:' + site.mail" data-tracking="kontakt-hero">
+              <lucide-icon [img]="IconMail" [size]="18" [strokeWidth]="1.8" />Kontakt
+            </a>
+            <a class="rundknopf" [href]="site.linkedin" target="_blank" rel="noopener noreferrer me" aria-label="LinkedIn-Profil von Ozan Orhan">
+              <lucide-icon [img]="IconLinkedin" [size]="20" [strokeWidth]="1.7" />
+            </a>
+            <a class="rundknopf" [href]="site.github" target="_blank" rel="noopener noreferrer me" aria-label="GitHub-Profil von Ozan Orhan">
+              <lucide-icon [img]="IconGithub" [size]="20" [strokeWidth]="1.7" />
+            </a>
+          </div>
+        </div>
       </div>
     </div>
-
-    <aside class="steckbrief" aria-label="Kurzprofil">
-      <img
-        class="steckbrief__bild"
-        src="assets/img/ozan.webp"
-        [alt]="portraetAlt"
-        width="500" height="500" fetchpriority="high" decoding="async"
-      />
-      <p class="steckbrief__name">{{ site.name }}</p>
-      <dl class="steckbrief__daten">
-        <div><dt>Rolle</dt><dd>{{ site.rolle }} · {{ site.rolleAutomation }}</dd></div>
-        <div><dt>Standort</dt><dd>Hannover, Deutschland</dd></div>
-        <div><dt>Schwerpunkt</dt><dd>Agenten, MCP, RAG, Automatisierung</dd></div>
-        <div><dt>Projekte</dt><dd>{{ anzahlKern }} Fallstudien, {{ anzahlImEinsatz }} davon im Einsatz</dd></div>
-        <div><dt>Sprachen</dt><dd>Deutsch · Englisch</dd></div>
-      </dl>
-    </aside>
   </section>
 
-  <section class="block wrap" id="systeme" aria-labelledby="systeme-titel">
-    <header class="block__kopf">
-      <h2 id="systeme-titel" class="untertitel">Ausgewählte Projekte</h2>
-      <a class="aktion" routerLink="/projekte">Alle {{ anzahl }} Projekte</a>
+  <!-- Der Ablauf bleibt stehen, die Grundsätze laufen vorbei und markieren ihre Stationen -->
+  <section class="ablauf" id="arbeitsweise" aria-labelledby="arbeitsweise-titel">
+    <div class="wrap">
+      <h2 id="arbeitsweise-titel" class="kapitel__titel">Arbeitsweise</h2>
+      <div class="ablauf__raster">
+        <div class="ablauf__buehne">
+          <ol class="kette" [style.--stand]="stand()" aria-label="Ablauf eines Systems vom Eingang bis zum Betrieb">
+            @for (k of kette; track k.name; let i = $index) {
+              <li class="kette__glied" [class.ist-an]="an(i)" [class.ist-mensch]="k.mensch">
+                <span class="kette__nr">{{ nr(i) }}</span>
+                <span class="kette__name">{{ k.name }}</span>
+                <span class="kette__was">{{ k.was }}</span>
+              </li>
+            }
+          </ol>
+        </div>
+        <ol class="schritte">
+          @for (g of grundsaetze; track g.titel; let i = $index) {
+            <li class="schritt" #schrittEl [attr.data-index]="i" [class.ist-aktiv]="schritt() === i">
+              <h3 class="schritt__titel">{{ g.titel }}</h3>
+              <p class="schritt__text">{{ g.text }}</p>
+              @if (belege(g.projekte).length) {
+                <p class="schritt__belege">
+                  Zu sehen in
+                  @for (w of belege(g.projekte); track w.slug; let letzter = $last) {
+                    <a class="textlink" [routerLink]="['/projekte', w.slug]">{{ w.titel }}</a>{{ letzter ? '' : ', ' }}
+                  }
+                </p>
+              }
+            </li>
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  @if (gemessen.length) {
+    <section class="block wrap" id="messwerte" aria-labelledby="messwerte-titel">
+      <header class="block__kopf">
+        <h2 id="messwerte-titel" class="untertitel">Gemessen</h2>
+        <p class="block__notiz">Fallstudien mit Messwerten, je mit Stichprobe und Stand.</p>
+      </header>
+      @for (w of gemessen; track w.slug) {
+        <a class="messkarte messflaeche" [routerLink]="['/projekte', w.slug]">
+          <span class="messkarte__kopf">
+            <span class="messkarte__titel">{{ w.titel }}</span>
+            <span class="messkarte__frage">{{ w.messung!.frage }}</span>
+            <span class="eintrag">{{ w.messung!.stichprobe }} · Stand {{ w.messung!.stand }}</span>
+          </span>
+          <span class="messkarte__zahlen">
+            @for (k of w.messung!.kennzahlen.slice(0, 3); track k.label) {
+              <span class="messkarte__zahl">
+                <span class="messkarte__wert">{{ k.wert }}</span>
+                <span class="messkarte__label">{{ k.label }}</span>
+              </span>
+            }
+          </span>
+        </a>
+      }
+    </section>
+  }
+
+  <section class="werke wrap" id="systeme" aria-labelledby="systeme-titel">
+    <header class="kapitel">
+      <h2 id="systeme-titel" class="kapitel__titel">Ausgewählte Projekte</h2>
+      <a class="aktion" routerLink="/projekte">Alle {{ anzahl }} Projekte<lucide-icon [img]="IconPfeil" [size]="17" [strokeWidth]="1.8" /></a>
     </header>
-    <ul class="index">
-      @for (w of ausgewaehlt; track w.slug) {
-        <li>
-          <a class="index__zeile" [routerLink]="['/projekte', w.slug]">
-            <span class="index__titel">{{ w.titel }}</span>
-            <span class="index__satz">{{ w.karte?.beitrag ?? w.lede }}</span>
-            <span class="index__meta">
+    <ol class="werkliste">
+      @for (w of ausgewaehlt; track w.slug; let i = $index) {
+        <li class="werk">
+          <div class="werk__kopf">
+            <span class="werk__nr">{{ nr(i) }}</span>
+            <h3 class="werk__titel"><a [routerLink]="['/projekte', w.slug]">{{ w.titel }}</a></h3>
+            <p class="werk__stand">
               <span class="reife" [attr.data-reife]="w.reife">{{ reifeTitel[w.reife] }}</span>
-              <span class="index__herkunft">{{ herkunft(w) }}</span>
-              <span class="mono index__stack">{{ w.stack.slice(0, 3).join(' · ') }}</span>
-            </span>
-            <lucide-icon class="index__pfeil" [img]="IconPfeil" [size]="20" [strokeWidth]="1.8" aria-hidden="true" />
-          </a>
+              <span>{{ herkunft(w) }}</span>
+            </p>
+          </div>
+          <div class="werk__bild">
+            @if (w.visual) {
+              <app-system-visual [motiv]="w.visual" [alt]="'Systembild ' + w.titel + ': ' + w.lede" />
+            } @else if (w.plate) {
+              <app-tafel [plate]="w.plate" />
+            }
+          </div>
+          <div class="werk__fuss">
+            <p class="werk__lede">{{ w.lede }}</p>
+            <dl class="werk__daten">
+              @if (w.karte; as k) {
+                <div><dt>Aufgabe</dt><dd>{{ k.problem }}</dd></div>
+                <div><dt>Mein Beitrag</dt><dd>{{ k.beitrag }}</dd></div>
+              }
+              <div><dt>Stack</dt><dd class="eintrag">{{ w.stack.slice(0, 5).join(' · ') }}</dd></div>
+            </dl>
+            <a class="aktion" [routerLink]="['/projekte', w.slug]" [attr.aria-label]="'Fallstudie lesen: ' + w.titel">
+              Fallstudie lesen<lucide-icon [img]="IconPfeil" [size]="17" [strokeWidth]="1.8" />
+            </a>
+          </div>
         </li>
       }
-    </ul>
+    </ol>
   </section>
 
   <section class="block wrap" id="schwerpunkte" aria-labelledby="schwerpunkte-titel">
     <header class="block__kopf">
       <h2 id="schwerpunkte-titel" class="untertitel">Schwerpunkte</h2>
-      <p class="block__notiz">Jedes Feld mit den Fallstudien, die es belegen.</p>
     </header>
     <ul class="felder">
       @for (s of schwerpunkte; track s.id) {
         <li class="feld" [id]="'schwerpunkt-' + s.id">
           <h3 class="feld__titel">{{ s.titel }}</h3>
           <p class="feld__text">{{ s.text }}</p>
-          <p class="feld__belege">
-            <span class="feld__label">Belege</span>
-            @for (w of belege(s.projekte); track w.slug; let letzte = $last) {
-              <a class="textlink" [routerLink]="['/projekte', w.slug]">{{ w.titel }}</a>@if (!letzte || (s.weitere ?? []).length) {<span aria-hidden="true">, </span>}
-            }
-            @for (x of s.weitere ?? []; track x.href; let letzte = $last) {
-              @if (x.href.startsWith('http')) {
-                <a class="textlink" [href]="x.href" target="_blank" rel="noopener noreferrer">{{ x.titel }}</a>
-              } @else {
-                <a class="textlink" [href]="x.href">{{ x.titel }}</a>
-              }@if (!letzte) {<span aria-hidden="true">, </span>}
-            }
-          </p>
+          <div class="feld__belege">
+            <p class="feld__label">Belegt durch</p>
+            <ul>
+              @for (w of belege(s.projekte); track w.slug) {
+                <li><a class="textlink" [routerLink]="['/projekte', w.slug]">{{ w.titel }}</a></li>
+              }
+              @for (x of s.weitere ?? []; track x.href) {
+                <li>
+                  @if (x.href.startsWith('http')) {
+                    <a class="textlink" [href]="x.href" target="_blank" rel="noopener noreferrer">{{ x.titel }}</a>
+                  } @else {
+                    <a class="textlink" [href]="x.href">{{ x.titel }}</a>
+                  }
+                </li>
+              }
+            </ul>
+          </div>
         </li>
       }
     </ul>
@@ -103,48 +185,53 @@
       <h2 id="profil-titel" class="untertitel">Über mich</h2>
       <div class="profil__text">
         <p class="profil__intro">
-          Ich bin Ozan Orhan, {{ site.rolle }} aus Hannover. Ich entwickle KI-Systeme beruflich
-          und in eigenen Projekten, dazu eigenständige, unentgeltliche Projekte, teils für andere
-          Personen oder Organisationen.
+          Ich bin Ozan Orhan, {{ site.rolleAutomation }} aus Hannover. Ich entwickle KI-Systeme
+          beruflich und in eigenen Projekten.
         </p>
         <p>
-          Den Begriff {{ site.rolleAutomation }} nutze ich für den Teil meiner Arbeit, in dem
-          Sprachmodelle in bestehende Prozesse eingebunden werden: Postfach, Projektboard,
-          Zeiterfassung, Datenbank. Die Grundlagen in Frontend und TypeScript stammen aus der
+          Mein Schwerpunkt liegt dort, wo Sprachmodelle in bestehende Abläufe eingebunden werden:
+          Postfach, Projektboard, Zeiterfassung, Datenbank. Die Grundlagen in Frontend und TypeScript stammen aus der
           Ausbildung an der Developer Akademie.
         </p>
         <p>
           Ich übernehme die ganze Strecke: den Prozess verstehen, die Architektur entscheiden,
-          implementieren, ausrollen und im Betrieb halten. Coding-Agenten unterstützen mich dabei;
-          welche Änderung übernommen wird, entscheide ich. Vertrauliches erscheint anonymisiert,
-          und jede Fallstudie sagt, was ich selbst gebaut habe.
+          implementieren, ausrollen und im Betrieb halten. Ich arbeite dabei mit Coding-Agenten;
+          welche Änderung übernommen wird, entscheide ich. Vertrauliches erscheint anonymisiert.
         </p>
       </div>
     </div>
+  </section>
 
-    <dl class="grundsaetze" aria-label="Arbeitsweise">
-      @for (g of grundsaetze; track g.titel) {
-        <div class="grundsatz">
-          <dt class="grundsatz__titel">{{ g.titel }}</dt>
-          <dd class="grundsatz__text">{{ g.text }}</dd>
-        </div>
-      }
-    </dl>
+  <section class="block wrap" id="werdegang" aria-labelledby="werdegang-titel">
+    <div class="profil">
+      <h2 id="werdegang-titel" class="untertitel">Werdegang</h2>
+      <ol class="werdegang">
+        @for (st of werdegang; track st.von + st.rolle) {
+          <li class="werdegang__station">
+            <p class="werdegang__zeit">{{ st.von }} – {{ st.bis }}</p>
+            <div>
+              <h3 class="werdegang__rolle">{{ st.rolle }}</h3>
+              <p class="werdegang__ort">{{ st.ort }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+    </div>
   </section>
 
   <section class="block wrap" id="stack" aria-labelledby="stack-titel">
-    <div class="grid techstack">
-      <h2 id="stack-titel" class="untertitel techstack__titel">Technologien</h2>
-      <dl class="techstack__gruppen">
+    <div class="profil">
+      <h2 id="stack-titel" class="untertitel">Technologien</h2>
+      <dl class="technik">
         @for (g of stack; track g.titel) {
-          <div class="techstack__gruppe">
+          <div class="technik__zeile">
             <dt>
-              <lucide-icon [img]="g.icon" [size]="16" [strokeWidth]="1.7" />
+              <lucide-icon [img]="g.icon" [size]="18" [strokeWidth]="1.7" />
               <span>{{ g.titel }}</span>
             </dt>
             <dd>
               @for (e of g.eintraege; track e) {
-                <span class="techstack__eintrag">{{ e }}</span>
+                <span class="technik__eintrag">{{ e }}</span>
               }
             </dd>
           </div>
@@ -168,6 +255,7 @@
             <a class="artikelliste__link" [routerLink]="['/blog', a.slug]">
               <span class="artikelliste__titel">{{ a.titel }}</span>
               <span class="artikelliste__kurz">{{ a.kurz }}</span>
+              <lucide-icon class="artikelliste__pfeil" [img]="IconPfeil" [size]="20" [strokeWidth]="1.8" aria-hidden="true" />
             </a>
           </li>
         }
@@ -175,13 +263,12 @@
     }
   </section>
 
-  <section class="block block--kontakt wrap" id="kontakt" aria-labelledby="kontakt-titel">
-    <div class="kontakt">
-      <h2 id="kontakt-titel" class="kontakt__titel">Lass uns sprechen.</h2>
+  <section class="kontakt" id="kontakt" aria-labelledby="kontakt-titel">
+    <div class="wrap">
+      <h2 id="kontakt-titel" class="kontakt__titel">Kontakt</h2>
       <p class="kontakt__zeile">
-        Für Recruiter, Hiring Manager und technische Teams: Gespräche über Rollen im AI
-        Engineering und AI Automation Engineering sowie fachlicher Austausch zu Agenten, RAG,
-        MCP und Automatisierung.
+        Schreib mir, wenn es um eine Rolle im AI Engineering oder in der KI-Automatisierung geht,
+        oder um fachlichen Austausch zu Agenten, RAG und MCP.
       </p>
       <p class="kontakt__mail">
         <a [href]="'mailto:' + site.mail" data-tracking="kontakt-mail">{{ site.mail }}</a>
@@ -189,18 +276,18 @@
       <ul class="kontakt__links">
         <li>
           <a [href]="site.linkedin" target="_blank" rel="noopener noreferrer me">
-            <lucide-icon [img]="IconLinkedin" [size]="16" [strokeWidth]="1.6" />LinkedIn
+            <lucide-icon [img]="IconLinkedin" [size]="18" [strokeWidth]="1.7" />LinkedIn
           </a>
         </li>
         <li>
           <a [href]="site.github" target="_blank" rel="noopener noreferrer me">
-            <lucide-icon [img]="IconGithub" [size]="16" [strokeWidth]="1.6" />GitHub
+            <lucide-icon [img]="IconGithub" [size]="18" [strokeWidth]="1.7" />GitHub
           </a>
         </li>
-        <li><lucide-icon [img]="IconOrt" [size]="16" [strokeWidth]="1.6" />Hannover, Deutschland</li>
+        <li><lucide-icon [img]="IconOrt" [size]="18" [strokeWidth]="1.7" />Hannover, Deutschland</li>
       </ul>
     </div>
   </section>
 </main>
 
-<app-fuss />
+<app-fuss [abstand]="false" />

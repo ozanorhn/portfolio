@@ -46,8 +46,8 @@ const STATES = ['listening', 'transcribing', 'thinking', 'calling tool', 'speaki
         font-family: $mono; font-size: 12px; color: $kreide-2;
         transition: color 200ms linear;
       }
-      .as__st.ist-aktiv .as__punkt { background: $petrol-platte; border-color: $petrol-platte; }
-      .as__st.ist-aktiv .as__label { color: $petrol-platte; }
+      .as__st.ist-aktiv .as__punkt { background: $akzent-platte; border-color: $akzent-platte; }
+      .as__st.ist-aktiv .as__label { color: $akzent-platte; }
       .as__st:not(:last-child)::after {
         content: ''; width: clamp(10px, 1.6vw, 22px); height: $strich-haar;
         background: $linie-platte; margin-left: $s2;

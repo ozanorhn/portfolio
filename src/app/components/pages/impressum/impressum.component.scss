@@ -10,11 +10,11 @@
 .rechtsseite__links { margin-top: $s7; }
 .rechtsseite__links a {
   font-family: $sans; font-size: 13px; font-weight: 600;
-  letter-spacing: 0.1em; text-transform: uppercase;
+  letter-spacing: 0;
   border-bottom: $strich-regel solid $linie; padding-block: 8px;
   transition: color 120ms linear, border-color 120ms linear;
 }
-.rechtsseite__links a:hover { color: $petrol; border-bottom-color: $petrol; }
+.rechtsseite__links a:hover { color: $akzent; border-bottom-color: $akzent; }
 
 .notice-card {
   border-top: $strich-stark solid $tusche;
@@ -32,7 +32,7 @@
   margin-top: $s5;
   dt {
     font-family: $sans; font-size: 11.5px; font-weight: 600;
-    letter-spacing: 0.1em; text-transform: uppercase; color: $tusche-2;
+    letter-spacing: 0; color: $tusche-2;
     padding-block: $s3; border-top: $strich-haar solid $linie;
   }
   dd { padding-block: $s3; border-top: $strich-haar solid $linie; font-size: 16px; }

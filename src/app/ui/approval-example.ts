@@ -62,7 +62,7 @@ const STUFEN = ['Research-Agent', 'Strukturiertes Ergebnis', 'Prüfung nötig', 
         border: $strich-regel solid $kreide-2; transition: background-color 200ms linear, border-color 200ms linear;
       }
       .ap__stufe.ist-aktiv { color: $kreide; }
-      .ap__stufe.ist-aktiv .ap__punkt { background: $petrol-platte; border-color: $petrol-platte; }
+      .ap__stufe.ist-aktiv .ap__punkt { background: $akzent-platte; border-color: $akzent-platte; }
       .ap__stufe:not(:last-child)::after {
         content: ''; width: clamp(10px, 1.4vw, 18px); height: $strich-haar;
         background: $linie-platte; margin-left: $s2;
@@ -79,7 +79,7 @@ const STUFEN = ['Research-Agent', 'Strukturiertes Ergebnis', 'Prüfung nötig', 
       }
       .ap__felder dt { flex: 0 0 13rem; color: $kreide-2; }
       .ap__felder dd { margin: 0; }
-      .ap__wert { color: $petrol-platte; }
+      .ap__wert { color: $akzent-platte; }
       .ap__aktionen { display: flex; gap: $s5; margin-top: $s5; }
       .ap__knopf {
         font-family: $sans; font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
@@ -88,7 +88,7 @@ const STUFEN = ['Research-Agent', 'Strukturiertes Ergebnis', 'Prüfung nötig', 
         transition: color 120ms linear, border-color 120ms linear;
       }
       .ap__knopf:hover { color: $kreide; border-bottom-color: $kreide; }
-      .ap__knopf--ja { color: $petrol-platte; border-bottom-color: $petrol-platte; }
+      .ap__knopf--ja { color: $akzent-platte; border-bottom-color: $akzent-platte; }
       .ap__ergebnis {
         margin: $s5 0; font-family: $mono; font-size: 12.5px; color: $kreide;
       }

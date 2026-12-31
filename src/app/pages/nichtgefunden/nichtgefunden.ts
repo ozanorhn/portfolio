@@ -36,7 +36,7 @@ import { SeoService } from '../../core/seo.service';
         font-family: $mono; font-size: 12.5px; color: $tusche-2;
       }
       .nf__linie { flex: 0 1 6rem; height: $strich-regel; background: $linie; }
-      .nf__x { color: $petrol; font-size: 15px; }
+      .nf__x { color: $akzent; font-size: 15px; }
       .nf__aktionen { display: flex; flex-wrap: wrap; gap: $s6; }
     `,
   ],
