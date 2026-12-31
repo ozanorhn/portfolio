@@ -1,7 +1,7 @@
 /**
  * Erzeugt die Systembilder der KI-System-Fallstudien als SVG (Quer- und Hochformat)
  * nach src/app/data/diagrams-systeme.ts. Gleiche Bildsprache wie die bestehenden
- * Systembilder: Plattengrund, Mono-Beschriftung, Bahnen in Petrol. Zusätzlich laufen
+ * Systembilder: Plattengrund, Mono-Beschriftung, Bahnen in Akzentfarbe. Zusätzlich laufen
  * Datenpunkte über die Bahnen; bei reduzierter Bewegung stehen sie still.
  *
  * Aufruf: node scripts/systembilder.mjs
@@ -10,16 +10,16 @@ import { writeFileSync } from 'node:fs';
 import { SYSTEMBILDER } from './systembilder-daten.mjs';
 
 const F = {
-  platte: '#151617', kreide: '#EDEAE3', kreide2: '#A2A3A0', linie: '#34373A', petrol: '#EE8A5C',
+  platte: '#151617', kreide: '#EDEAE3', kreide2: '#A2A3A0', linie: '#34373A', akzent: '#EE8A5C',
 };
 const MONO = `'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace`;
-const SANS = ''IBM Plex Sans', ui-sans-serif, system-ui, sans-serif';
+const SANS = `'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif`;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const gross = (s) => esc(String(s).toUpperCase());
 
 const text = (x, y, s, { size = 11.5, fill = F.kreide, font = MONO, anchor = 'middle', ls = 0.9 } = {}) =>
   `<text x="${x}" y="${y}" font-family="${font}" font-size="${size}" fill="${fill}" letter-spacing="${ls}" text-anchor="${anchor}">${gross(s)}</text>`;
-const linie = (x1, y1, x2, y2, farbe = F.petrol, extra = '') =>
+const linie = (x1, y1, x2, y2, farbe = F.akzent, extra = '') =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${farbe}" stroke-width="0.75" vector-effect="non-scaling-stroke"${extra}/>`;
 
 /** Station: Kreis, bei Freigabe ein Querbalken wie in den bestehenden Bildern. */
@@ -93,7 +93,7 @@ function hoch(b) {
       const [px, py] = pkt[k - 1];
       return py === yy ? `L${px},${yy + 44} L${x},${yy + 44} L${x},${yy}` : `L${x},${yy}`;
     }).join(' ');
-    inhalt += `<path d="${pfad}" fill="none" stroke="${F.petrol}" stroke-width="0.9" vector-effect="non-scaling-stroke"/>`;
+    inhalt += `<path d="${pfad}" fill="none" stroke="${F.akzent}" stroke-width="0.9" vector-effect="non-scaling-stroke"/>`;
     bahn.stationen.forEach((s2, k) => {
       const [x, yy] = pkt[k];
       nr++;
