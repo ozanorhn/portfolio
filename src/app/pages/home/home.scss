@@ -21,11 +21,13 @@
   align-items: end;
   padding-block: clamp(44px, 7vw, 104px) clamp(40px, 6vw, 88px);
 }
+/* Die Schriftgröße folgt der Spaltenbreite, damit „KI-Automatisierung“ nie unter den Steckbrief läuft */
+.auftakt__text { container-type: inline-size; }
 .auftakt__these { font-weight: inherit; }
 .auftakt__aussage {
   display: block; max-width: 13ch;
   font-family: $display; font-weight: 650;
-  font-size: clamp(40px, 6.6vw, 96px);
+  font-size: clamp(40px, 10.6cqi, 96px);
   line-height: 0.96; letter-spacing: -0.035em;
   text-wrap: balance;
 }
