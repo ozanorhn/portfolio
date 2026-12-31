@@ -86,7 +86,7 @@ import { datumLang, type BlogEintrag } from '../../data/blog';
         transition: color 120ms linear;
       }
       .eintrag__link:hover .eintrag__titel {
-        color: $petrol;
+        color: $akzent;
       }
       .eintrag__kurz {
         display: block;

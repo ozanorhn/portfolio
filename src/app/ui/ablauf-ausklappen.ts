@@ -53,10 +53,10 @@ import { Component, ChangeDetectionStrategy, input } from '@angular/core';
         display: none;
       }
       .ak__kopf:hover .ak__titel {
-        color: $petrol;
+        color: $akzent;
       }
       .ak__kopf:focus-visible {
-        outline: 2px solid $petrol;
+        outline: 2px solid $akzent;
         outline-offset: 4px;
       }
       .ak__zeichen {

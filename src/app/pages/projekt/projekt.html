@@ -9,7 +9,7 @@
         <h1 class="titel">{{ w.titel }}</h1>
         <p class="lede einstieg__lede">{{ w.lede }}</p>
         <p class="eintrag einstieg__marke">Projekt {{ w.nr }} · {{ w.kicker }}</p>
-        <p class="einstieg__autor">Fallstudie von <a routerLink="/facts">{{ site.name }}</a>, {{ site.rolle }} aus Hannover</p>
+        <p class="einstieg__autor">Fallstudie von <a routerLink="/facts">{{ site.name }}</a>, {{ site.rolleAutomation }} aus Hannover</p>
       </div>
       <!-- Ein Foto als Tafel ist selbst die Hauptvisualisierung; dann keine zweite Szene daneben -->
       @if (w.visual && w.layout !== 'buehne' && w.plate?.kind !== 'bild') {

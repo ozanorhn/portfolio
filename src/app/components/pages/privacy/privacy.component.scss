@@ -14,7 +14,7 @@
   border-bottom: $strich-regel solid $linie; padding-block: 8px;
   transition: color 120ms linear, border-color 120ms linear;
 }
-.rechtsseite__links a:hover { color: $petrol; border-bottom-color: $petrol; }
+.rechtsseite__links a:hover { color: $akzent; border-bottom-color: $akzent; }
 
 .notice-card {
   border-top: $strich-stark solid $tusche;

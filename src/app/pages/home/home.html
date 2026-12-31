@@ -3,9 +3,7 @@
 <div class="fortschritt" aria-hidden="true"></div>
 
 <main id="inhalt">
-  <!-- Erstes Bild: die Aussage trägt die ganze Breite. Darunter Person, Einordnung und zwei Zahlen. -->
-  <section class="auftakt" #auftakt aria-labelledby="auftakt-titel" data-tracking-ort="hero">
-    <div class="auftakt__raster" aria-hidden="true"></div>
+  <section class="auftakt" aria-labelledby="auftakt-titel" data-tracking-ort="hero">
     <div class="wrap">
       <h1 id="auftakt-titel" class="auftakt__these">
         <span class="auftakt__rolle">{{ site.name }} · {{ site.rolleAutomation }} aus Hannover</span>&ngsp;
@@ -15,8 +13,6 @@
           <span class="auftakt__zeile">KI-Automatisierung<span class="auftakt__punkt">.</span></span>
         </span>
       </h1>
-
-      <app-leitung class="auftakt__leitung" [stationen]="kette" />
 
       <div class="auftakt__fuss">
         <img
@@ -46,25 +42,17 @@
             </a>
           </div>
         </div>
-        <dl class="auftakt__zahlen">
-          <div><dt>Fallstudien</dt><dd>{{ anzahlKern }}</dd></div>
-          <div><dt>davon im Einsatz</dt><dd>{{ anzahlImEinsatz }}</dd></div>
-        </dl>
       </div>
     </div>
   </section>
 
-  <!-- Arbeitsweise als Strecke: der Ablauf bleibt stehen, die Grundsätze laufen vorbei und schalten ihre Glieder ein -->
+  <!-- Der Ablauf bleibt stehen, die Grundsätze laufen vorbei und markieren ihre Stationen -->
   <section class="ablauf" id="arbeitsweise" aria-labelledby="arbeitsweise-titel">
     <div class="wrap">
-      <header class="kapitel">
-        <p class="kapitel__marke">Arbeitsweise</p>
-        <h2 id="arbeitsweise-titel" class="kapitel__titel">Vier Grundsätze, nach denen ich jedes System baue.</h2>
-      </header>
+      <h2 id="arbeitsweise-titel" class="kapitel__titel">Arbeitsweise</h2>
       <div class="ablauf__raster">
-        <div class="ablauf__buehne" aria-hidden="true">
-          <ol class="kette" [style.--stand]="stand()">
-            <li class="kette__puls" role="presentation"></li>
+        <div class="ablauf__buehne">
+          <ol class="kette" [style.--stand]="stand()" aria-label="Ablauf eines Systems vom Eingang bis zum Betrieb">
             @for (k of kette; track k.name; let i = $index) {
               <li class="kette__glied" [class.ist-an]="an(i)" [class.ist-mensch]="k.mensch">
                 <span class="kette__nr">{{ nr(i) }}</span>
@@ -77,7 +65,6 @@
         <ol class="schritte">
           @for (g of grundsaetze; track g.titel; let i = $index) {
             <li class="schritt" #schrittEl [attr.data-index]="i" [class.ist-aktiv]="schritt() === i">
-              <span class="schritt__nr">{{ nr(i) }}</span>
               <h3 class="schritt__titel">{{ g.titel }}</h3>
               <p class="schritt__text">{{ g.text }}</p>
               @if (belege(g.projekte).length) {
@@ -122,11 +109,8 @@
   }
 
   <section class="werke wrap" id="systeme" aria-labelledby="systeme-titel">
-    <header class="kapitel kapitel--zeile">
-      <div>
-        <p class="kapitel__marke">Ausgewählte Projekte</p>
-        <h2 id="systeme-titel" class="kapitel__titel">Vier Systeme mit Architektur, Beitrag und Stand.</h2>
-      </div>
+    <header class="kapitel">
+      <h2 id="systeme-titel" class="kapitel__titel">Ausgewählte Projekte</h2>
       <a class="aktion" routerLink="/projekte">Alle {{ anzahl }} Projekte<lucide-icon [img]="IconPfeil" [size]="17" [strokeWidth]="1.8" /></a>
     </header>
     <ol class="werkliste">
@@ -142,7 +126,7 @@
           </div>
           <div class="werk__bild">
             @if (w.visual) {
-              <app-system-visual [motiv]="w.visual" [alt]="'Systemszene ' + w.titel" />
+              <app-system-visual [motiv]="w.visual" [alt]="'Systembild ' + w.titel + ': ' + w.lede" />
             } @else if (w.plate) {
               <app-tafel [plate]="w.plate" />
             }
@@ -165,12 +149,9 @@
     </ol>
   </section>
 
-  <app-laufband class="zwischenband" [worte]="bandworte" />
-
   <section class="block wrap" id="schwerpunkte" aria-labelledby="schwerpunkte-titel">
     <header class="block__kopf">
       <h2 id="schwerpunkte-titel" class="untertitel">Schwerpunkte</h2>
-      <p class="block__notiz">Jedes Feld mit den Fallstudien, die es belegen.</p>
     </header>
     <ul class="felder">
       @for (s of schwerpunkte; track s.id) {
@@ -204,21 +185,18 @@
       <h2 id="profil-titel" class="untertitel">Über mich</h2>
       <div class="profil__text">
         <p class="profil__intro">
-          Ich bin Ozan Orhan, {{ site.rolle }} aus Hannover. Ich entwickle KI-Systeme beruflich
-          und in eigenen Projekten, dazu eigenständige, unentgeltliche Projekte, teils für andere
-          Personen oder Organisationen.
+          Ich bin Ozan Orhan, {{ site.rolleAutomation }} aus Hannover. Ich entwickle KI-Systeme
+          beruflich und in eigenen Projekten.
         </p>
         <p>
-          Den Begriff {{ site.rolleAutomation }} nutze ich für den Teil meiner Arbeit, in dem
-          Sprachmodelle in bestehende Prozesse eingebunden werden: Postfach, Projektboard,
-          Zeiterfassung, Datenbank. Die Grundlagen in Frontend und TypeScript stammen aus der
+          Mein Schwerpunkt liegt dort, wo Sprachmodelle in bestehende Abläufe eingebunden werden:
+          Postfach, Projektboard, Zeiterfassung, Datenbank. Die Grundlagen in Frontend und TypeScript stammen aus der
           Ausbildung an der Developer Akademie.
         </p>
         <p>
           Ich übernehme die ganze Strecke: den Prozess verstehen, die Architektur entscheiden,
-          implementieren, ausrollen und im Betrieb halten. Coding-Agenten unterstützen mich dabei;
-          welche Änderung übernommen wird, entscheide ich. Vertrauliches erscheint anonymisiert,
-          und jede Fallstudie sagt, was ich selbst gebaut habe.
+          implementieren, ausrollen und im Betrieb halten. Ich arbeite dabei mit Coding-Agenten;
+          welche Änderung übernommen wird, entscheide ich. Vertrauliches erscheint anonymisiert.
         </p>
       </div>
     </div>
@@ -270,11 +248,10 @@
 
   <section class="kontakt" id="kontakt" aria-labelledby="kontakt-titel">
     <div class="wrap">
-      <h2 id="kontakt-titel" class="kontakt__titel"><span>Lass uns</span>&ngsp;<span>sprechen.</span></h2>
+      <h2 id="kontakt-titel" class="kontakt__titel">Kontakt</h2>
       <p class="kontakt__zeile">
-        Für Recruiter, Hiring Manager und technische Teams: Gespräche über Rollen im AI
-        Engineering und AI Automation Engineering sowie fachlicher Austausch zu Agenten, RAG,
-        MCP und Automatisierung.
+        Schreib mir, wenn es um eine Rolle im AI Engineering oder in der KI-Automatisierung geht,
+        oder um fachlichen Austausch zu Agenten, RAG und MCP.
       </p>
       <p class="kontakt__mail">
         <a [href]="'mailto:' + site.mail" data-tracking="kontakt-mail">{{ site.mail }}</a>

@@ -12,8 +12,8 @@
   --tusche-2:      #55585A;
   --linie:         #CFCBC1;
   /* Die eine Akzentfarbe: Glut. Verlinkt, eingetragen, gemessen. */
-  --petrol:        #A8431A;
-  --petrol-schwach: #D9A68E;
+  --akzent:        #A8431A;
+  --akzent-schwach: #D9A68E;
   --raster:        #E2DED5;
   --raster-fein:   #E9E5DD;
   --signal:        #A8431A;
@@ -22,16 +22,10 @@
   --kreide:        #EDEAE3;
   --kreide-2:      #9B9C99;
   --linie-platte:  #2E3033;
-  --petrol-platte: #EE8A5C;
+  --akzent-platte: #EE8A5C;
 
   /* Systemvisuals tragen dieselbe eine Akzentfarbe; die Namen bleiben für bestehende Komponenten */
   --stand-ein: #2F6F62; --stand-test: #9A6410;
-  --akz-petrol:    var(--petrol);
-  --akz-indigo:    var(--petrol);
-  --akz-bernstein: var(--petrol);
-  --akz-koralle:   var(--petrol);
-  --akz-salbei:    var(--petrol);
-  --akz-himmel:    var(--petrol);
   --flaeche:       #F6F4EE;
 
   color-scheme: light;
@@ -44,8 +38,8 @@
   --tusche:        #EDEAE3;
   --tusche-2:      #A2A3A0;
   --linie:         #2B2D30;
-  --petrol:        #EE8A5C;
-  --petrol-schwach: #7A4630;
+  --akzent:        #EE8A5C;
+  --akzent-schwach: #7A4630;
   --raster:        #1B1C1E;
   --raster-fein:   #161718;
   --signal:        #EE8A5C;
@@ -55,12 +49,6 @@
   --linie-platte:  #34373A;
   --stand-ein: #6FBFA9; --stand-test: #E0B065;
 
-  --akz-petrol:    var(--petrol);
-  --akz-indigo:    var(--petrol);
-  --akz-bernstein: var(--petrol);
-  --akz-koralle:   var(--petrol);
-  --akz-salbei:    var(--petrol);
-  --akz-himmel:    var(--petrol);
   --flaeche:       #161718;
 
   color-scheme: dark;
@@ -86,7 +74,7 @@ body {
   font-family: $sans;
   font-size: 17px;
   line-height: 1.6;
-  caret-color: $petrol;
+  caret-color: $akzent;
   font-variant-numeric: proportional-nums;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -94,9 +82,9 @@ body {
 }
 
 /* ─── Browserflächen, die sonst niemandem gehören ───────────────────── */
-::selection { background: $petrol; color: $papier; }
+::selection { background: $akzent; color: $papier; }
 :focus-visible {
-  outline: 2px solid $petrol;
+  outline: 2px solid $akzent;
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -125,14 +113,6 @@ body {
 }
 
 /* ─── Schriftrollen ─────────────────────────────────────────────────── */
-.display {
-  font-family: $display;
-  font-weight: 650;
-  font-size: clamp(40px, 6vw, 88px);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
-}
 .titel {
   font-family: $display;
   font-weight: 650;
@@ -183,27 +163,26 @@ body {
 }
 .reife[data-reife='produktiv'] { --r: var(--stand-ein); }
 .reife[data-reife='test'] { --r: var(--stand-test); }
-.reife[data-reife='prototyp'] { --r: var(--petrol); }
+.reife[data-reife='prototyp'] { --r: var(--akzent); }
 .reife[data-reife='pausiert']::before { background: transparent; box-shadow: inset 0 0 0 1.5px $tusche-2; }
 
 /* ─── Regeln statt Rahmen ───────────────────────────────────────────── */
 .regel      { border: 0; border-top: $strich-regel solid $linie; }
 .regel-haar { border: 0; border-top: $strich-haar solid $linie; }
-.regel-stark{ border: 0; border-top: $strich-stark solid $tusche; }
 
 /* ─── Links ─────────────────────────────────────────────────────────── */
 a { color: inherit; text-decoration: none; }
 .prosa a,
 a.textlink {
-  color: $petrol;
+  color: $akzent;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
-  text-decoration-color: var(--petrol-schwach);
+  text-decoration-color: var(--akzent-schwach);
   transition: color 120ms linear, text-decoration-color 120ms linear;
 }
 .prosa a:hover,
-a.textlink:hover { text-decoration-color: $petrol; }
+a.textlink:hover { text-decoration-color: $akzent; }
 
 /* ─── Handlung ──────────────────────────────────────────────────────── */
 .aktion {
@@ -213,15 +192,15 @@ a.textlink:hover { text-decoration-color: $petrol; }
   font-family: $sans;
   font-size: 15px;
   font-weight: 600;
-  color: $petrol;
+  color: $akzent;
   padding-block: 10px;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.3em;
-  text-decoration-color: var(--petrol-schwach);
+  text-decoration-color: var(--akzent-schwach);
   transition: text-decoration-color 140ms linear;
 }
-.aktion:hover { text-decoration-color: $petrol; }
+.aktion:hover { text-decoration-color: $akzent; }
 
 .knopf {
   display: inline-flex; align-items: center; gap: $s2;
@@ -232,7 +211,7 @@ a.textlink:hover { text-decoration-color: $petrol; }
   transition: background-color 140ms linear, border-color 140ms linear, color 140ms linear;
 }
 .knopf lucide-icon { transition: transform 220ms $aus; }
-.knopf:hover { background: $petrol; border-color: $petrol; color: $papier; }
+.knopf:hover { background: $akzent; border-color: $akzent; color: $papier; }
 .knopf:hover lucide-icon:last-child { transform: translateX(3px); }
 [data-theme='dunkel'] .knopf:hover { color: var(--papier); }
 .knopf--leise { background: transparent; color: $tusche; border-color: $tusche; }
@@ -245,7 +224,7 @@ a.textlink:hover { text-decoration-color: $petrol; }
   color: $tusche;
   transition: color 140ms linear, border-color 140ms linear;
 }
-.rundknopf:hover { color: $petrol; border-color: $petrol; }
+.rundknopf:hover { color: $akzent; border-color: $akzent; }
 @media (prefers-reduced-motion: reduce) {
   .knopf:hover lucide-icon:last-child { transform: none; }
 }
@@ -370,11 +349,11 @@ a.textlink:hover { text-decoration-color: $petrol; }
 }
 
 /* Lange deutsche Komposita („Prozessautomatisierung“) in Überschriften auf schmalen Geräten trennen */
-.display, .titel, .untertitel, .prosa h2 {
+.titel, .untertitel, .prosa h2 {
   overflow-wrap: break-word;
 }
 @media (max-width: $bp-s) {
-  .display, .titel, .untertitel, .prosa h2 { hyphens: auto; -webkit-hyphens: auto; }
+  .titel, .untertitel, .prosa h2 { hyphens: auto; -webkit-hyphens: auto; }
 }
 
 /* ─── Messfläche: Millimeterpapier unter allem, was gezeigt oder gemessen wird ─ */
@@ -385,4 +364,17 @@ a.textlink:hover { text-decoration-color: $petrol; }
 }
 
 /* ─── Belegt und offen: durchgezogen heißt nachgewiesen, gestrichelt heißt offen ─ */
-.eintrag { font-family: $mono; font-size: 13px; line-height: 1.55; color: $petrol; font-variant-numeric: tabular-nums; }
+.eintrag { font-family: $mono; font-size: 13px; line-height: 1.55; color: $akzent; font-variant-numeric: tabular-nums; }
+
+/* ─── Lesefortschritt: Linie am oberen Rand, nur wo der Browser sie ohne Skript führt ─ */
+.fortschritt { display: none; }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fortschritt {
+      display: block; position: fixed; inset: 0 0 auto 0; z-index: 60; height: 2px;
+      background: $akzent; transform-origin: left center;
+      animation: fortschritt linear both; animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes fortschritt { from { transform: scaleX(0); } to { transform: scaleX(1); } }

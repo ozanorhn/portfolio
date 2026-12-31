@@ -1,18 +1,5 @@
 @use 'styles/tokens' as *;
 
-/* Lesefortschritt: eine Linie am oberen Rand, nur wo der Browser sie ohne Skript führen kann */
-.fortschritt { display: none; }
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .fortschritt {
-      display: block; position: fixed; inset: 0 0 auto 0; z-index: 50; height: 3px;
-      background: $petrol; transform-origin: left center;
-      animation: fortschritt linear both; animation-timeline: scroll(root);
-    }
-  }
-}
-@keyframes fortschritt { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-
 .einstieg { padding-block: clamp(36px, 5vw, 80px) clamp(28px, 3.4vw, 48px); row-gap: $s6; align-items: end; }
 .einstieg__text { grid-column: 1 / 10; }
 .einstieg--bild .einstieg__text { grid-column: 1 / 7; }
@@ -42,7 +29,7 @@
 .kenn__paar { flex: 1 1 200px; padding: 14px $s4 $s4; background: var(--flaeche); }
 .kenn__paar dd { margin-top: 4px; font-size: 16px; line-height: 1.45; font-weight: 500; }
 .kenn__paar--breit { flex-basis: 100%; }
-.kenn__paar dd.kenn__stack { font-family: $mono; font-size: 13.5px; font-weight: 400; line-height: 1.7; color: $petrol; overflow-wrap: break-word; }
+.kenn__paar dd.kenn__stack { font-family: $mono; font-size: 13.5px; font-weight: 400; line-height: 1.7; color: $akzent; overflow-wrap: break-word; }
 
 .messung { padding-bottom: clamp(40px, 5vw, 72px); scroll-margin-top: $s5; }
 .messung__titel { margin-bottom: $s4; }
@@ -72,7 +59,7 @@
 .entsch__text { margin-top: $s2; max-width: 60ch; font-size: 16.5px; line-height: 1.6; color: $tusche-2; }
 
 .tabelle__punkt { font-weight: 600; }
-@media (min-width: 561px) { .tabelle-scroll .tabelle { min-width: 42rem; } }
+@media (min-width: #{$bp-s + 1px}) { .tabelle-scroll .tabelle { min-width: 42rem; } }
 
 .weiter { margin-top: clamp(64px, 8vw, 120px); border-top: $strich-stark solid $tusche; }
 .weiter__link { display: block; padding-block: $s5 $s4; }
@@ -82,7 +69,7 @@
 }
 .weiter__titel lucide-icon { flex: none; transition: transform 260ms $aus; }
 .weiter__lede { display: block; margin-top: $s3; max-width: 56ch; color: $tusche-2; }
-.weiter__link:hover .weiter__titel { color: $petrol; }
+.weiter__link:hover .weiter__titel { color: $akzent; }
 .weiter__link:hover .weiter__titel lucide-icon { transform: translateX(8px); }
 @media (prefers-reduced-motion: reduce) {
   .weiter__link:hover .weiter__titel lucide-icon { transform: none; }
@@ -120,7 +107,7 @@
   gap: $s5 clamp(20px, 2.4vw, 36px); margin: 0;
 }
 .teilung__spalte { padding-top: $s3; border-top: 4px solid var(--rolle, #{$tusche}); }
-.teilung__spalte[data-rolle='ki'] { --rolle: var(--petrol); }
+.teilung__spalte[data-rolle='ki'] { --rolle: var(--akzent); }
 .teilung__spalte[data-rolle='mensch'] { --rolle: var(--signal); }
 .teilung__spalte dt { font-weight: 600; font-size: 16px; }
 .teilung__spalte dd { margin: $s2 0 0; font-size: 16px; line-height: 1.55; color: $tusche-2; }

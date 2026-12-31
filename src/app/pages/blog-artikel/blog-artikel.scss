@@ -1,7 +1,7 @@
 @use 'styles/tokens' as *;
 
 .einstieg { padding-block: clamp(24px, 3vw, 44px) clamp(20px, 2.4vw, 32px); max-width: 52rem; }
-.einstieg__pfad a:hover, .einstieg__meta a:hover { color: $petrol; }
+.einstieg__pfad a:hover, .einstieg__meta a:hover { color: $akzent; }
 .einstieg__titel { margin-top: $s4; }
 .einstieg__lede { margin-top: $s4; color: $tusche-2; max-width: 52ch; }
 .einstieg__meta { margin-top: $s5; }
@@ -60,7 +60,7 @@
 .weiter__liste { margin-top: $s3; border-top: $strich-regel solid $linie; }
 .weiter__link { display: block; padding-block: $s4; border-bottom: $strich-haar solid $linie; }
 .weiter__titel { display: block; margin-top: 4px; transition: color 120ms linear; }
-.weiter__link:hover .weiter__titel { color: $petrol; }
+.weiter__link:hover .weiter__titel { color: $akzent; }
 
 .tags { padding-block: $s6 clamp(48px, 6vw, 96px); }
 

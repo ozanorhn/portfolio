@@ -111,7 +111,7 @@ const buchstabe = (b: GlossarEintrag) =>
         grid-column: 1 / -1;
       }
       .kopfblock__pfad a:hover {
-        color: $petrol;
+        color: $akzent;
       }
       .kopfblock__titel {
         max-width: 28ch;
@@ -128,7 +128,7 @@ const buchstabe = (b: GlossarEintrag) =>
         border-block: $strich-regel solid $linie;
       }
       .abc a:hover {
-        color: $petrol;
+        color: $akzent;
       }
       .abc__leer {
         color: $linie;
@@ -144,7 +144,7 @@ const buchstabe = (b: GlossarEintrag) =>
         padding-top: $s4;
       }
       .vertiefung a {
-        color: $petrol;
+        color: $akzent;
         text-decoration: underline;
         text-underline-offset: 3px;
       }
@@ -165,7 +165,7 @@ const buchstabe = (b: GlossarEintrag) =>
         transition: color 120ms linear;
       }
       .eintrag__link:hover .eintrag__titel {
-        color: $petrol;
+        color: $akzent;
       }
       .eintrag__kurz {
         grid-column: 5 / 12;

@@ -111,7 +111,7 @@ type AgentSubmitEvent = SubmitEvent & { agentInvoked?: boolean; respondWith?: (p
       .feldknopf:hover { border-color: $tusche; }
       .feldknopf[aria-pressed='true'] { color: $papier; background: $tusche; border-color: $tusche; }
       .textknopf {
-        padding: 0; font: inherit; color: $petrol; background: none; border: 0; cursor: pointer;
+        padding: 0; font: inherit; color: $akzent; background: none; border: 0; cursor: pointer;
         text-decoration: underline; text-underline-offset: 0.22em;
       }
       .suche { flex: 1 1 18rem; max-width: 26rem; }

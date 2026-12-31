@@ -79,7 +79,7 @@ export const SCHWERPUNKTE: Schwerpunkt[] = [
     id: 'betrieb',
     titel: 'Betrieb und Self-Hosting',
     text:
-      'Was nach dem Livegang zählt: Container-Deployments, ein zentraler Fehlerpfad, ' +
+      'Container-Deployments, ein zentraler Fehlerpfad, ' +
       'Hänger-Erkennung, Backups mit Wiederherstellung und Zugänge im Credential Store.',
     projekte: [
       'automation-betrieb-self-hosting',
@@ -110,12 +110,5 @@ export const GRUNDSAETZE: { titel: string; text: string; projekte: string[] }[] 
       'Doppelstart-Schutz, Hänger-Wache, Fehlermeldung direkt am Auftrag und ein gemeinsamer ' +
       'Error-Workflow statt stiller Abbrüche.',
     projekte: ['automation-betrieb-self-hosting'],
-  },
-  {
-    titel: 'Ehrlicher Stand',
-    text:
-      'Jede Fallstudie nennt Reifegrad, eigenen Beitrag und offene Punkte. Kennzahlen stehen ' +
-      'nur dort, wo sie gemessen wurden.',
-    projekte: [],
   },
 ];

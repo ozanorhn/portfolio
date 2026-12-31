@@ -148,7 +148,7 @@ interface MenuPunkt {
         transition: color 140ms linear, text-decoration-color 140ms linear;
       }
       .kopf__nav a:hover { color: $tusche; }
-      .kopf__nav a.ist-aktiv { color: $tusche; text-decoration-color: $petrol; }
+      .kopf__nav a.ist-aktiv { color: $tusche; text-decoration-color: $akzent; }
 
       .kopf__rechts { display: flex; align-items: center; gap: $s2; flex: none; }
 
@@ -161,7 +161,7 @@ interface MenuPunkt {
         color: $tusche-2;
         transition: color 140ms linear;
       }
-      .kopf__knopf:hover { color: $petrol; }
+      .kopf__knopf:hover { color: $akzent; }
 
       .kopf__cta {
         display: inline-flex;
@@ -176,7 +176,7 @@ interface MenuPunkt {
         font-weight: 600;
         transition: background-color 140ms linear;
       }
-      .kopf__cta:hover { background: $petrol; }
+      .kopf__cta:hover { background: $akzent; }
 
       /* ─── Menü nur schmal ───────────────────────────────────────── */
       .kopf__menue { position: relative; display: none; }
@@ -203,8 +203,8 @@ interface MenuPunkt {
         letter-spacing: -0.015em;
         transition: color 120ms linear, background-color 120ms linear;
       }
-      .kopf__panel a:hover { color: $petrol; background: $papier-tief; }
-      .kopf__panel a.ist-aktiv { color: $petrol; }
+      .kopf__panel a:hover { color: $akzent; background: $papier-tief; }
+      .kopf__panel a.ist-aktiv { color: $akzent; }
       .kopf__panel .regel-haar { margin: $s3 $s5; }
       .kopf__panel-klein a {
         font-family: $sans;

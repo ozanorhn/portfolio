@@ -39,7 +39,7 @@ import type { Abschnitt } from '../data/works';
         transition: color 120ms linear, border-color 120ms linear;
       }
       .csn__link:hover { color: $tusche; }
-      .csn__link.ist-aktiv { color: $tusche; font-weight: 600; border-left-color: $petrol; }
+      .csn__link.ist-aktiv { color: $tusche; font-weight: 600; border-left-color: $akzent; }
 
       @media (max-width: $bp-m) {
         .csn {
@@ -59,7 +59,7 @@ import type { Abschnitt } from '../data/works';
           padding: 12px 0; border-left: 0;
           border-bottom: $strich-stark solid transparent; white-space: nowrap;
         }
-        .csn__link.ist-aktiv { border-bottom-color: $petrol; }
+        .csn__link.ist-aktiv { border-bottom-color: $akzent; }
       }
     `,
   ],

@@ -45,7 +45,7 @@ import type { FlussStation } from '../data/works';
         position: absolute;
         left: 0; right: 0; top: 5px;
         height: $strich-haar;
-        background: $petrol-platte;
+        background: $akzent-platte;
       }
       .fl__st { position: relative; padding-right: $s4; }
       .fl__punkt {
@@ -64,7 +64,7 @@ import type { FlussStation } from '../data/works';
       .fl__laeufer {
         position: absolute; top: 2px; left: 0;
         width: 7px; height: 7px; border-radius: 50%;
-        background: $petrol-platte;
+        background: $akzent-platte;
         animation: lauf 7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
       }
       @keyframes lauf {

@@ -12,7 +12,7 @@
   border-bottom: $strich-regel solid $linie; padding-block: 8px;
   transition: color 120ms linear, border-color 120ms linear;
 }
-.rechtsseite__links a:hover { color: $petrol; border-bottom-color: $petrol; }
+.rechtsseite__links a:hover { color: $akzent; border-bottom-color: $akzent; }
 
 /* Kopf: Name, Lead-Definition, Stand */
 .gp__lead { font-size: clamp(18px, 1.35vw, 20px); line-height: 1.55; margin-top: $s5; }
@@ -30,8 +30,8 @@
 .gp section > h3 { margin-top: $s6; }
 .gp__kontext { color: $tusche-2; }
 .gp__zitat {
-  font-family: $serif; font-size: clamp(18px, 1.4vw, 21px); line-height: 1.5;
-  border-left: $strich-regel solid $petrol; padding-left: $s4;
+  font-family: $sans; font-size: clamp(18px, 1.4vw, 21px); line-height: 1.5;
+  border-left: $strich-regel solid $akzent; padding-left: $s4;
 }
 .gp__faq + .gp__faq { margin-top: $s5; }
 .gp__faq h3 { font-size: 17px; }

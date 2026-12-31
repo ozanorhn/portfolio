@@ -107,7 +107,7 @@ export function stufe(reife: Reife): number {
       }
       .pl__eintrag {
         display: block; margin-top: $s3;
-        font-family: $mono; font-size: 13px; color: $petrol;
+        font-family: $mono; font-size: 13px; color: $akzent;
       }
       .pl__kontext {
         display: flex; flex-wrap: wrap; gap: 2px $s4; margin-top: 6px;
@@ -128,13 +128,13 @@ export function stufe(reife: Reife): number {
       .pl__linie {
         left: 0; height: 2px; margin-top: -1px;
         width: calc((var(--stufe) - 0.5) * 25%);
-        background: $petrol;
+        background: $akzent;
         transform-origin: left center;
       }
       .pl__punkt {
         left: calc((var(--stufe) - 0.5) * 25%);
         width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%;
-        background: $petrol; box-shadow: 0 0 0 4px var(--papier);
+        background: $akzent; box-shadow: 0 0 0 4px var(--papier);
         transition: transform 220ms $aus, box-shadow 140ms linear;
       }
       /* Gebaut, aber nicht eingeschaltet: offener Punkt, keine Linie */
@@ -145,11 +145,11 @@ export function stufe(reife: Reife): number {
       /* Noch nicht im Einsatz: die Linie ist gestrichelt */
       .pl__spur[data-reife='prototyp'] .pl__linie,
       .pl__spur[data-reife='test'] .pl__linie {
-        background: repeating-linear-gradient(to right, $petrol 0 6px, transparent 6px 11px);
+        background: repeating-linear-gradient(to right, $akzent 0 6px, transparent 6px 11px);
       }
 
       .pl__zeile:hover { background: $papier-tief; }
-      .pl__zeile:hover .pl__titel, .pl__zeile:focus-visible .pl__titel { color: $petrol; }
+      .pl__zeile:hover .pl__titel, .pl__zeile:focus-visible .pl__titel { color: $akzent; }
       .pl__zeile:hover .pl__punkt { transform: scale(1.3); box-shadow: 0 0 0 4px var(--papier-tief); }
 
       /* Die Linien zeichnen sich, wenn die Zeile ins Bild kommt */

@@ -1,6 +1,6 @@
 import {
   AfterViewInit, Component, ChangeDetectionStrategy, ElementRef, OnDestroy, OnInit, PLATFORM_ID,
-  computed, inject, signal, viewChild, viewChildren,
+  computed, inject, signal, viewChildren,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -9,8 +9,6 @@ import { KopfComponent } from '../../ui/kopf';
 import { FussComponent } from '../../ui/fuss';
 import { TafelComponent } from '../../ui/tafel';
 import { SystemVisualComponent } from '../../ui/system-visual';
-import { LeitungComponent } from '../../ui/leitung';
-import { LaufbandComponent } from '../../ui/laufband';
 import { LucideAngularModule, Mail, Github, Linkedin, MapPin, ArrowRight } from 'lucide-angular';
 import { SeoService } from '../../core/seo.service';
 import { PORTRAET_ALT, SITE, person, seiteUrl } from '../../core/site';
@@ -42,8 +40,8 @@ const KETTE: { name: string; was: string; mensch?: boolean }[] = [
   { name: 'Aktion', was: 'schreibt, sendet, liefert aus' },
   { name: 'Betrieb', was: 'Fehlerpfad, Hänger-Wache, Protokoll' },
 ];
-/** Welche Glieder ein Grundsatz einschaltet, in der Reihenfolge von GRUNDSAETZE. */
-const GLIEDER_JE_SCHRITT = [[1, 2], [3], [5], [0, 1, 2, 3, 4, 5]];
+/** Welche Stationen ein Grundsatz markiert, in der Reihenfolge von GRUNDSAETZE. */
+const GLIEDER_JE_SCHRITT = [[1, 2], [3], [5]];
 
 const HOME_ARTIKEL = [
   'mcp-server-mit-n8n-erstellen',
@@ -56,7 +54,6 @@ const HOME_ARTIKEL = [
   standalone: true,
   imports: [
     RouterLink, KopfComponent, FussComponent, LucideAngularModule, TafelComponent, SystemVisualComponent,
-    LeitungComponent, LaufbandComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home.html',
@@ -65,11 +62,8 @@ const HOME_ARTIKEL = [
 export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   private readonly platform = inject(PLATFORM_ID);
   private readonly schrittEls = viewChildren<ElementRef<HTMLElement>>('schrittEl');
-  private readonly auftakt = viewChild<ElementRef<HTMLElement>>('auftakt');
   private beobachter: IntersectionObserver | undefined;
-  /** Die Schwerpunkte in Kurzform für das Laufband; ausgeschrieben stehen sie im Abschnitt darunter. */
-  readonly bandworte = ['Agenten', 'MCP', 'RAG', 'Agentic Coding', 'Automatisierung', 'Self-Hosting'];
-  /** Index des Grundsatzes, der gerade in der Bildmitte steht; schaltet die Glieder des stehenden Ablaufs. */
+  /** Index des Grundsatzes, der gerade in der Bildmitte steht. */
   readonly schritt = signal(0);
   readonly kette = KETTE;
   private readonly seo = inject(SeoService);
@@ -81,9 +75,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   readonly IconPfeil = ArrowRight;
   readonly ausgewaehlt = this.belege(HOME_SYSTEME);
   readonly anzahl = WORKS.length;
-  /** Berufliche und eigene Fallstudien ohne Ausbildungsprojekte. */
-  readonly anzahlKern = WORKS.filter((w) => w.reife !== 'abgeschlossen').length;
-  readonly anzahlImEinsatz = WORKS.filter((w) => w.reife === 'produktiv').length;
   /** Fallstudien mit Messwerten; leer, solange keine Messung eingetragen ist. */
   readonly gemessen = WORKS.filter((w) => !!w.messung);
   readonly schwerpunkte = SCHWERPUNKTE;
@@ -102,15 +93,16 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     return slugs.map((s) => WORKS.find((w) => w.slug === s)).filter((w): w is Work => !!w);
   }
 
-  /** Ist das Glied des Ablaufs beim aktuellen Grundsatz eingeschaltet? */
   an(glied: number): boolean {
     return (GLIEDER_JE_SCHRITT[this.schritt()] ?? []).includes(glied);
   }
 
-  /** Anteil der Leitung, der gefüllt ist: bis zum letzten eingeschalteten Glied. */
-  readonly stand = computed(() => Math.max(...(GLIEDER_JE_SCHRITT[this.schritt()] ?? [0])) / (KETTE.length - 1));
+  /** Gefüllter Anteil der Linie: bis zur letzten markierten Station. */
+  readonly stand = computed(() => {
+    const glieder = GLIEDER_JE_SCHRITT[this.schritt()] ?? [];
+    return glieder.length ? Math.max(...glieder) / (KETTE.length - 1) : 0;
+  });
 
-  /** Zweistellige Ordnungszahl für Kapitel und Listen. */
   nr(i: number): string {
     return String(i + 1).padStart(2, '0');
   }
@@ -133,23 +125,10 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     );
     for (const s of this.schrittEls()) this.beobachter.observe(s.nativeElement);
 
-    // Das Punktraster im Auftakt hellt sich unter dem Zeiger auf. Nur mit Maus und ohne reduzierte Bewegung.
-    const flaeche = this.auftakt()?.nativeElement;
-    if (flaeche && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
-      flaeche.addEventListener('pointermove', this.zeigerFolgen, { passive: true });
-    }
   }
-
-  private readonly zeigerFolgen = (e: PointerEvent): void => {
-    const el = e.currentTarget as HTMLElement;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    el.style.setProperty('--my', `${e.clientY - r.top}px`);
-  };
 
   ngOnDestroy(): void {
     this.beobachter?.disconnect();
-    this.auftakt()?.nativeElement.removeEventListener('pointermove', this.zeigerFolgen);
   }
 
   ngOnInit(): void {

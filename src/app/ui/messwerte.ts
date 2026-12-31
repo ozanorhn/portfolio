@@ -103,7 +103,7 @@ export function anteil(wert: number, max: number): number {
         display: block; margin-top: 4px;
         font-family: $display; font-weight: 650; letter-spacing: -0.03em;
         font-size: clamp(38px, 4.4vw, 64px); line-height: 1;
-        font-variant-numeric: tabular-nums; color: $petrol;
+        font-variant-numeric: tabular-nums; color: $akzent;
       }
       .mw__hinweis { display: block; margin-top: $s2; font-size: 14.5px; line-height: 1.45; color: $tusche-2; }
 
@@ -120,13 +120,13 @@ export function anteil(wert: number, max: number): number {
       .mw__fuellung {
         display: block; height: 100%; background: $tusche-2; transform-origin: left center;
       }
-      .ist-betont .mw__fuellung { background: $petrol; }
+      .ist-betont .mw__fuellung { background: $akzent; }
       .ist-betont .mw__label { font-weight: 600; }
       .mw__ablesung {
         font-family: $mono; font-size: 13.5px; text-align: right;
         font-variant-numeric: tabular-nums; color: $tusche;
       }
-      .ist-betont .mw__ablesung { color: $petrol; font-weight: 500; }
+      .ist-betont .mw__ablesung { color: $akzent; font-weight: 500; }
 
       /* Die Balken wachsen, sobald die Reihe ins Bild kommt. Ohne Unterstützung stehen sie. */
       @supports (animation-timeline: view()) {
