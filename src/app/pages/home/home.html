@@ -8,10 +8,10 @@
     <div class="auftakt__raster" aria-hidden="true"></div>
     <div class="wrap">
       <h1 id="auftakt-titel" class="auftakt__these">
-        <span class="auftakt__rolle">{{ site.name }} · {{ site.rolleAutomation }} aus Hannover</span>
+        <span class="auftakt__rolle">{{ site.name }} · {{ site.rolleAutomation }} aus Hannover</span>&ngsp;
         <span class="auftakt__aussage">
-          <span class="auftakt__zeile auftakt__zeile--leise">Ich entwickle</span>
-          <span class="auftakt__zeile">KI-Agenten und</span>
+          <span class="auftakt__zeile auftakt__zeile--leise">Ich entwickle</span>&ngsp;
+          <span class="auftakt__zeile">KI-Agenten und</span>&ngsp;
           <span class="auftakt__zeile">KI-Automatisierung<span class="auftakt__punkt">.</span></span>
         </span>
       </h1>
@@ -28,7 +28,7 @@
         <div class="auftakt__text">
           <p class="auftakt__lede">
             Agenten, die über MCP mit Werkzeugen arbeiten, Wissenssysteme mit RAG und
-            Prozessautomatisierung mit Python und n8n. Ich binde sie an bestehende Systeme an,
+            Prozessautomatisierung mit Python und APIs. Ich binde sie an bestehende Systeme an,
             setze Freigaben dort, wo ein Mensch entscheidet, und betreibe sie selbst gehostet.
           </p>
           <div class="auftakt__aktionen">
@@ -141,10 +141,10 @@
             </p>
           </div>
           <div class="werk__bild">
-            @if (w.plate?.kind === 'bild') {
-              <app-tafel [plate]="w.plate" />
-            } @else if (w.visual) {
+            @if (w.visual) {
               <app-system-visual [motiv]="w.visual" [alt]="'Systemszene ' + w.titel" />
+            } @else if (w.plate) {
+              <app-tafel [plate]="w.plate" />
             }
           </div>
           <div class="werk__fuss">

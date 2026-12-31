@@ -2,7 +2,7 @@
 
 > Ozan Orhan ist AI Engineer aus Hannover. Er entwickelt KI-Anwendungen und agentische
 > Systeme und integriert sie als AI Automation Engineer in bestehende Geschäftsprozesse,
-> mit Python, n8n, MCP und RAG. Den technischen Betrieb auf eigener Infrastruktur
+> mit Python, MCP, RAG und n8n. Den technischen Betrieb auf eigener Infrastruktur
 > übernimmt er selbst.
 
 Porträt: https://ozan-orhan.com/assets/img/ozan.jpg
